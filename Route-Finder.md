@@ -1,1 +1,1 @@
-Placeholder
+The Route Finder is an HTTP service that exposes an endpoint for requesting routes between two visors identified by their PubKeys. It uses the network topology information stored and maintained by the Transport Discovery and a modification of the Dijkstra algorithm to calculate the shortest path through the network. Other metrics such as latency or custom metrics are not yet implemented but will be supported in the future.
