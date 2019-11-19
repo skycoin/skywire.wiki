@@ -1,1 +1,3 @@
-Placeholder
+The Transport Discovery is an HTTP service that allows visors to register their transports with other visors. It thereby allows the Route Finder to determine optimal routes through the Skywire network. The database stores `Transport Entries` that can be queried using their `Transport ID` or via a given `Transport Edge`.
+
+The process of submitting a Transport Entry is called Registration. Visors that are an Edge of a Transport, can update their Transport Status, and specify whether the Transport is currently up or down.
