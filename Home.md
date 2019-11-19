@@ -1,7 +1,7 @@
 ## Skywire Mainnet Overview
 
 
-Skywire is a Software Defined Network. It separates the Data Plane from the Control Plane of the network.  Skywire currently functions as an overlay network that allows nodes to establish routes to each other by PubKey but it will be able to establish local networks that function independently of the Internet. There are several prototype applications built that use the Skywire network such as [Skychat]() and a [SOCKS5]() proxy. 
+Skywire is a Software Defined Network. It separates the Data Plane from the Control Plane of the network.  Skywire currently functions as an overlay network that allows nodes to establish routes to each other by PubKey but it will be able to establish local networks that function independently of the Internet. There are several prototype applications built that use the Skywire network such as [Skychat](https://github.com/SkycoinProject/skywire-mainnet/tree/master/cmd/apps/skychat) and a [SOCKS5](https://github.com/SkycoinProject/skywire-mainnet/tree/master/cmd/apps/therealproxy) proxy. 
 
 ### Skywire Data Plane
 
