@@ -1,3 +1,7 @@
+### Setup on Skyminer
+
+* [Skyimager guide]()
+
 ### Overview
 * [Overview]()
 * [Transport](https://github.com/SkycoinProject/skywire-mainnet/wiki/Transport)
