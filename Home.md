@@ -1,6 +1,6 @@
 ## Setup Skywire on a Skyminer
 
-If you want to setup Skywire on a Skyminer, continue with the [Skyimager guide]().
+If you want to setup Skywire on a Skyminer, continue with the [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide).
 
 ## Skywire Mainnet Overview
 
