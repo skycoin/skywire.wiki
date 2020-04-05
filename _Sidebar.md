@@ -1,7 +1,7 @@
 ### Setup on Skyminer
 
 * [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
-* Run HypervisorUI on local machine()
+* Run HypervisorUI on local machine(https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
 * Run HyperisorUI on manager board()
 
 ### Overview
