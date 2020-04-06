@@ -1,5 +1,6 @@
 ### Organization
 - [Skywire Whitelisting User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Whitelisting-System)
+- [Skywire Authentication User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Authentication-System)
 
 ### Setup Skyminer
 
