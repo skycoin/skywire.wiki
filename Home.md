@@ -9,6 +9,7 @@
 ## Organization
 - [Whitelisting System](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Whitelisting-System)
 - [Authentication System](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Authentication-System)
+- [Official Skyminer Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Official-Skyminer-Guide)
 
 ***
 
