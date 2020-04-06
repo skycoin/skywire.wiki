@@ -24,7 +24,7 @@ This guide will outline the general usage of the *Skyimager* as well as the upda
 To install *Skyimager*, go to the Skybian [release page](https://github.com/SkycoinProject/skybian/releases). On the release page you can download a binary for one of the three major operating systems by clicking on the link corresponding to your operating system. MacOS users should click on the link which contains the word "darwin". After downloading the archive, depending on your operating system, you can unzip the archive by:
 
 - MacOS: double clicking on it
-- Linux: tar xf $PATH_TO_ARCHIVE
+- Linux: unxz $PATH_TO_BINARY ;tar -xf $PATH_TO_BINARY
 - Windows: using an unzipping tool such as [7zip](https://www.7-zip.org/)
 
 After unpacking, open the ./fyne-cross/bin/.../skyimager-gui binary. Now a Graphic User Interface should be opened automatically. If you do not see any UI, open http://127.0.0.1:8080/ within your browser.
