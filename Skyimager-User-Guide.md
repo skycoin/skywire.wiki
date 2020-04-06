@@ -62,3 +62,33 @@ Proceed in the same fashion for all generated images. You can click on the `Flas
 After you have flashed the images, proceed by plugging the flashed cards into the Skyminer nodes and start your nodes. 
 
 Continue with the guide to run your `hypervisorUI`. 
+
+***
+
+## Whitelisting System Update
+Updating the registered public keys in the Skywire Whitelisting System can be achieved very easily.
+You can either:
+- <u>preferred option</u>: take the public keys from the *hypervisorUI*. 
+- copy the public keys displayed in the Skyimager on Step 3
+
+Editing your registered public keys is explained in this section of the [Skywire Whitelisting System User Guide](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
+
+### Public Keys HypervisorUI
+The *hypervisorUI* includes a list of all connected visors. You can use this list to copy each individual public key and update your registered public keys in the Skywire Whitelisting System.
+
+The visor list might look as follows whereby the number of visible visors differs dependent on the number of visors you generated to be connected to the hypervisor:
+
+![visor_list](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/hypervisorUI.png)
+
+By clicking on a visor you'll get to the visor overview page. On this this page you're able to copy the public key into your clipboard with one click:
+
+![visor_overview](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/hypervisorUI_04.png)
+
+Make sure to perform the steps for all of your public keys to ensure that the registered public keys are up to date.
+
+### Public Keys Skyimager
+During Step 3 of the Skyimager 'Generating Images' procedure you'll see a list of the details of the to-be-generated images. You may use this list to obtain the public keys of your nodes to update the registered public keys in the Skywire Whitelisting System. Make sure to use the keys listed under `"local_pk:`
+
+![skyimager_pkey_list](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/public_key_list.png)
+
+Make sure to perform the steps for all of your public keys to ensure that the registered public keys are up to date
