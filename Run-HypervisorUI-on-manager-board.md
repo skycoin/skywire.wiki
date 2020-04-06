@@ -1,4 +1,4 @@
-# Running HypervisorUI on manager board
+# Run HypervisorUI on manager board
 
 ### Table Of Content
 
