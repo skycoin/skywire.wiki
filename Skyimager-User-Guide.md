@@ -27,7 +27,9 @@ To install *Skyimager*, go to the Skybian [release page](https://github.com/Skyc
 - Linux: unxz $PATH_TO_BINARY ;tar -xf $PATH_TO_BINARY
 - Windows: using an unzipping tool such as [7zip](https://www.7-zip.org/)
 
-After unpacking, open the ./fyne-cross/bin/.../skyimager-gui binary. Now a Graphic User Interface should be opened automatically. If you do not see any UI, open http://127.0.0.1:8080/ within your browser.
+After unpacking, open the ./fyne-cross/bin/.../skyimager-gui binary. Now a Graphic User Interface should be opened automatically. If you do not see any UI, open http://127.0.0.1:8080/ within your browser. 
+
+For MacUsers, the system may display a security warning. If that is the case, open your system settings and go to security. There you should find the option to open the binary. 
 
 ## Generating images
 
