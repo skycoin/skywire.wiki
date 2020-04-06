@@ -19,7 +19,7 @@
 
 ## Introduction
 
-After finishing off all the steps in this guide you will be able to access the manager's web interface from within your home network, access the devices in the subnet of the Skyminer router via SSH and of course, capable of using the SOCKS5 Skywire proxy.
+After finishing off all the steps in this guide you will be able to access the *hypervisorUI* from within your home network, access the devices in the subnet of the Skyminer router via SSH and of course, capable of using the SOCKS5 Skywire proxy.
 
 The Skyminer router has 8 LAN ports, so during this guide, you will need to unplug one from the router to gain access with your computer, later on, you will have to plug it back in. 
 Before you're starting with this guide please turn off all pi's, none of them need to run until you are being told to turn them on.
@@ -84,7 +84,7 @@ Description: SSH
 ```
 Click on 'Add', then proceed with rule 2.
 
-Rule 2 will allow you to access the manager's web interface:
+Rule 2 will allow you to access the *hypervisorUI*:
 ```
 IP Address: 192.168.0.2
 Protocol: TCP+UDP
@@ -168,7 +168,7 @@ nmap -sP 192.168.1.1/24
 Will give you all active devices within the subnet. 
 If you aren't familiar with using the command line you can use the multi-platform tool Zenmap, which provides a UI for [nmap](https://nmap.org/zenmap/).
 
-Please note down the IP address, we'll need it to access the manager's web interface.
+Please note down the IP address, we'll need it to access the *hypervisorUI*.
 
 ### Viewing the HypervisorUI
 Please refer to:
