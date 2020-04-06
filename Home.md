@@ -14,6 +14,7 @@
 ***
 
 ## Setup
+- [Official Skyminer Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Official-Skyminer-Guide)
 - [Networking Guide Official Skyminer](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer)
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 - [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
