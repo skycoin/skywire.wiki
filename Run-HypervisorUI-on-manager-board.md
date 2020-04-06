@@ -41,4 +41,4 @@ Next switch to the `Apps` tab of the UI and click on the gear icon next to the `
 
 ![skysocks client](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skysocks%20client.png)
 
-The proxy connection should now be succesfully setup. You can use the proxy by configuring your browser to use the connection exposed on `localhost:9443`. 
+The proxy connection should now be succesfully setup. You can use the proxy by configuring your browser to use the connection exposed on `localhost:1080`. 
