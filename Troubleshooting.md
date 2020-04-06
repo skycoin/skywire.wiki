@@ -3,16 +3,17 @@
 ### Table Of Content
 
 - [Introduction](#introduction)
-- [Missing Visor in HypervisorUI](#missing-visor-in-hypervisorui)
+- [Visor Issues](#visor-issues)
+- [Online Status Verification](#online-status-verification)
 
 ***
 
 ## Introduction
 This guide includes several steps that may be relevant/helpful for troubleshooting Skywire mainnet issues.
 
-## Missing Visor in HypervisorUI
+## Visor Issues
 
-If you can visually confirm that the orange pi prime is running by checking for the green and red led on board but it doesn't appear in the manager, please restart it first and see if it fixes the issue. 
+If you can visually confirm that the orange pi prime is running by checking for the green and red led on board but it doesn't appear in the manager or is not connected to the discovery server, please restart it first and see if it fixes the issue. 
 
 If not proceed as follows:
 Login to your manager pi to gain ssh access to the renegade pi. To do this, use putty or any other SSH tool, mac and Linux users can just use a terminal. The following screenshots assume that your Skyminer router has the IP 192.168.220.146 inside your home network, just replace it in the commands with the IP you obtained during executing the steps in 'Setup'.
@@ -39,3 +40,30 @@ If you receive a different output then it's necessary to obtain further informat
 Reviewing/providing the resulting output may be key in finding the issue. Note that you can scroll down for further output!
 
 ![journal_output](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/journal_output.png)
+
+***
+
+## Online Status Verification
+
+First, you need to take a look at the visor overview page of the *hypervisorUI* to understand which components are at play:
+![visor_overview](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/visor_overview.png)
+
+You'll see different indicators that show the node's `status` and status of the connection to the:
+- `transport discovery`
+- `route finder`
+- `setup node`
+
+All of these indicators should be green.
+
+Next, you may want to verify the connection to the uptime tracker by visiting [https://uptime-tracker.skywire.skycoin.com/visors](https://uptime-tracker.skywire.skycoin.com/visors)
+
+Now you can keyword search for your public key by copying it in the visor overview page inside the *hypervisorUI*.
+
+![discovery_list](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/discovery_list.png)
+
+If you do not find your public key in the list then your node is not gathering the required uptime to be eligible for rewards. Visit the [troubleshooting] guide to see if you can find help or ask in our [Skywire Channel on Telegram](https://t.me/skywire) for support.
+
+**Note that the only way to obtain your verified uptime that's being used for the reward calculation is via the [Skywire Whitelisting System](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Whitelisting-System#review-uptime-and-public-keys)!**
+
+# Convenience
+Previous third party tools have yet to migrate to the Skywire mainnet. Once we receive notifications we may add them to this section & update it accordingly.
