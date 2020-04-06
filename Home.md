@@ -1,9 +1,28 @@
-## Setup Skywire on a Skyminer
+<div align="center">
+<p>
+<h3>Welcome to the Skywire Mainnet wiki!</h3>
+</p>
+<br>
+<strong><em><a href="https://github.com/SkycoinProject/skywire-mainnet/blob/master/mainnet_rules.md">Important: Skywire Mainnet Rules Article</a></em></strong>
+</div>
 
-If you want to setup Skywire on a Skyminer, continue with the [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide).
+## Organization
+- [Whitelisting System](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Whitelisting-System)
+- [Authentication System](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Authentication-System)
+
+***
+
+## Setup
+- [Networking Guide Official Skyminer](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer)
+- [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
+- [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
+- [Run HypervisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board)
+- [Skywire SOCKS5 Proxy User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-SOCKS5-Proxy-User-Guide)
+- [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
+
+***
 
 ## Skywire Mainnet Overview
-
 
 Skywire is a Software Defined Network. It separates the Data Plane from the Control Plane of the network.  Skywire currently functions as an overlay network that allows nodes to establish routes to each other by PubKey but it will be able to establish local networks that function independently of the Internet. There are several prototype applications built that use the Skywire network such as [Skychat](https://github.com/SkycoinProject/skywire-mainnet/tree/master/cmd/apps/skychat) and a [SOCKS5](https://github.com/SkycoinProject/skywire-mainnet/tree/master/cmd/apps/therealproxy) proxy. 
 
