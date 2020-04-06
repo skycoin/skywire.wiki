@@ -7,8 +7,9 @@
 * [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 * [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
 * [Run HyperisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board)
-* [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
 * [Configure Proxy in your browser](https://github.com/SkycoinProject/skywire-mainnet/wiki/Configure-Proxy-in-your-browser)
+* [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
+
 
 ### Overview
 * [Overview]()
