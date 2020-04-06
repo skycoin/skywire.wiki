@@ -8,7 +8,7 @@
 #### Table of Contents
 * [Introduction](#introduction)
 * [Requirements](#requirements-in-hardware--software)
-* [Setup using the official images](#setup)
+* [Setup](#setup)
 * [Usage](#usage)
 * [Troubleshooting](#troubleshooting)
 
@@ -129,6 +129,11 @@ You will need the MAC address of the Skyminer router for this, you can find it o
 ***
 
 ## Usage
+Please refer to the 
+- [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine) guide or 
+- [Run HypervisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board) (official images)
+
+dependent on where the *hypervisorUI* is running. 
 
 ### Obtain IP Address within your home network
 
