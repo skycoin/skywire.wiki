@@ -61,6 +61,8 @@ Proceed in the same fashion for all generated images. You can click on the `Flas
 
 After you have flashed the images, proceed by plugging the flashed cards into the Skyminer nodes and start your nodes. 
 
+Close the Skyimager and Etcher.
+
 Continue with the guide to run your `hypervisorUI`. 
 
 ***
