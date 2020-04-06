@@ -24,7 +24,7 @@ You can use the Skywire SOCKS5 proxy to circumvent geo-blocking as an example us
 ## Requirements
 
 * Running Skywire hypervisor & visors(s)
-* Prepared port forwarding rules dependent on your network topology (see this [guide](https://github.com/skycoin/skywire/wiki/Networking-guide-for-the-official-router))
+* Prepared port forwarding rules dependent on your network topology (see this [guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer))
 * Network connection
 * [Firefox](https://www.mozilla.org), [Chrome](https://www.google.com/chrome/) or other browsers capable of using a proxy service
 
@@ -37,7 +37,7 @@ You can use the Skywire SOCKS5 proxy to circumvent geo-blocking as an example us
 #### IP address of skyminer router
 
 There are several options on how to obtain the IP address of your Skyminer router within your home network. The easiest would be to login to your home router and search under 'Connected devices' for a device called Myap. 
-Other options are network scanners like nmap (GUI version called [zenmap](https://nmap.org/zenmap/)) or by [logging into the Skyminer router itself](https://github.com/skycoin/skywire/wiki/Networking-guide-for-the-official-router#obtain-ip-address-within-your-home-network), since it will display it's own IP address.
+Other options are network scanners like nmap (GUI version called [zenmap](https://nmap.org/zenmap/)) or by [logging into the Skyminer router itself](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer#obtain-ip-address-within-your-home-network), since it will display it's own IP address.
 
 #### Setup FoxyProxy Settings
 
