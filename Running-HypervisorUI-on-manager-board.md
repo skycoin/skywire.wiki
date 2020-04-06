@@ -4,6 +4,7 @@
 
 - [Introduction](#introduction)
 - [HypervisorUI access](#HypervisorUI-access)
+- [Port Forwarding](#port-forwarding)
 - [Proxy Setup](#Proxy-Setup)
 
 ***
@@ -21,6 +22,8 @@ You can access the *hypervisorUI* from within the local network in which you hav
 ![access](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/access.png)
 
 When you access the UI the first time, click on `Configure initial launch`. You can now enter a password to restrict access to the UI from within the local network. If you forget the password, you will have to manually access the *hypervisor* node to gain access again. 
+
+## Port Forwarding Rules
 
 ## Proxy Setup
 
