@@ -93,8 +93,8 @@ Rule 3 will allow you to use the SOCKS5 proxy of the board with IP address `192.
 ```
 IP Address: 192.168.0.4
 Protocol: TCP+UDP
-Internal Port: 9443
-External Port: 9443
+Internal Port: 1080
+External Port: 1080
 Description: SOCKS5
 ```
 
