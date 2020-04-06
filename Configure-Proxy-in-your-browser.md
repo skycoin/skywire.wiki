@@ -84,7 +84,7 @@ If you are hosting a Skywire visor on your own device to access the Skywire netw
 Connect to a remote visor with your local visor as explained [here](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board#proxy-setup). You can find the information on how to setup a local visor [here](https://github.com/SkycoinProject/skywire-mainnet#build-and-run). 
 
 Once the connection is successfully established we need to configure a new FoxyProxy rule.
-You have to follow [these steps](https://github.com/skycoin/skywire/wiki/Usage-of-the-Skywire-SOCKS5-proxy#setup-foxyproxy-settings),
+You have to follow [these steps](https://github.com/SkycoinProject/skywire-mainnet/wiki/Configure-Proxy-in-your-browser#setup-foxyproxy-settings),
 but when you `Add` a new rule, you need to put the following:
 
 ![Empty](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/SOCKS5%20guide/FoxyProxy_empty_remote.png)
