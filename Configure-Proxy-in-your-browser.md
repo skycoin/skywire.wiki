@@ -106,14 +106,6 @@ Once that is done the [usage](https://github.com/skycoin/skywire/wiki/Usage-of-t
 
 ## Troubleshooting
 
-### Connection to node failed
-
-Sometimes it happens that you are unable to connect to a node from discovery. We are still looking into that, as of now all you can do is disconnect by pressing "STOP" and try to connect to another node.
-
-If the connection fails your manager will display it like this:
-
-![Fail_connect](https://raw.githubusercontent.com/SkycoinZanshi/Temp/master/Fail.PNG)
-
 ### Websites are loading very slowly, slow connection
 
 Some nodes may not have the fastest network connection, or they may be using a free VPN service to tunnel their traffic.
@@ -123,6 +115,5 @@ Both cases would result in a slow connection for you. As you can't change anythi
 
 This could have several reasons:
 
-* No port forwarding rules in place or you connected to another Skywire node using the wrong pi. The IP in the port forwarding rule for port 9443 and the pi you're using to connect to another node **have to match**, otherwise, you won't be able to tunnel your traffic in your browser using the SOCKS5 connection.
 * The wrong rule in FoxyProxy, double check the settings you set up in the FoxyProxy plugin and ask in the community if you can't find the mistake.
 * Highly restricted website access on the connected node because it is using OpenDNS or similar services which results in a blocked connection to certain services on your end. Nothing you can do about that.
