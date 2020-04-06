@@ -31,16 +31,31 @@ After unpacking, open the ./fyne-cross/bin/.../skyimager-gui binary. Now a Graph
 
 ## Generating images
 
-The UI will display a brief overview over the image generation process. Proceed by clicking `Next`. The next window will allow you to configure the image boot parameters. Start by chosing the latest base image for Skybian available. Skyminer users only need to decide whether they want to run the Manager UI and the hypervisor on their own machine or on one of the boards within the Skywire. The Manager UI and the hypervisor are tools that allow you to manage and monitor your nodes. 
+![start_window](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_start.png)
+
+The UI will display a brief overview over the image generation process. Proceed by clicking `Next`.
+
+![second_page](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_2ndpage.png)
+
+The next window will allow you to configure the image boot parameters. Start by chosing the latest base image for Skybian available. Skyminer users only need to decide whether they want to run the Manager UI and the hypervisor on their own machine or on one of the boards within the Skywire. The Manager UI and the hypervisor are tools that allow you to manage and monitor your nodes. 
 
 Running the hypervisor and manager UI on your own machine will allow you to control your nodes remotely from your own machine anywhere. On the other side it requires you to setup Golang and Git on your machine. If you do not want to run the hypervisor and Manager on your own machine, you can still manage and monitor your nodes, but you will only be able to do so from within the local network that the Skyminer is in. 
 
 If you do want to run the Manager UI and hypervisor on your own machine, untoggle the `Generate Hypervisor Image` button. Increase the number of visor images to 8. 
 
+![manual_hv](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/manual_hppubkey.png)
+
 If you do not want to run the hypervisor yourself, just click `Continue`.
+
+![manager_board](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_2ndpage.png)
+
+If a popup appears that states that the target directory exists already, click `Yes`:
+
+![popup_dir](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/popup_directory.png)
 
 The next page of the GUI will show you all the parameters for the amount of images you are about to generate. Click `Download and Build` to start generating the images. 
 
+![boot_params](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/boot_params.png)
 
 
 ## Flashing images
