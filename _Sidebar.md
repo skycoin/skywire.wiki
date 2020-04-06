@@ -1,3 +1,6 @@
+### Organization
+- [Skywire Whitelisting User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Whitelisting-System)
+
 ### Setup Skyminer
 
 * [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
