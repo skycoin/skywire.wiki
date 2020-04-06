@@ -281,7 +281,7 @@ Please visit the `Account Info` page by using the menu bar on the left.
 
 ![wlist_address_change](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/whitelisting_system/wlist_address_change.png)
 
-#### Review Public Keys
+#### Review Uptime And Public Keys
 Please visit the `Miners` tab by using the menu bar on the left.
 Simply click on the pencil of the respective miner's data you want to review and a new tab will be opened.
 ![wlist_miners](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/whitelisting_system/wlist_miners.png)
