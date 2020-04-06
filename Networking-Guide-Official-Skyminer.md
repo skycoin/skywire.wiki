@@ -9,7 +9,12 @@
 * [Introduction](#introduction)
 * [Requirements](#requirements-in-hardware--software)
 * [Setup](#setup)
+   - [Accessing the interface of the router](#accessing-the-interface-of-the-router)
+   - [Port Forwarding rules](#port-forwarding-rules)
+   - [Optional: assign static IP address for the Skyminer router](#optional:-assign-static-ip-address-for-the-skyminer-router)
 * [Usage](#usage)
+   - [Obtain IP Address within your home network](#obtain-ip-address-within-your-home-network)
+   - [Viewing the HypervisorUI](#viewing-the-hypervisorui)
 * [Troubleshooting](#troubleshooting)
 
 ## Introduction
