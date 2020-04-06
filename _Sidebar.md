@@ -3,7 +3,7 @@
 - [Skywire Authentication User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Authentication-System)
 
 ### Setup Skyminer
-
+*[Networking guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer)
 * [Skyimager guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 * [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
 * [Run HyperisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Running-HypervisorUI-on-manager-board)
