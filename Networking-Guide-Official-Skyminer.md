@@ -89,9 +89,9 @@ Description: Manager
 ```
 Click on 'Add' and proceed with rule 3.
 
-Rule 3 will allow you to use the SOCKS5 proxy of the board with IP address `192.168.0.3` after establishing a connection within the Skywire network:
+Rule 3 will allow you to use the SOCKS5 proxy of the board with IP address `192.168.0.4` after establishing a connection within the Skywire network:
 ```
-IP Address: 192.168.0.3
+IP Address: 192.168.0.4
 Protocol: TCP+UDP
 Internal Port: 9443
 External Port: 9443
@@ -100,9 +100,9 @@ Description: SOCKS5
 
 Click on 'Add' and proceed with rule 4.
 
-Rule 4 will allow you to use the Skychat app of the board with IP address `192.168.0.3` after establishing a connection within the Skywire network.
+Rule 4 will allow you to use the Skychat app of the board with IP address `192.168.0.4` after establishing a connection within the Skywire network.
 ```
-IP Address: 192.168.0.3
+IP Address: 192.168.0.4
 Protocol: TCP+UDP
 Internal Port: 8001
 External Port: 8001
@@ -111,7 +111,7 @@ Description: Skychat
 
 Once all rules are added it should look like this:
 
-![port_forwarding_rules](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/networking_guide_pictures/port_forwarding_rules.png)
+![port_forwarding_rules](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/networking_guide_pictures/portforwarding.png)
 
 This part is finished, disconnect your computer from the LAN port and plug the remaining pi back in. 
 Now please turn off the Skyminer router.
