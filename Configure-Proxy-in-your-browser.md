@@ -67,7 +67,7 @@ You have to change the following:
 
 Should look like this: 
 
-![Settings](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_remote.png)
+![Settings](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_local.png)
 
 That's it for now with FoxyProxy.
 
@@ -100,7 +100,7 @@ You have to change the following:
 
 Should look like this:
 
-![Settings_locally](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_local.png)
+![Settings_locally](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_remote.png)
 
 Once that is done the [usage](https://github.com/skycoin/skywire/wiki/Usage-of-the-Skywire-SOCKS5-proxy#use-the-established-connection-as-a-socks5-proxy) remains the same.
 
