@@ -2,7 +2,7 @@
 
 ### Skywire SOCKS5 Proxy User Guide
 
-This guide assume that you have setup a Skyminer as described in the Setup Guide.
+*This guide assume that you have setup a Skyminer as described in the Setup Guide.
 Misconduct will lead to an inability to connect and to potential reflashing. It is very important that there is no IP collision with your existing home router subnet. 
 The default settings of the official images, as well as the router of the Skyminer, are using the 192.168.0.0/24 subnet.*
 
@@ -39,7 +39,7 @@ You can use the Skywire SOCKS5 proxy to circumvent geo-blocking as an example us
 There are several options on how to obtain the IP address of your Skyminer router within your home network. The easiest would be to login to your home router and search under 'Connected devices' for a device called Myap. 
 Other options are network scanners like nmap (GUI version called [zenmap](https://nmap.org/zenmap/)) or by [logging into the Skyminer router itself](https://github.com/skycoin/skywire/wiki/Networking-guide-for-the-official-router#obtain-ip-address-within-your-home-network), since it will display it's own IP address.
 
-#### Setup FoxyProxy settings
+#### Setup FoxyProxy Settings
 
 
 By now you have:
