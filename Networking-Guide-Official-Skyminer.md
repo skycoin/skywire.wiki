@@ -87,6 +87,13 @@ Internal Port: 8000
 External Port: 8000
 Description: Manager
 ```
+
+<div align="center"><br>
+<strong><em>Rule 3 and rule 4 will only allow access to the SOCKS5 proxy & Skychat app of the board with IP address 192.168.0.4</em><br>
+If you decide to use a board with a different IP address for using the SOCKS5 proxy or the Skychat app later on you must adjust these rules accordingly.
+</strong><br><br>
+</div>
+
 Click on 'Add' and proceed with rule 3.
 
 Rule 3 will allow you to use the SOCKS5 proxy of the board with IP address `192.168.0.4` after establishing a connection within the Skywire network:
