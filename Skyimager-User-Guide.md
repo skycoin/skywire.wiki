@@ -39,7 +39,7 @@ The UI will display a brief overview over the image generation process. Proceed 
 
 ![second_page](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_2ndpage.png)
 
-The next window will allow you to configure the image boot parameters. Start by chosing the latest base image for Skybian available. Skyminer users only need to decide whether they want to run the Manager UI and the hypervisor on their own machine or on one of the boards within the Skywire. The Manager UI and the hypervisor are tools that allow you to manage and monitor your nodes. 
+The next window will allow you to configure the image boot parameters. Start by chosing the latest **stable** base image for Skybian available. Skyminer users only need to decide whether they want to run the Manager UI and the hypervisor on their own machine or on one of the boards within the Skywire. The Manager UI and the hypervisor are tools that allow you to manage and monitor your nodes. 
 
 Running the hypervisor and manager UI on your own machine will allow you to control your nodes remotely from your own machine anywhere. On the other side it requires you to setup Golang and Git on your machine. If you do not want to run the hypervisor and Manager on your own machine, you can still manage and monitor your nodes, but you will only be able to do so from within the local network that the Skyminer is in. 
 
