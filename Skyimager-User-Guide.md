@@ -45,7 +45,7 @@ Running the hypervisor and manager UI on your own machine will allow you to cont
 
 If you do want to run the Manager UI and hypervisor on your own machine, untoggle the `Generate Hypervisor Image` button. Increase the number of visor images to 8. 
 
-![manual_hv](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/manual_hppubkey.png)
+![manual_hv](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/manual_hppubkeyenter.png)
 
 If you do not want to run the hypervisor yourself, just click `Continue`.
 
