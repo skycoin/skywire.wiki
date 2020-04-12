@@ -11,6 +11,7 @@
 * [Skywire SOCKS5 Proxy User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-SOCKS5-Proxy-User-Guide)
 * [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
 * [Official Skyminer Wiring](https://github.com/SkycoinProject/skywire-mainnet/wiki/Official-Skyminer-Wiring)
+* [Skywire Mainnet Update FAQ](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Mainnet-Update-FAQ)
 
 ### Overview
 * [Overview]()
