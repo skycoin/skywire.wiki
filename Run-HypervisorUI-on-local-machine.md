@@ -66,6 +66,88 @@ Start the *hypervisor* with
 `hypervisor`
 
 
+## Installing the Hypervisor on Windows 10
+
+In order to run the hypervisor on Windows 10 we choose to take advantage of the available Linux Subsystem. Just follow the next steps to setup Ubuntu 18 Linux Subsystem and configure the hypervisor.
+
+1. Open `Start`, search for `Powershell` then do right click on the top result and select `Run as administrator` option.
+
+NOTE that the following commands can be pasted directly in Powershell using the right click on the mouse.
+
+2. Type the following command to enable the Linux Subsystem:
+
+`Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux`
+	
+3. Save your work on the pc and confirm with `Y` and press `Enter` when asked to reboot.
+
+4. Now you need to download and install Ubuntu 18 Linux Subsystem so we'll create a folder on partition C:\ named Ubuntu18. Open again Powershell as administrator and type:
+
+`mkdir C:\Ubuntu18`
+
+`cd C:\Ubuntu18`
+	
+5. Download Ubuntu 18 Linux Subsystem by executing the following command in Powershell.
+
+`Invoke-WebRequest -Uri https://aka.ms/wsl-ubuntu-1804 -OutFile Ubuntu18.appx -UseBasicParsing`
+
+6. Install Ubuntu 18 Linux Subsystem.
+		
+`Add-AppxPackage .\Ubuntu18.appx`
+		
+7. Open `Start` and type `Ubuntu` and open the top result, this will open a command prompt like termial to your Linux Subsystem. Set your username when asked and the password, which needs to be written twice (the password will not be shown as you write it).
+
+NOTICE: The next commands you can copy them and paste them into the terminal using the right click in the terminal.
+
+8. Create the appropriate folders:
+
+`sudo mkdir -p /var/skywire-hypervisor`
+	
+`sudo mkdir -p /etc/skywire-hypervisor`
+	
+`sudo mkdir -p /tmp/{bin,log,run}`
+	
+9. Download skywire-mainnet v0.2.1:	
+
+`sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.1/skywire-v0.2.1-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+
+10. Extract and move the extracted files:
+
+`sudo tar xvzf /tmp/skywire.tar.gz -C /tmp/bin`
+
+`sudo mv /tmp/bin/hypervisor /tmp/bin/skywire-hypervisor`
+	
+`sudo cp -rf /tmp/bin/* /usr/bin/`
+
+11. Generate the hypervisor config:
+
+`sudo /usr/bin/skywire-hypervisor gen-config -o /etc/skywire-hypervisor.json`
+	
+12. Adjust the config to enable the password authentication:
+
+`sudo sed -i 's+"enable_auth": false+"enable_auth": true+g' /etc/skywire-hypervisor.json`
+	
+`sudo sed -i 's+.*"db_path".*+"db_path": "/var/skywire-hypervisor/users.db",+' /etc/skywire-hypervisor.json`
+
+13. Download and enable the skywire service, Linux Subsystem does not support a systemd service so instead we made an init.d service just as efficient.
+
+`sudo wget -c https://raw.githubusercontent.com/asxtree/skywire-mainnet/asxtree-patch-1/static/skywire-manager-src/skywire.service -O /etc/init.d/skywire.service`
+
+Enable the service to run when we start the Linux Subsystem:
+
+`sudo chmod a+x /etc/init.d/skywire.service`
+	
+`sudo update-rc.d skywire.service defaults 97 03`
+	
+First start and restart of the service:
+
+`sudo service skywire.service start && sudo service skywire.service restart`
+	
+14. If you want to connect your visors to the local installed hypervisor you need to get the public key of the hypervisor and add it in the visor config so using the following command it will print the skywire-hypervisor public key		
+
+`cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'``
+	
+15. Open the web browser and go to http://localhost:8000 
+
 
 ## Accessing the HypervisorUI
 
