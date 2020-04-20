@@ -145,7 +145,7 @@ First start and restart of the service:
 	
 14. If you want to connect your visors to the local installed hypervisor you need to get the public key of the hypervisor and add it in the visor config so using the following command it will print the skywire-hypervisor public key		
 
-`cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'``
+`cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'`
 	
 15. Open the web browser and go to http://localhost:8000 
 
