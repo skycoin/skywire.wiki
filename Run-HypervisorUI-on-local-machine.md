@@ -4,6 +4,7 @@
 
 - [Introduction](#introduction)
 - [Installing the Hypervisor](#Installing-the-Hypervisor)
+- [Installing the Hypervisor on Windows 10](#installing-the-hypervisor-on-windows-10)
 - [Accessing the HypervisorUI](#Accessing-the-HypervisorUI)
 - [Proxy Setup](#Proxy-Setup)
 
