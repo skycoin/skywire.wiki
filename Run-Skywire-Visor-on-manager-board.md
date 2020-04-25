@@ -22,7 +22,7 @@ This is due to the fact, that DIY user are required to have 8 running visors to 
 
 # Setup
 The Skybian base image provides everything that's needed to run a visor on the hypervisor board.
-The following three (3) steps are necessary to run a Skywire Visor on the hypervisor board:
+The following four (4) steps are necessary to run a Skywire Visor on the hypervisor board:
 - generate Skywire Visor config file
 - obtain the hypervisor public key
 - edit the Skywire Visor config file & add the hypervisor public key into 
