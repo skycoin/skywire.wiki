@@ -55,9 +55,11 @@ Open the file in editing mode via
 nano /etc/skywire-visor.json
 ```
 
-Use your arrow keys to scroll down, you need to replace the line
+Use your arrow keys to scroll down, you need to replace three (3) lines
 ```
 "hypervisors": [],
+"apps_path": "./apps",
+"local_path": "./local",
 ```
 with
 ```
@@ -66,6 +68,8 @@ with
                 "public_key": "replace_with_public_key_of_your_hypervisor"
         }
 ],
+"apps_path": "/usr/bin/apps",
+"local_path": "/var/skywire-visor/apps",
 ```
 
 In this example the public key of the hypervisor is `034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a`
@@ -73,9 +77,11 @@ so the section should look as follows:
 ```
 "hypervisors": [
         {
-                "public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a"
+            "public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a" 
         }
 ],
+"apps_path": "/usr/bin/apps",
+"local_path": "/var/skywire-visor/apps",
 ```
 **It is absolutely crucial that you use your own hypervisor's public key!**
 
