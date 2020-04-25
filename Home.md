@@ -19,6 +19,7 @@
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 - [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
 - [Run HypervisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board)
+- [Run Skywire Visor on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-Skywire-Visor-on-manager-board)
 - [Skywire SOCKS5 Proxy User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-SOCKS5-Proxy-User-Guide)
 - [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
 - [Official Skyminer Wiring](https://github.com/SkycoinProject/skywire-mainnet/wiki/Official-Skyminer-Wiring)
