@@ -1,6 +1,6 @@
 # Run Skywire Visor on manager board
 
-*Disclaimer: this guide includes secretkeys of the config files. Normally, you should never share those with anybody.*
+*Disclaimer: this guide includes secretkeys of the config files. Normally, you should never share those with anybody. The usage of this guide has not yet been verified! Please wait until it's usage is confirmed to be working properly.*
 
 ### Table Of Content
 
