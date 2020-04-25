@@ -90,8 +90,7 @@ with
 ```
 "hypervisors": [
         {
-                "public_key": "replace_with_public_key_of_your_hypervisor",
-                "address": ""
+                "public_key": "replace_with_public_key_of_your_hypervisor"
         }
 ],
 ```
@@ -101,8 +100,7 @@ so the section should look as follows:
 ```
 "hypervisors": [
         {
-                "public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a",
-                "address": ""
+                "public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a"
         }
 ],
 ```
