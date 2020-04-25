@@ -68,7 +68,11 @@ It will looks as follows:
 	"tls_key_file": "/etc/skywire-hypervisor/key.pem"
 
 ``` 
-In it, you'll find the public key of the hypervisor up top: `"public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a",`
+In it, you'll find the public key of the hypervisor up top: 
+```
+"public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a",
+```
+
 Please note **your hypervisor public key** down - we are going to need it for editing the Skywire Visor config file.
 
 ### Edit Skywire Visor Config File
