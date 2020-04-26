@@ -10,6 +10,8 @@
    - [Obtain Hypervisor Public Key](#obtain-hypervisor-public-key)
    - [Edit Skywire Visor Config File](#edit-skywire-visor-config-file)
    - [Skywire Visor Systemd Service](#skywire-visor-systemd-service)
+- [Appendix](#appendix)
+   - [Systemd Service Files](#systemd-service-files)
 
 ***
 
@@ -93,3 +95,66 @@ systemctl start skywire-visor.service
 ```
 
 That's it, you've just enabled a Skywire Visor running on the hypervisor board.
+
+***
+
+## Appendix
+This section includes further details and file contents that are presumed in this guide.
+
+### Systemd Service Files
+The systemd service files are required to enable automatic restarting the of the defined service.
+
+#### Skywire Hypervisor Systemd Service File
+The file content of the Skybian image is as follows:
+```
+[Unit]
+Description=Skywire Hypervisor
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/skywire-hypervisor -c /etc/skywire-hypervisor.json
+Restart=on-failure
+RestartSec=20
+TimeoutSec=30
+
+[Install]
+WantedBy=multi-user.target
+```
+
+In case you want to manually create the file, simply execute
+
+```
+nano /etc/systemd/system/skywire-hypervisor.service
+```
+
+to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
+
+#### Skywire Visor Systemd Service File
+```
+[Unit]
+Description=Skywire Visor
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/skywire-visor /etc/skywire-visor.json
+Restart=on-failure
+RestartSec=20
+TimeoutSec=30
+
+[Install]
+WantedBy=multi-user.target
+```
+
+In case you want to manually create the file, simply execute
+
+```
+nano /etc/systemd/system/skywire-hypervisor.service
+```
+
+to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
