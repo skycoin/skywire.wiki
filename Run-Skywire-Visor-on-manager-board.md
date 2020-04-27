@@ -154,7 +154,7 @@ WantedBy=multi-user.target
 In case you want to manually create the file, simply execute
 
 ```
-nano /etc/systemd/system/skywire-hypervisor.service
+nano /etc/systemd/system/skywire-visor.service
 ```
 
 to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
