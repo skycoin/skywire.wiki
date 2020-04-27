@@ -56,6 +56,7 @@ This writeup includes four sections:
     - downside: 
         - manual setup/installation of the hypervisor on your personal computer
     - rewards: as previously said, only seven nodes (visors) are required to claim the maximum number of rewards for offical Skyminer owners.
+- The Skywire Hypervisor must not be running at all times for the Skywire Visors to work properly. It simply serves as a UI access point to manage your visors
 - The Skywire Proxy Discovery that will enable users to search for proxy connections is WIP and will be published soon
     - this feature is equivalent to the 'Search Services' feature of the Skywire Testnet
 
