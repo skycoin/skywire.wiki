@@ -35,7 +35,7 @@ Requirement to start, you must connect to the hypervisor board via SSH. You may 
 ### Skywire Visor Config File
 First, we need to create the Skywire Visor config file via
 ```
-/usr/bin/skywire-cli visor gen-config -o /etc/skywire-visor.json
+sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-visor.json
 ```
 
 ### Obtain Hypervisor Public Key
@@ -54,7 +54,7 @@ Please note **your hypervisor public key** down - we are going to need it for ed
 You need to edit the Skywire Visor config file and add the public key of your hypervisor:
 Open the file in editing mode via
 ```
-nano /etc/skywire-visor.json
+sudo nano /etc/skywire-visor.json
 ```
 
 Use your arrow keys to scroll down, you need to replace three (3) lines
@@ -90,8 +90,8 @@ so the section should look as follows:
 ### Skywire Visor Systemd Service
 Finally, you need to enable the systemd service to ensure that the Skywire Visor process is being started upon rebooting the board. Execute the following commands:
 ```
-systemctl enable skywire-visor.service
-systemctl start skywire-visor.service
+sudo systemctl enable skywire-visor.service
+sudo systemctl start skywire-visor.service
 ```
 
 That's it, you've just enabled a Skywire Visor running on the hypervisor board.
@@ -127,7 +127,7 @@ WantedBy=multi-user.target
 In case you want to manually create the file, simply execute
 
 ```
-nano /etc/systemd/system/skywire-hypervisor.service
+sudo nano /etc/systemd/system/skywire-hypervisor.service
 ```
 
 to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
@@ -154,7 +154,7 @@ WantedBy=multi-user.target
 In case you want to manually create the file, simply execute
 
 ```
-nano /etc/systemd/system/skywire-visor.service
+sudo nano /etc/systemd/system/skywire-visor.service
 ```
 
 to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
