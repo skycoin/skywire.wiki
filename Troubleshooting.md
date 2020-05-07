@@ -32,11 +32,11 @@ Now you are logged into the manager pi. This is because of the port forwarding r
 
 You obtained the IP address of the pi that is not working by performing the steps in 'Foundation'. In the example, the IP of the pi that isn't working can be accessed it via ssh by typing: ```ssh root@192.168.0.3```
 
-Same steps as above, type yes and enter your password. You are now logged into the renegade pi via SSH session. Please execute ```systemctl status skywire-startup.service``` to check if the node process is running properly. If everything is working correctly then it should look like this: 
+Same steps as above, type yes and enter your password. You are now logged into the renegade pi via SSH session. Please execute ```systemctl status skywire-startup.service``` (or `systemctl status skywire-visor.service` dependent on your Skybian version) to check if the node process is running properly. If everything is working correctly then it should look like this: 
 
 ![service_output](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/service_output.png)
 
-If you receive a different output then it's necessary to obtain further information via `journalctl -u skywire-startup.service`.
+If you receive a different output then it's necessary to obtain further information via `journalctl -u skywire-startup.service` (or `journalctl -u skywire-visor.service` dependent on your Skybian version).
 Reviewing/providing the resulting output may be key in finding the issue. Note that you can scroll down for further output!
 
 ![journal_output](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/journal_output.png)
