@@ -1,112 +1,136 @@
-# Skywire Mainnet installation from source
+# Skywire Mainnet Installation from Source
 
-### Table Of Content
+### Table Of Contents
 
-- [Introduction](#introduction)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Systemd Services](#systemd-services)
-- [Configure initial lunch](#configure-initial-lunch)
-- [Enhancement](#enhancement)
+- [Skywire Mainnet Installation from Source](#skywire-mainnet-installation-from-source)
+    - [Table Of Contents](#table-of-contents)
+  - [Introduction](#introduction)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+      - [Hypervisor Board](#hypervisor-board)
+      - [All Boards](#all-boards)
+  - [Systemd Services](#systemd-services)
+  - [Configure initial lunch](#configure-initial-lunch)
+  - [Enhancement](#enhancement)
+    - [Enable TLS](#enable-tls)
 
 
 ***
 
 ## Introduction
 
-This guide is intended to be used to install the skywire mainnet from source using the compiled packages from [Swywire Mainnet Releases](https://github.com/SkycoinProject/skywire-mainnet/releases)
+This guide is intended to be used for installing the Skywire Mainnet software from source using the compiled packages provided at [Skywire Mainnet Releases](https://github.com/SkycoinProject/skywire-mainnet/releases)
 
-This guide will outline the steps that need to be taken in order to install and use the systemd services for an automated restart of the skywire services after a reboot of the board alongside the needed prerequisites of some SBCs models like the Raspberry PI in order to complete this guide.
+Furthemore, instructions on how to setup the systemd services are included. The systemd services for the Skywire Hypervisor and the Skywire Visor respectively ensure that the processes start automatically
+after rebooting the board, or in the unlikely case that the process might've crashed.
 
+We also outline some necessary prerequisites for some SBCs (single board computer) models like the Raspberry Pi for this guide.
+
+*We used a Raspberry Pi to create this guide but all steps can be done on other board types as well if the prerequisites are guaranteed.*
 
 ## Prerequisites
 
-In order to install skywire mainnet you need to make sure you have the following prerequisites done:
+In order to install Skywire Mainnet you need ensure that the following prerequisites are present:
 
- - Armbian or Raspbian was flashed on the SD card of the board, you can find here the [Armbian image](https://www.armbian.com/download/) suited for you specific board or the latest [Raspbian image](https://www.raspberrypi.org/downloads/raspbian/).
-
- - For the Raspberry Pi boards and extra step needs to be taken to enable the SSH and that’s creating an empty file named `SSH.txt` on the `/boot` partition after flashing the image and before inserting in the board. 
-
- - The board was powered on after writing the image on the SD card.
-
- - The board is connected to your router via the ETH port and the IP that was assigned to it is known, to find the IP of the board check your router on the DHCP Lease page or use an IP scanner tool like Nmap or IP Scanner.
+ - Armbian or Raspbian has been flashed on the micro SD card of the board. You can find the [Armbian image here](https://www.armbian.com/download/) and the latest [Raspbian image here](https://www.raspberrypi.org/downloads/raspbian/).
+ - To enable SSH on Raspbian, an extra step is necessary: creating an empty file named `SSH.txt` on the `/boot` partition after flashing the Raspbian image on the micro SD card. Only once that's done must the micro SD card be inserted into the board. 
+ - The board is running properly using either the Armbian or Raspbian image.
+ - The board is connected to a router/switch within your home network + the board's IP address is known. You can use the DHCP lease page of your router or an IP subnet scan tool like [Nmap/Zenmap](https://nmap.org/zenmap/) or [IP scanner](https://www.advanced-ip-scanner.com/)  etc. to obtain the board's IP address.
 
 
 ## Installation
 
-The board that was used in creating this guide is a Raspberry Pi but the next steps can be done on other board types as well if the previous prerequisites were done.
+Log into your board via SSH using either [PuTTY](https://www.putty.org/) if you're using Windows, or the regular terminal if you're a Mac/Linux user.
 
-Logon the raspberry pi using putty, if you are on Windows. Or if you are a MAC or Linux user, use the `ssh` command like `ssh pi@YOURBOARDIP`, where `YOURBOARDIP` is the IP of your board. The default username and password for Raspbian is `pi/raspberry` for Armbian is `root/1234`.
+The terminal command to use SSH for Mac/Linux users is: `ssh username@YOURBOARDIP`:
+- where `YOURBOARDIP` must be replaced with the previously obtained IP of your board.
+- and `username` must be replaced with the actual username: the default username and password for Raspbian is `pi` (password `raspberry`) and for Armbian it's `root` (password `1234`).
 
-First thing you need to do is to create the appropriate folders `/var/skywire-hypervisor`, `/var/skywire-hypervisor` and a temp folder in `/tmp` `/tmp/bin`:
-
+First thing you need to do is to create the folders `/var/skywire-hypervisor`, `/var/skywire-hypervisor` and a temp folder in `/tmp` `/tmp/bin`:
+```bash
 	sudo mkdir -p /var/skywire-hypervisor
 	
 	sudo mkdir -p /etc/skywire-hypervisor
 	
 	sudo mkdir -p /tmp/bin
-	
-Now download the latest version of the skywire-mainnet package using the following command in the `/tmp` folder.
+```
 
-_NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we will need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is, ask in [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
+Next, download the latest version of the skywire-mainnet package using the following command in the `/tmp` folder.
 
+_NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry Pi we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we would need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is based on, please ask in the [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
+```bash
 	sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.4-test-55015ac/skywire-v0.2.4-test-55015ac-linux-arm.tar.gz -O /tmp/skywire.tar.gz
-
-Extract the downloaded package in the `/tmp/bin` folder we created earlier and remove the unnecessary files
-
+```
+Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessary files:
+```bash
 	sudo tar xvzf /tmp/skywire.tar.gz -C /tmp/bin
 
 	sudo rm -rf /tmp/bin/*.md
-
+```
 Rename the `hypervisor` binary to `skywire-hypervisor`:
-
+```bash
 	sudo mv /tmp/bin/hypervisor /tmp/bin/skywire-hypervisor
-
+```
 Copy the extracted files from `/tmp/bin/` to `/usr/bin/`:
-	
+```bash
 	sudo cp -rf /tmp/bin/* /usr/bin/
+```
 
-Now we start generating the hypervisor and visor config files and adjusting them. First, we will generate the hypervisor config:
+#### Hypervisor Board
+*Perform these steps ONLY on the hypervisor board.*
 
+The next step is to generate the hypervisor and visor config files and adjust them accordingly. 
+First, we will generate the hypervisor config:
+```bash
 	sudo /usr/bin/skywire-hypervisor gen-config -o /etc/skywire-hypervisor.json
-
+```
 By default, the authentication on the hypervisor UI is disabled so we will enable it by:
 
+```bash
 	sudo sed -i 's+"enable_auth": false+"enable_auth": true+g' /etc/skywire-hypervisor.json
 	
 	sudo sed -i 's+.*"db_path".*+"db_path": "/var/skywire-hypervisor/users.db",+' /etc/skywire-hypervisor.json
+```
+The second command from above simply specifies a new path where the `users.db` file should be located in(`/var/skywire-hypervisor/`).
 
-The second command from above just specifies a new path where the `users.db` file should be and thats in `/var/skywire-hypervisor/`.
+Also, TLS is disabled by default which can be enabled for secure HTTP. The details are covered in the [Enhancement](#enhancement) section of this guide.
 
-Also, the TLS is disabled by default which can be enabled for secure HTTP if you want but this will be covered in the Enhancement part of this guide.
+The intented purpose of the hypervisor board is to only run the hypervisor and NOT the visor. Running a Skywire visor process along the Skywire Hypervisor is possible but it depends whether you want to:
+- [run the the hypervisor on one of your boards](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board)
+- or [run the hypervisor locally on your personal computer](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine) thus gaining access to your nodes from anywhere in the world.
 
-Moving on to the visor config you must first know that the hypervisor board was not intended to run also the visor process but you can do so or you can choose to run the hypervisor locally on your PC as explained here.
+The following steps include notes if you've chosen to run the visor process along with the hypervisor process on one of your boards.
 
-_NOTICE that the following steps should be done on all visor boards and also on the hypervisor board if you choose to run them alongside same board. The previous two steps are intended only to be run on the hypervisor board._
 
-Generating the visor config file should be done using this command:
+#### All Boards
+*Perform these steps on all of your boards.*
 
+Generate the visor config file:
+```bash
 	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-visor.json
-	
-Now you need to add on each visor config file the hypervisor public key they are connected to in order for you to see them in the hypervisor UI.
+```
+Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
-To hypervisor key you can find it in the hypervisor config file by doing a `cat` on it and it should be located right at the beginning of the file marked as `public_key`, see the picture below.
+The hypervisor public key can be found in the hypervisor config file. Simply print it using the `cat` command (`cat skywire-hypervisor.json`). The public key should be located right at the beginning of the file marked via `public_key`, looking as follows
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/hypervisor-key.png)
 
-Or use this command to print out the key:
-
+Alternativel, you can simply perform the following command
+```bash
 	cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'
-
-Now that you have it lets add it to the visor config file using:
-
+```
+Copy this public key and paste it in to the visor config files.
+```bash
 	sudo sed -i 's/"hypervisors".*/"hypervisors": [{"public_key": "PUT YOUR HYPERVISOR KEY HERE"}],/' /etc/skywire-visor.json
+```
+Where `PUT YOUR HYPERVISOR KEY HERE` is your hypervisor key.
 
-Where `PUT YOUR HYPERVISOR KEY HERE` is your hypervisor key, here is an example of how the command should look like when the key is added to it.
-
+Here is an example of how the command should look like when the key is added to it.
+```bash
 	sudo sed -i 's/"hypervisors".*/"hypervisors": [{"public_key": "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950"}],/' /etc/skywire-visor.json
+```
 
-The installation and configuration is now done so let's add the systemd services so the hypervisor or visor processes can start automatically if the board reboots.
+That's it, the installation and configuration done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
 
 
 ## Systemd Services
