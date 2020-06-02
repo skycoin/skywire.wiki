@@ -2,7 +2,7 @@
 
 ### Table Of Contents
 
-- [Skywire Mainnet Installation from Source](#skywire-mainnet-installation-from-source)
+- [Skywire Mainnet Installation From Source](#skywire-mainnet-installation-from-source)
     - [Table Of Contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Prerequisites](#prerequisites)
