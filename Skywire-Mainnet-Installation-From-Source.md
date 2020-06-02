@@ -115,7 +115,7 @@ The hypervisor public key can be found in the hypervisor config file. Simply pri
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/hypervisor-key.png)
 
-Alternativel, you can simply perform the following command
+Alternatively, you can simply perform the following command
 ```bash
 	cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'
 ```
@@ -130,65 +130,75 @@ Here is an example of how the command should look like when the key is added to 
 	sudo sed -i 's/"hypervisors".*/"hypervisors": [{"public_key": "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950"}],/' /etc/skywire-visor.json
 ```
 
-That's it, the installation and configuration done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
+That's it, the installation and configuration is done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
 
 
 ## Systemd Services
 
-Now that we have our hypervisor and visors all set up let’s get the systemd services. The services are provided in the skybian image so that's where we will get them from.
+Now that we have our hypervisor and visors all set up, we have to continue with the systemd services. Since the systemd service files are included in the skybian image, we'll use it as source to download them.
 
-If you are running the visor on the hypervisor board you will need both systemd services, the one for hypervisor `skywire-hypervisor.service` and also the one for the visor `skywire-visor.service`. 
-
-For the standalone visor boards just get the visor systemd service `skywire-visor.service`.
+_Please note:_
+- If you are running the visor on the hypervisor board you will need both systemd services, one for the skywire-hypervisor (`skywire-hypervisor.service`) and one for the skywire-visor (`skywire-visor.service`). 
+- Standalone skywire-visor boards should just configure the skywire-visor's systemd service `skywire-visor.service`.
 
 Get the `skywire-hypervisor.service` systemd service:
-
+```bash
 	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skybian/develop/static/skywire-hypervisor.service -O /etc/systemd/system/skywire-hypervisor.service
-
+```
 Get the `skywire-visor.service` systemd service:
-
+```
 	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skybian/develop/static/skywire-visor.service -O /etc/systemd/system/skywire-visor.service
-	
-Enable the systemd services, keep in mind if you are running also the visor on the hypervisor board you need to enable them both on that board.
+```
+
+Next, we need to enable the systemd service(s); make sure to enable both the skywire-hypervisor and the skywire-visor service on your skywire-hypervisor board and only the skywire-visor service on any standalone skywire-visor board.
 
 Enable the `skywire-hypervisor.service` systemd service:
-
+```bash
 	sudo systemctl daemon-reload
 	
 	sudo systemctl enable skywire-hypervisor.service
-
+```
 Enable the `skywire-visor.service` systemd service:
-
+```bash
 	sudo systemctl daemon-reload
 	
 	sudo systemctl enable skywire-visor.service
-
-Run the systemd services, once more i remind you that if you are running also the visor on the hypervisor board you need to start them both.
+```
+Next, we need to start the systemd service(s); same reminder as in the previous step: make sure to start both the skywire-hypervisor and the skywire-visor service on your skywire-hypervisor board and only the skywire-visor service on any standalone skywire-visor board.
 
 Start the `skywire-hypervisor.service` systemd service:
-
+```bash
 	sudo systemctl start skywire-hypervisor.service
-
+```
 Start the `skywire-visor.service` systemd service:
-	
+```bash
 	sudo systemctl start skywire-visor.service
-	
-Other usage of the systemd services is to restart them using for example `sudo systemctl restart skywire-hypervisor.service` or `sudo systemctl restart skywire-visor.service`
+```
+
+Restarting the services, if necessary. can be accomplished using the following commands:
+- for the skywire-hypervisor, use:
+```bash
+sudo systemctl restart skywire-hypervisor.service
+```
+and for the skywire-visor, use:
+```bash
+sudo systemctl restart skywire-visor.service
+```
 
 
-## Configure initial lunch
+## Configure Initial Launch
 
-After we started the hypervisor and visors services, we will open the hypervisor UI and configure our password that we want to set for it.
+After starting the skywire-hypervisor and skywire-visors services, we will open the hypervisor UI and configure the password that we want to use to login.
 
-Open the UI by visiting the hypervisor board IP on port 8000 in a web browser, my IP being `192.168.1.10` i will have to put in the browser `http://192.168.1.10:8000` or if you configured also the TLS you will need to use `https` instead of `http` as `https://192.168.1.10:8000`.
+Open the UI by visiting the hypervisor's board IP on port 8000 in a web browser tab. If your hypervisor's board IP would be `192.168.1.10` you'd have to enter `http://192.168.1.10:8000` in the browser tab. Special note regarding the skywire-hypervisor TLS configuration: use `https` instead of `http`, sp `https://192.168.1.10:8000`.
 
-Once the UI shows in our browser select the `Configure initial lunch` found just below the password field. This will open a pop-up where you put the desired password and confirm with `Set password`
+Once the UI shows up, select the `Configure Initial Launch` found just below the password field. This will open a pop-up where you can enter your individual password; confirm the changes `Set password`
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/conf-init-lunch.png)
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/setpasswdinit.png)
 
-Once the password has been set just login the UI with the new password.
+Once the password has been set you can simply login to the hypervisorUI using the new password.
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/setpasswdsuccess.png)
 
@@ -197,50 +207,50 @@ Once the password has been set just login the UI with the new password.
 
 ### Enable TLS
 
-Before enabling the TLS in the hypervisor config file first we need to generate a certificate for the hypervisor.
+Before enabling TLS in the skywire-hypervisor config file, we need to generate a certificate for the hypervisor.
 
 Download the `generate.sh` script and the `certificate.cnf` configuration file to `/tmp`.
+```bash
+sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skywire-mainnet/master/static/skywire-manager-src/ssl/generate.sh -O /tmp/generate.sh
 
-	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skywire-mainnet/master/static/skywire-manager-src/ssl/generate.sh -O /tmp/generate.sh
-
-	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skywire-mainnet/master/static/skywire-manager-src/ssl/certificate.cnf -O /tmp/certificate.cnf
-
+sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skywire-mainnet/master/static/skywire-manager-src/ssl/certificate.cnf -O /tmp/certificate.cnf
+```
 Adjust the `generate.sh` script to generate the certificate in `/etc/skywire-hypervisor` folder
-
+```bash
 	sudo nano /tmp/generate.sh
-
-Replace `server.key` with `/etc/skywire-hypervisor/key.pem` and `server.crt` with `/etc/skywire-hypervisor/cert.pem`, no the script should look like this.
+```
+Replace `server.key` with `/etc/skywire-hypervisor/key.pem` and `server.crt` with `/etc/skywire-hypervisor/cert.pem`; the script should look like this:
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/tlskey.png)
 
 Save it using `CTRL+x`, type `Y` and press the `ENTER` key.
 
-Optionally you can check and adjust the `certificate.cnf` config file to change the Country Sate and other information. For example, i've ajust it like:
+Optionally, you can check and adjust the `certificate.cnf` config file to change the Country State and some other information. For example, we've adjusted it as follows:
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/certconf.png)
 
-Change the permissions of the scripts so it can be executed.
-
+Lastly, change the permissions of the scripts to enable its execution:
+```bash
 	sudo chmod +x /tmp/generate.sh
-
-Execute the script.
-
+```
+ Execute the script.
+```bash
 	cd /tmp
 
 	sudo ./generate.sh
-
+```
 Now that we have our certificate, let's enable TLS in the hypervisor config file
-
+```bash
 	sudo sed -i 's+"enable_tls": false,+"enable_tls": true,+g' /etc/skywire-hypervisor.json
 	
 	sudo sed -i 's+"tls_cert_file": "",+"tls_cert_file": "/etc/skywire-hypervisor/cert.pem",+g' /etc/skywire-hypervisor.json
 	
 	sudo sed -i 's+"tls_key_file": ""+"tls_key_file": "/etc/skywire-hypervisor/key.pem"+g' /etc/skywire-hypervisor.json
-	
+```
 After you enabled it, restart the hypervisor service using:
-
+```bash
 	sudo systemctl restart skywire-hypervisor.service
-	
-Now open the hypervisor UI using https
+```
+Now, please open the hypervisor UI using https:
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/httpsui.png)
