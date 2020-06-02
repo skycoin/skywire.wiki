@@ -59,7 +59,7 @@ Next, download the latest version of the skywire-mainnet package using the follo
 
 _NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry Pi we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we would need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is based on, please ask in the [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
 ```bash
-	sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.4-test-55015ac/skywire-v0.2.4-test-55015ac-linux-arm.tar.gz -O /tmp/skywire.tar.gz
+	sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.3/skywire-v0.2.3-linux-arm.tar.gz -O /tmp/skywire.tar.gz
 ```
 Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessary files:
 ```bash
