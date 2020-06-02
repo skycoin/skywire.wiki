@@ -10,7 +10,7 @@
       - [Hypervisor Board](#hypervisor-board)
       - [All Boards](#all-boards)
   - [Systemd Services](#systemd-services)
-  - [Configure initial lunch](#configure-initial-lunch)
+  - [Configure Initial Launch](#configure-initial-launch)
   - [Enhancement](#enhancement)
     - [Enable TLS](#enable-tls)
 
