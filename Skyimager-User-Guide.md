@@ -19,6 +19,10 @@ The *Skyimager* enables users to prepare [Skybian](https://github.com/SkycoinPro
 
 This guide will outline the general usage of the *Skyimager* as well as the update procedure to register your new public keys in the [Skywire Whitelisting System](https://whitelist.skycoin.com/) to continue receiving rewards for your Skyminer.
 
+The login data for `Skybian` images is as follows:
+- username: `root`
+- password: `skybian`
+
 ## Installation
 
 To install *Skyimager*, go to the Skybian [release page](https://github.com/SkycoinProject/skybian/releases). On the release page you can download a binary for one of the three major operating systems by clicking on the link corresponding to your operating system. MacOS users should click on the link which contains the word "darwin". After downloading the archive, depending on your operating system, you can unzip the archive by:
