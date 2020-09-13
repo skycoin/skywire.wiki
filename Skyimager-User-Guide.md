@@ -15,7 +15,7 @@
 The *Skyimager* enables users to prepare [Skybian](https://github.com/SkycoinProject/skybian) images designed for the [official Skyminer](https://store.skycoin.com/products/skyminer) running the [Skywire Mainnet](https://github.com/skycoinproject/skywire-mainnet). It can generate an arbitrary number of images ready to be flashed. Users have the option of:
 
 - running the manager UI (hypervisor) locally on your [own machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
-- running it on the [manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Running-HypervisorUI-on-manager-board)
+- running it on the [manager board](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-manager-board)
 
 This guide will outline the general usage of the *Skyimager* as well as the update procedure to register your new public keys in the [Skywire Whitelisting System](https://whitelist.skycoin.com/) to continue receiving rewards for your Skyminer.
 
