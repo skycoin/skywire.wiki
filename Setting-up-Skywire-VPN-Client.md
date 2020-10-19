@@ -1,14 +1,26 @@
-## Setting up Skywire VPN on your machine
+# Skywire VPN Client - Setup
 
-**Note:** Setting up a Skywire VPN is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
+### Introduction
+**Note:** Setting up a Skywire VPN Client is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
 
-### Install Skywire
 
-In order to use the Skywire VPN, you need to install Skywire on your computer. Follow this [guide](https://github.com/skycoin/skywire/wiki/Install-Skywire) to install Skywire. The rest of this guide assumes that you have installed both the Skywire Visor and Hypervisor and generated configuration files. 
+### Table Of Content
+- [Installation](#installation)
+- [Skywire VPN Setup](#skywire-vpn-setup)
+    - [Setup - HypervisorUI](#setup-hypervisorUI)
+    - [Setup - CLI](#setup-cli)
 
-Once you have Skywire installed, you can either continue setting up the VPN in the command line or in through the Hypervisor UI. 
 
-### Setup through Hypervisor UI
+### Installation
+In order to use Skywire VPN, you need to install Skywire on your computer. Follow this [guide](https://github.com/skycoin/skywire/wiki/Install-Skywire) to install Skywire. The rest of this guide assumes that you have installed both the Skywire Visor and Skywire Hypervisor and generated configuration files. 
+
+Once you have Skywire installed, you can either continue [setting up the Skywire VPN Client through the Hypervisor UI](#setup-hypervisorUI) or [via CLI (terminal)](#setup-cli). 
+
+## Skywire VPN Client
+The following sections explain the setup process of the Skywire VPN Client. It's possible by using the hypervisorUI or the regular command line/terminal.
+
+### Setup - HypervisorUI
+<em>This section explains the setup by using the hypervisorUI.</em>
 
 Start the setup by copying the public key of your Hypervisor. In order to access the public key of your Hypervisor open the ` hypervisor-config.json ` file with your prefered editor. Your public key can be found there:
 
@@ -18,9 +30,9 @@ After you copied the public key, open skywire-config.json` with your favorite ed
 
 ![enter_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/8.%20enter%20visor%20pk.png)
 
-Make sure to use `""` around the public key. 
+Make sure to embed the public key with surrounding `""`. 
 
-After you set these values, run the Visor with:
+After you saved the changes, run the Visor with:
 
 `sudo skywire-visor`
 
@@ -28,9 +40,9 @@ Enter your password if prompted. Afterwards, start the Hypervisor with
 
 `hypervisor`
 
-Now navigate to `http://localhost:8000` inside your browser.
+Now navigate to `http://localhost:8000` in your browser.
 
-Inside the Hypervisor UI, click on the Visor you connected and access the `App` tab. 
+Inside the Hypervisor UI, click on the Visor you just connected and access the `Apps` tab. 
 
 ![access_app_tab](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/9.%20enter%20app%20tab.png)
 
@@ -58,13 +70,14 @@ After establishing a transport to the remote, return to the `App` tab and click 
 
 If the connection was established successfully, the circle next to the `vpn-client` will turn green. If the connection is setup and live, the up- and download windows in the bottom right corner will show constant increases in data sent and received. 
 
-**Note:** After starting the VPN client successfully, all the network traffic will be routed through the VPN connection until the connection is shutdown.
+**Note:** After starting the VPN client successfully, <u>all the network traffic will be routed through the VPN connection</u> until the connection is shutdown.
 
-You can close the VPN by clicking the stop button:
+You can close the Skywire VPN by clicking the stop button:
 
 ![close_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/17.%20stop%20vpn-client.png)
 
-### Setup VPN through CLI
+### Setup - CLI
+<em>This section outlines the installation steps by using a regular command-line interface/terminal.</em>
 
 After installing Skywire, open up `skywire-config.json` with your prefered editor. Insert the public key of the VPN server into the `vpn-server` field in the following way:
 
