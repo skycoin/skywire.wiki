@@ -12,11 +12,11 @@ Once you have Skywire installed, you can either continue setting up the VPN in t
 
 Start the setup by copying the public key of your Hypervisor. In order to access the public key of your Hypervisor open the ` hypervisor-config.json ` file with your prefered editor. Your public key can be found there:
 
-![Bildschirmfoto 2020-10-18 um 20.11.24](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.11.24.png)
+![find_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/7.%20find%20hypervisor%20pk.png)
 
 After you copied the public key, open skywire-config.json` with your favorite editor and enter your public key in the following field:
 
-![Bildschirmfoto 2020-10-18 um 20.08.52](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.08.52.png)
+![enter_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/8.%20enter%20visor%20pk.png)
 
 Make sure to use `""` around the public key. 
 
@@ -32,29 +32,29 @@ Now navigate to `http://localhost:8000` inside your browser.
 
 Inside the Hypervisor UI, click on the Visor you connected and access the `App` tab. 
 
-![Bildschirmfoto 2020-10-18 um 20.21.24](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.21.24.png)
+![access_app_tab](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/9.%20enter%20app%20tab.png)
 
 In order to browse for VPN servers available, click on the `Gear` icon next to the VPN client and select `Search`:
 
-![Bildschirmfoto 2020-10-18 um 20.21.46](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.21.46.png)
+![select_gear_icon](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/10.%20select%20gear%20icon.png)
 
-![Bildschirmfoto 2020-10-18 um 20.22.15](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.22.15.png)
+![select_search](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/11.%20search%20remotes.png)
 
 In order to select a remote VPN server, click on the public key and select `Yes` in the popup. Afterwards copy the public key you selected
 
-![Bildschirmfoto 2020-10-19 um 10.31.26](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-19 um 10.31.26.png)
+![copy_remote](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/13.%20copy%20remote.png)
 
 Afterwards, return to the `Routing` tab and establish a transport to the remote you selected as VPN server:
 
-![Bildschirmfoto 2020-10-18 um 20.40.37](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.40.37.png)
+![add_tp](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/14.%20add%20tp.png)
 
-![Bildschirmfoto 2020-10-18 um 20.40.37](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.41.29.png)
+![input_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/15.%20input%20pk%20to%20add%20pt.png)
 
 **Note:** The `stcpr` and `sudph` transport types will be the most performant transport types. Try to establish these transport types first. If these are not available (red circle appears next to the transport) establish a `dmsg` transport.
 
 After establishing a transport to the remote, return to the `App` tab and click the `Start` button next to the VPN client:
 
-### ![Bildschirmfoto 2020-10-18 um 20.45.22](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.45.22.png)
+### ![start_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/16.%20start%20vpn-client.png)
 
 If the connection was established successfully, the circle next to the `vpn-client` will turn green. If the connection is setup and live, the up- and download windows in the bottom right corner will show constant increases in data sent and received. 
 
@@ -62,7 +62,7 @@ If the connection was established successfully, the circle next to the `vpn-clie
 
 You can close the VPN by clicking the stop button:
 
-![Bildschirmfoto 2020-10-18 um 20.47.59](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 20.47.59.png)
+![close_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/17.%20stop%20vpn-client.png)
 
 ### Setup VPN through CLI
 
