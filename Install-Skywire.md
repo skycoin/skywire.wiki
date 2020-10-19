@@ -45,3 +45,5 @@ Afterwards you can generate the *hypervisor* configuration file with
 Now generate the *visor* config with
 
 `skywire-cli visor gen-config`
+
+Lastly, make sure to paste the public key of the hypervisor in the "hypervisors" section of the Visor config file.
