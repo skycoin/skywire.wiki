@@ -1,6 +1,6 @@
 ## Installing Skywire from Source
 
-To install the *hypervisor* and use the *hypervisorUI*, make sure you have Git and Golang installed on your machine. You need Golang version 1.13+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
+To install Skywire from source, make sure you have Git and Golang installed on your machine. You need Golang version 1.13+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
 
 Open the terminal and use `cd` to enter the directory that you downloaded the Go binary to. Run 
 
