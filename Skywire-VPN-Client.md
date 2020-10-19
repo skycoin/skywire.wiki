@@ -38,7 +38,7 @@ Make sure to embed the public key with surrounding `""`.
 
 After you saved the changes, run the Visor with:
 
-`sudo skywire-visor`
+`sudo skywire-visor` (or via `sudo ./skywire-visor` in the Skywire Mainnet directory if `PATH` of `sudo` has not been adjusted.)
 
 Enter your password if prompted. Afterwards, start the Hypervisor with 
 
