@@ -1,3 +1,14 @@
+### Table Of Contents
+- [Installation](#installation)
+    - [Prerequisites](#prerequisites)
+    - [Install Skywire Visor](#install-skywire-visor)
+- [Skywire VPN](#skywire-vpn)
+    - [Configure Skywire VPN Server](#configure-skywire-vpn-server)
+    - [Operating Skywire VPN Server](#operating-skywire-vpn-server)
+
+
+## Installation
+
 ### Prerequisites
 
 In order to run a Skywire VPN server, you need to install
@@ -36,28 +47,31 @@ Finally generate a configuration file with
 skywire-cli visor gen-config 
 ```
 
-### Configure VPN server
+## Skywire VPN Server
+The following outlines configurational & operational aspects of the Skywire VPN Server.
 
-The VPN server can be configured to require a passcode for authentication of clients or be freely accessible. In order to be publicly advertised in Skycoin's service discovery, it is required for the VPN server to be freely accessible. 
+### Configure Skywire VPN Server
+The Skywire VPN server can be configured to require a passcode for authentication of clients or be freely accessible but in order to be publicly advertised in Skycoin's service discovery, it is required for the VPN server to be freely accessible without passcode! 
 
 If you wish to set a passcode, you can pass the following argument to the `skywire-config.json`
 
 ```
 	{
-				"name": "vpn-server",
-				"auto_start": false,
-				"port": 44
-				"args":["-passcode","123456"]
-			}
+		"name": "vpn-server",
+		"auto_start": false,
+		"port": 44,
+		"args":["-passcode","123456"]
+	}
 ```
 
 
 
-In order to autonatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise the VPN server needs to be started manually after the Visor was started. 
+In order to automatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise, the VPN server needs to be started manually after the Visor was started. 
 
-### Running VPN server
+## Operating Skywire VPN Server
+<em>The following assumes that you either use multiple terminals or take care of detaching processes from the terminal yourself.</em>
 
-In order to run the VPN server, first run the Visor
+In order to run the Skywire VPN server, first run the Visor
 
 ```
 sudo skywire-visor
