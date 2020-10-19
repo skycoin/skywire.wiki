@@ -1,10 +1,4 @@
-## Introduction
-
-The *hypervisorUI* allows you to manage and monitor your *skywire-visor* nodes. These *skywire-visor* nodes run the Skywire protocol. They also host the applications that you can use over the Skywire network. The *hypervisorUI* facilitates and aggregates the management of the nodes into one user interface. 
-
-If you want to setup the *hypervisorUI* on your own machine, you need to run the following steps before you flash the images for your Skyminer. That will allow you to manage and monitor your nodes from everywhere. You will not be restricted to using the *hypervisorUI* only from within the local network that the Skyminer is in. 
-
-## Installing the Hypervisor
+## Installing Skywire from Source
 
 To install the *hypervisor* and use the *hypervisorUI*, make sure you have Git and Golang installed on your machine. You need Golang version 1.13+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
 
