@@ -26,7 +26,7 @@ Before you're starting with this guide please turn off all pi's, none of them ne
 
 ## Requirements in Hardware & Software
 
-* Official Skyminer router. You are advised to flash the sd cards of the orange pi prime's with the official images, refer to the [Skyimager Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide) for instructions or [build Skywire from source](https://github.com/SkycoinProject/skywire-mainnet#build-and-run). Manual installation of Skywire works just as fine but needs manual adjustments of setting up systemd services etc.
+* Official Skyminer router. You are advised to flash the sd cards of the orange pi prime's with the official images, refer to the [Skyimager Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide) for instructions or [build Skywire from source](https://github.com/skycoin/skywire/wiki/Install-Skywire-Extended). Manual installation of Skywire works just as fine but needs manual adjustments of setting up systemd services etc.
 * Computer/laptop with LAN port
 * LAN cable
 
@@ -142,8 +142,8 @@ You will need the MAC address of the Skyminer router for this, you can find it o
 
 ## Usage
 Please refer to the 
-- [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine) guide or 
-- [Run HypervisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board) (official images)
+- [Run HypervisorUI on local machine](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-local-machine) guide or 
+- [Run HypervisorUI on manager board](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-manager-board) (official images)
 
 dependent on where the *hypervisorUI* is running. 
 
@@ -172,8 +172,8 @@ Please note down the IP address, we'll need it to access the *hypervisorUI*.
 
 ### Viewing the HypervisorUI
 Please refer to:
-- [this guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Running-HypervisorUI-on-manager-board) if you setup the hypervisor to be executed on one of the boards
-- [this guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine) if you setup the hypervisor to run locally on your own machine
+- [this guide](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-manager-board) if you setup the hypervisor to be executed on one of the boards
+- [this guide](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-local-machine) if you setup the hypervisor to run locally on your own machine
 
 
 ## Troubleshooting
