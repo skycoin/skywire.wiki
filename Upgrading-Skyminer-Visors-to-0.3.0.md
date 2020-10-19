@@ -60,7 +60,7 @@ In order to confirm that the upgrade was successful, check the version number in
 
 The Hypervisor should be upgraded last. Make sure you have upgraded all your Visors before you upgrade the Hypervisor.
 
-In order to upgrade the Hypervisor, open the terminal on your computer (use PuTTY)[https://putty.org/] on Windows). Once opened, enter the following command and swap out the IP used with the IP of the Hypervisor board (i.e. the IP assigned to the Skyminer router - this requires the [port forwarding rules](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules) to be present):
+In order to upgrade the Hypervisor, open the terminal on your computer (use [PuTTY](https://putty.org/) on Windows). Once opened, enter the following command and swap out the IP used with the IP of the Hypervisor board (i.e. the IP assigned to the Skyminer router - this requires the [port forwarding rules](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules) to be present):
 
 ```bash
 ssh root@192.168.1.10
