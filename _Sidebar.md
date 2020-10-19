@@ -32,7 +32,7 @@
 - [Run Skywire Visor on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-Skywire-Visor-on-manager-board)
 
 ### VPN
-- [Setup VPN Server](https://github.com/skycoin/skywire/wiki/Setting-up-Skywire-VPN-server)
+- [Skywire VPN Server](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Server)
 - [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client)
 
 ### Socks Proxy
