@@ -1,4 +1,4 @@
-# Skywire VPN Client - Setup
+# Skywire VPN Client
 
 ### Introduction
 **Note:** Setting up a Skywire VPN Client is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
@@ -75,6 +75,8 @@ If the connection was established successfully, the circle next to the `vpn-clie
 You can close the Skywire VPN by clicking the stop button:
 
 ![close_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/17.%20stop%20vpn-client.png)
+
+***
 
 ### Setup - CLI
 <em>This section outlines the installation steps by using a regular command-line interface/terminal.</em>
