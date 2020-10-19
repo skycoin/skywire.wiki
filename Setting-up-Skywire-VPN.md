@@ -4,7 +4,7 @@
 
 ### Install Skywire
 
-In order to use the Skywire VPN, you need to install Skywire on your computer. Follow this [guide](linktoguide.com) to install Skywire. The rest of this guide assumes that you have installed both the Skywire Visor and Hypervisor and generated configuration files. 
+In order to use the Skywire VPN, you need to install Skywire on your computer. Follow this [guide](https://github.com/skycoin/skywire/wiki/Install-Skywire) to install Skywire. The rest of this guide assumes that you have installed both the Skywire Visor and Hypervisor and generated configuration files. 
 
 Once you have Skywire installed, you can either continue setting up the VPN in the command line or in through the Hypervisor UI. 
 
