@@ -1,7 +1,8 @@
-# Setting up Skywire VPN Server
+# Skywire VPN Server
 
 ### Introduction
-This guide explains the setup procedure and includes operating instructions of the Skywire VPN Server. 
+This guide explains the setup procedure and includes operating instructions of the Skywire VPN Server.
+Please refer to the [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client) guide out in case you want to use <em>Skywire VPN</em> as a client by using the Skywire VPN Client.
 
 Please note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
 
