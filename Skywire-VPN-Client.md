@@ -2,7 +2,7 @@
 
 ### Introduction
 This guide explains the setup procedure and includes operating instructions of the Skywire VPN Client.
-Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client) guide out in case you want to run a Skywire VPN Server for <em>Skywire VPN</em>.
+Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Server) guide out in case you want to run a Skywire VPN Server for <em>Skywire VPN</em>.
 
 **Note:** Setting up a Skywire VPN Client is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
 
