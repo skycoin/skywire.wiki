@@ -1,4 +1,4 @@
-# Skywire Mainnet Installation from Source
+# Skywire Mainnet Installation from Source Extended Version
 
 ### Table Of Contents
   - [Introduction](#introduction)
