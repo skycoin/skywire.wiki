@@ -1,6 +1,6 @@
 ## Setting up Skywire VPN on your machine
 
-**Note:** Setting up a Skywire VPN is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. 
+**Note:** Setting up a Skywire VPN is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
 
 ### Install Skywire
 
@@ -50,7 +50,7 @@ Afterwards, return to the `Routing` tab and establish a transport to the remote 
 
 ![input_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/15.%20input%20pk%20to%20add%20pt.png)
 
-**Note:** The `stcpr` and `sudph` transport types will be the most performant transport types. Try to establish these transport types first. If these are not available (red circle appears next to the transport) establish a `dmsg` transport.
+**Note:** The `stcpr` and `sudph` transport types will have the best performance. Try to establish these transport types first. If these are not available (red circle appears next to the transport) establish a `dmsg` transport.
 
 After establishing a transport to the remote, return to the `App` tab and click the `Start` button next to the VPN client:
 
