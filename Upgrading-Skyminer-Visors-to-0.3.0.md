@@ -10,6 +10,8 @@ Due to technical issues with release 0.2.3, this update needs to be performed ma
 
 It is recommended to start with updating the Skywire Visors before updating the Hypervisor. 
 
+<u>In case the hypervisorUI is not available</u> and this upgrade cannot be performed, please refer to the [Skyimager guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide) to flash the newest version of the Skybian images.
+
 ### Updating Skywire Visors
 
 Start by accessing the Hypervisor UI and select the first of your registered Visors. 
