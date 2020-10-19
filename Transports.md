@@ -13,3 +13,7 @@ Each *Transport* is represented as a unique 16 byte (128 bit) UUID value called 
 ### `dmsg`
 
 `dmsg` transport connects two visors with the help of an intermediary relay server. It is the least performant transport. It is available between any two Visors with an internet connection however. 
+
+### `stcp`
+
+`stcp` transport is a simple TCP based transport. It does not use any negotiation or address resolution servers but relies on a local Pubkey to IP mapping that needs to be generated manually. 
