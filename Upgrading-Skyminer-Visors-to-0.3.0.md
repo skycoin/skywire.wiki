@@ -41,7 +41,7 @@ Selecting `Full Terminal` will open up a second browser tab/window. Depending on
 Once opened, copy and paste the following command into the command line and hit `Enter`:
 
 ```bash
- curl https://raw.githubusercontent.com/SkycoinProject/skybian/feature/update-manually/static/update-manually.sh | bash -s v0.3.0-test-55015ac
+curl https://raw.githubusercontent.com/skycoin/skybian/master/static/update-manually.sh | bash -s v0.3.0
 ```
 
 **Note:** In certain browsers using shortcuts to paste into the command will not work. If pasting via shortcut does not work, you can try to use the browser's menu to select `Paste`. 
@@ -71,7 +71,7 @@ Once you hit enter, insert the password for the board. By default that password 
 Once you are logged into the hypervisor board, paste the following command and hit `Enter`:
 
 ```bash
- curl https://raw.githubusercontent.com/SkycoinProject/skybian/feature/update-manually/static/update-manually.sh | bash -s v0.3.0-test-55015ac
+curl https://raw.githubusercontent.com/skycoin/skybian/master/static/update-manually.sh | bash -s v0.3.0
 ```
 
 After the script executed, return to the Hypervisor UI and log in. The UI should now be upgraded and look similar to the below image:
