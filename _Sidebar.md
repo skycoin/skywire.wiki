@@ -33,7 +33,7 @@
 
 ### VPN
 - [Setup VPN Server](https://github.com/skycoin/skywire/wiki/Setting-up-Skywire-VPN-server)
-- [Setup VPN Client](https://github.com/skycoin/skywire/wiki/Setting-up-Skywire-VPN)
+- [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client)
 
 ### Socks Proxy
 - [Skywire SOCKS5 Proxy User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-SOCKS5-Proxy-User-Guide)
