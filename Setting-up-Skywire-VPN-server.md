@@ -1,1 +1,80 @@
-Test text
+### Prerequisites
+
+In order to run a Skywire VPN server, you need to install
+
+- Golang v1.13 or higher
+- `ip` command
+- `git`
+
+The Skywire VPN server currently only runs on Linux machines. 
+
+**Note:** For ease of setting up a connection to your VPN server, it is recommended to deploy the VPN server on a machine with a public IP. This will allow clients to establish `stcpr` transports which use a simple TCP connection instead of relayed connections over `dmsg`. 
+
+### Install Skywire Visor
+
+Start by cloning the Skywire repo
+
+```
+git clone https://github.com/skycoin/skywire
+```
+
+Change directories into the repository
+
+```
+cd skywire
+```
+
+Build and install Skywire with 
+
+```
+make build; make install
+```
+
+Finally generate a configuration file with
+
+```
+skywire-cli visor gen-config 
+```
+
+### Configure VPN server
+
+The VPN server can be configured to require a passcode for authentication of clients or be freely accessible. In order to be publicly advertised in Skycoin's service discovery, it is required for the VPN server to be freely accessible. 
+
+If you wish to set a passcode, you can pass the following argument to the `skywire-config.json`
+
+```
+	{
+				"name": "vpn-server",
+				"auto_start": false,
+				"port": 44
+				"args":["-passcode","123456"]
+			}
+```
+
+
+
+In order to autonatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise the VPN server needs to be started manually after the Visor was started. 
+
+### Running VPN server
+
+In order to run the VPN server, first run the Visor
+
+```
+sudo skywire-visor
+```
+
+**Note:** The VPN server requires root privileges to setup a TUN interface and configure the systems routing rules. 
+
+Afterwards, start the VPN server with 
+
+```
+skywire-cli visor start-app vpn-server
+```
+
+In order to stop the VPN server you can either stop the Visor or run
+
+```
+skywire-cli visor stop-app vpn-server
+```
+
+
