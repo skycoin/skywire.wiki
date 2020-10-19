@@ -1,5 +1,6 @@
 <div align="center">
 <h1>Welcome to the Skywire Mainnet wiki!</h1>
+</div>
 
 ## Organization
 <ul>
@@ -15,7 +16,6 @@
         <a href="https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Authentication-System">Skywire Authentication System</a>
     </li>
 </ul>
-</div>
 
 ***
 
