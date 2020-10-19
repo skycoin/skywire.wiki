@@ -14,6 +14,7 @@ Please note that the configuration & starting/stopping of the Skywire VPN Server
     - [Configure Skywire VPN Server](#configure-skywire-vpn-server)
     - [Operating Skywire VPN Server](#operating-skywire-vpn-server)
 
+***
 
 ## Installation
 
