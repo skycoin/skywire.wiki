@@ -14,23 +14,23 @@ Start by accessing the Hypervisor UI and select the first of your registered Vis
 
 
 
-![Bildschirmfoto 2020-10-18 um 19.03.05](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.03.05.png)
+![select_visor](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/1.%20select_visor.png)
 
 
 
 Next, click on the `Terminal` button. Inside the popup, select `Full Terminal`
 
- ![Bildschirmfoto 2020-10-18 um 19.03.55](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.03.55.png)
+ ![select_terminal](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/2.%20select%20terminal.png)
 
 
 
-![Bildschirmfoto 2020-10-18 um 19.04.18](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.04.18.png)
+![select_full_terminal](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/3.%20select%20full%20terminal.png)
 
 
 
 Selecting `Full Terminal` will open up a second browser tab/window. Depending on your settings, you will have to manually confirm that you want to allow a second window/tab to be opened. This second tab allows you to execute commands on your Visor. Check that the newly opened window looks similar to the below image:
 
-![Bildschirmfoto 2020-10-18 um 19.04.50](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.04.50.png)
+![dmsgpty-ui](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/4.%20dmsgpty-ui.png)
 
 
 
@@ -42,7 +42,7 @@ Once opened, copy and paste the following command into the command line and hit 
 
 **Note:** In certain browsers using shortcuts to paste into the command will not work. If pasting via shortcut does not work, you can try to use the browser's menu to select `Paste`. 
 
-![Bildschirmfoto 2020-10-18 um 19.06.53](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.06.53.png)
+![paste_into_dmsgpty_ui](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/5.%20paste%20into%20dmsgpty-ui.png)
 
 
 
@@ -72,4 +72,4 @@ Once you are logged into the skybian board, paste the following command and hit 
 
 After the script executed, return to the Hypervisor UI and log in. The UI should now be updated and look similar to the below image:
 
-![Bildschirmfoto 2020-10-18 um 19.50.48](/Users/rudikleine/Desktop/Bildschirmfoto 2020-10-18 um 19.50.48.png)
+![updated_ui](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/6.%20updated%20hypervisorui.png)
