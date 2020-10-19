@@ -1,3 +1,8 @@
+### Introduction
+This guide explains the setup procedure and includes operating instructions of the Skywire VPN Server. 
+
+Please note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
+
 ### Table Of Contents
 - [Installation](#installation)
     - [Prerequisites](#prerequisites)
