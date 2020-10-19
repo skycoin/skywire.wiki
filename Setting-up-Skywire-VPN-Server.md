@@ -1,3 +1,5 @@
+# Setting up Skywire VPN Server
+
 ### Introduction
 This guide explains the setup procedure and includes operating instructions of the Skywire VPN Server. 
 
