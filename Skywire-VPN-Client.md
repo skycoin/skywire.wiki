@@ -9,7 +9,7 @@ Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki
 
 ### Table Of Contents
 - [Installation](#installation)
-- [Skywire VPN Setup](#skywire-vpn-setup)
+- [Skywire VPN Client Setup](#skywire-vpn-client-setup)
     - [Setup - HypervisorUI](#setup-hypervisorUI)
     - [Setup - CLI](#setup-cli)
 
@@ -20,7 +20,7 @@ In order to use Skywire VPN, you need to install Skywire on your computer. Follo
 
 Once you have Skywire installed, you can either continue [setting up the Skywire VPN Client through the Hypervisor UI](#setup-hypervisorUI) or [via CLI (terminal)](#setup-cli). 
 
-## Skywire VPN Client
+## Skywire VPN Client Setup
 The following sections explain the setup process of the Skywire VPN Client. It's possible by using the hypervisorUI or the regular command line/terminal.
 
 ### Setup - HypervisorUI
