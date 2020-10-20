@@ -10,7 +10,7 @@ Please note that the configuration & starting/stopping of the Skywire VPN Server
 - [Installation](#installation)
     - [Prerequisites](#prerequisites)
     - [Install Skywire Visor](#install-skywire-visor)
-- [Skywire VPN](#skywire-vpn)
+- [Skywire VPN Server](#skywire-vpn-server)
     - [Configure Skywire VPN Server](#configure-skywire-vpn-server)
     - [Operating Skywire VPN Server](#operating-skywire-vpn-server)
 
