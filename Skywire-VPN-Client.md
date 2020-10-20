@@ -10,8 +10,8 @@ Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki
 ### Table Of Contents
 - [Installation](#installation)
 - [Skywire VPN Client Setup](#skywire-vpn-client-setup)
-    - [Setup - HypervisorUI](#setup-hypervisorUI)
-    - [Setup - CLI](#setup-cli)
+    - [Setup - HypervisorUI](#setup---hypervisorUI)
+    - [Setup - CLI](#setup---cli)
 
 ***
 
