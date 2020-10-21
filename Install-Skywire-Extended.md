@@ -56,7 +56,7 @@ Next, download the latest version of the skywire-mainnet package using the follo
 
 _NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry Pi we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we would need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is based on, please ask in the [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
 ```bash
-	sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.3/skywire-v0.2.3-linux-arm.tar.gz -O /tmp/skywire.tar.gz
+	sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.3.0/skywire-v0.3.0-linux-arm.tar.gz -O /tmp/skywire.tar.gz
 ```
 Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessary files:
 ```bash
@@ -118,13 +118,13 @@ Alternatively, you can simply perform the following command
 ```
 Copy this public key and paste it in to the visor config files.
 ```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [{"public_key": "PUT YOUR HYPERVISOR KEY HERE"}],/' /etc/skywire-visor.json
+	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "PUT YOUR HYPERVISOR KEY HERE" ],/' /etc/skywire-visor.json
 ```
 Where `PUT YOUR HYPERVISOR KEY HERE` is your hypervisor key.
 
 Here is an example of how the command should look like when the key is added to it.
 ```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [{"public_key": "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950"}],/' /etc/skywire-visor.json
+	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950" ],/' /etc/skywire-visor.json
 ```
 
 That's it, the installation and configuration is done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
