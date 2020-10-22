@@ -65,11 +65,7 @@ Use your arrow keys to scroll down, you need to replace three (3) lines
 ```
 with
 ```
-"hypervisors": [
-        {
-                "public_key": "replace_with_public_key_of_your_hypervisor"
-        }
-],
+"hypervisors": [ "replace_with_public_key_of_your_hypervisor" ],
 "apps_path": "/usr/bin/apps",
 "local_path": "/var/skywire-visor/apps",
 ```
@@ -77,11 +73,7 @@ with
 In this example the public key of the hypervisor is `034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a`
 so the section should look as follows:
 ```
-"hypervisors": [
-        {
-            "public_key": "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a" 
-        }
-],
+"hypervisors": [ "034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a" ],
 "apps_path": "/usr/bin/apps",
 "local_path": "/var/skywire-visor/apps",
 ```
