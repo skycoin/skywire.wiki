@@ -107,9 +107,9 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 	
 `sudo mkdir -p /tmp/{bin,log,run}`
 	
-9. Download skywire-mainnet v0.2.3:	
+9. Download skywire-mainnet v0.3.0:
 
-`sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.2.3/skywire-v0.2.3-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+`sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.3.0/skywire-v0.3.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
 
 10. Extract and move the extracted files:
 
