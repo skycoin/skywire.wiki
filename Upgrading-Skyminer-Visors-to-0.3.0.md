@@ -9,7 +9,7 @@ Users running version 0.2.3 on their Skyminer boards are strongly encouraged to 
 
 Due to technical issues with release 0.2.3, this upgrade needs to be performed manually for all Visors. In the future, upgrades & updates in general will be performed in a more streamlined manner via an inbuilt update mechanism. 
 
-It is recommended to start with updating the Skywire Visors before updating the Hypervisor. 
+<strong>Important:</strong> It is recommended to start with updating the Skywire Visors <u>before</u> updating the Hypervisor. 
 
 <u>In case the hypervisorUI is not available</u> and this upgrade cannot be performed, please refer to the [Skyimager User Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide) to flash the newest version of the Skybian images.
 
