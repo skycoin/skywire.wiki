@@ -8,7 +8,8 @@
 - [Setup](#setup)
    - [Skywire Visor Config File](#skywire-visor-config-file)
    - [Obtain Hypervisor Public Key](#obtain-hypervisor-public-key)
-   - [Edit Skywire Visor Config File](#edit-skywire-visor-config-file)
+   - [Skybian below v0.1.3 - Edit Skywire Visor Config File](#skybian-below-v013---edit-skywire-visor-config-file)
+   - [Skybian v0.1.3 - Edit Skywire Visor Config File](#skybian-v013---edit-skywire-visor-config-file)
    - [Skywire Visor Systemd Service](#skywire-visor-systemd-service)
 - [Appendix](#appendix)
    - [Systemd Service Files](#systemd-service-files)
@@ -21,6 +22,8 @@ The Skyimager lets you choose between running the hypervisorUI locally on your p
 
 Users, that chose to run the hypervisorUI on the hypervisor board might want to enable running another Skywire Visor on the hypervisor board.
 This is due to the fact, that DIY user are required to have 8 running visors to obtain the full reward shares. Details are in the [Skywire Mainnet Rules Article](https://github.com/SkycoinProject/skywire-mainnet/blob/master/mainnet_rules.md).
+
+*Please note that this guide includes separate instructions for Skybian images of v0.1.3 and versions below that.*
 
 # Setup
 The Skybian base image provides everything that's needed to run a visor on the hypervisor board.
@@ -50,12 +53,14 @@ It will return your hypervisor's public key, in this example we'll use:
 
 Please note **your hypervisor public key** down - we are going to need it for editing the Skywire Visor config file.
 
-### Edit Skywire Visor Config File
+### Skybian below v0.1.3 - Edit Skywire Visor Config File
 You need to edit the Skywire Visor config file and add the public key of your hypervisor:
 Open the file in editing mode via
 ```
 sudo nano /etc/skywire-visor.json
 ```
+
+What you're seeing is the Skywire visor file that's in JSON format. Please take the time to read up of strictly follow the next steps to not break the formatting.
 
 Use your arrow keys to scroll down, you need to replace three (3) lines
 ```
@@ -77,6 +82,166 @@ so the section should look as follows:
 "apps_path": "/usr/bin/apps",
 "local_path": "/var/skywire-visor/apps",
 ```
+**It is absolutely crucial that you use your own hypervisor's public key!**
+
+### Skybian v0.1.3 - Edit Skywire Visor Config File
+You need to edit several lines of the new Skywire Visor config file and add the public key of your hypervisor:
+Open the file in editing mode via
+```
+sudo nano /etc/skywire-visor.json
+```
+
+What you're seeing is the Skywire visor file that's in JSON format. Please take the time to read up of strictly follow the next steps to not break the formatting.
+Skybian v0.1.3 requires you to replace multiple lines in the file. The following outlines every section that must be replaced.
+
+
+#### Replace dmsgpty
+```
+"dmsgpty": {
+		"port": 22,
+		"authorization_file": "./dmsgpty/whitelist.json",
+		"cli_network": "unix",
+		"cli_address": "/tmp/dmsgpty.sock"
+	},
+```
+with
+```
+"dmsgpty": {
+		"port": 22,
+		"authorization_file": "/var/skywire-visor/dsmgpty/whitelist.json",
+		"cli_network": "unix",
+		"cli_address": "/run/skywire-visor/dmsgpty/cli.sock"
+	},
+```
+
+#### Replace transport
+```
+"transport": {
+		"discovery": "http://transport.discovery.skywire.skycoin.com",
+		"address_resolver": "http://address.resolver.skywire.skycoin.com",
+		"log_store": {
+			"type": "file",
+			"location": "./transport_logs"
+		},
+		"trusted_visors": null
+	},
+```
+with
+```
+"transport": {
+		"discovery": "http://transport.discovery.skywire.skycoin.com",
+		"address_resolver": "http://address.resolver.skywire.skycoin.com",
+		"log_store": {
+			"type": "file",
+			"location": "/var/skywire-visor/transports"
+		},
+		"trusted_visors": null
+	},
+```
+
+#### Replace launcher
+```
+"launcher": {
+		"discovery": {
+			"update_interval": "30s",
+			"proxy_discovery_addr": "http://service.discovery.skycoin.com"
+		},
+		"apps": [
+			{
+				"name": "skychat",
+				"args": [
+					"-addr",
+					":8001"
+				],
+				"auto_start": true,
+				"port": 1
+			},
+			{
+				"name": "skysocks",
+				"auto_start": true,
+				"port": 3
+			},
+			{
+				"name": "skysocks-client",
+				"auto_start": false,
+				"port": 13
+			},
+			{
+				"name": "vpn-server",
+				"auto_start": false,
+				"port": 44
+			},
+			{
+				"name": "vpn-client",
+				"auto_start": false,
+				"port": 43
+			}
+		],
+		"server_addr": "localhost:5505",
+		"bin_path": "./apps",
+		"local_path": "./local"
+	},
+```
+with
+```
+"launcher": {
+		"discovery": {
+			"update_interval": "30s",
+			"proxy_discovery_addr": "http://service.discovery.skycoin.com"
+		},
+		"apps": [
+			{
+				"name": "skychat",
+				"args": [
+					"-addr",
+					":8001"
+				],
+				"auto_start": true,
+				"port": 1
+			},
+			{
+				"name": "skysocks",
+				"auto_start": true,
+				"port": 3
+			},
+			{
+				"name": "skysocks-client",
+				"args": [
+					"-addr",
+					":1080"
+				],
+				"auto_start": false,
+				"port": 13
+			},
+			{
+				"name": "vpn-server",
+				"auto_start": false,
+				"port": 44
+			},
+			{
+				"name": "vpn-client",
+				"auto_start": false,
+				"port": 43
+			}
+		],
+		"server_addr": "localhost:5505",
+		"bin_path": "/usr/bin/apps",
+		"local_path": "/var/skywire-visor/apps"
+	},
+```
+
+#### Replace hypervisors
+```
+"hypervisors": [],
+```
+In this example the public key of the hypervisor is `034dd65bb5b5c9335abc04f4000c9a969eaea0592ac9e0aadab6ca6e192c74b85a`
+so the section should look as follows:
+```
+"hypervisors": [
+		"032a4a847d67c5d5ff03da000d9d3e4565aecdfb7c15a42029ff2340e53363335e"
+	],
+```
+
 **It is absolutely crucial that you use your own hypervisor's public key!**
 
 ### Skywire Visor Systemd Service
@@ -124,7 +289,7 @@ sudo nano /etc/systemd/system/skywire-hypervisor.service
 
 to open a file editor and then paste the content and save via `ctrl + x` and confirm the changes with `y`.
 
-#### Skywire Visor Systemd Service File
+### Skywire Visor Systemd Service File
 ```
 [Unit]
 Description=Skywire Visor
