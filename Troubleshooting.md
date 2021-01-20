@@ -41,6 +41,7 @@ Reviewing/providing the resulting output may be key in finding the issue. Note t
 
 ![journal_output](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/troubleshooting/journal_output.png)
 
+Alternatively, you can simply pipe the output into a file and use an SFTP client of your choice (e.g. [FileZilla](https://filezilla-project.org/)) or the scp command to download it on your computer.
 ***
 
 ## Online Status Verification
