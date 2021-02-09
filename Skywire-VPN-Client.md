@@ -26,23 +26,13 @@ The following sections explain the setup process of the Skywire VPN Client. It's
 ### Setup - HypervisorUI
 <em>This section explains the setup by using the hypervisorUI.</em>
 
-Start the setup by copying the public key of your Hypervisor. In order to access the public key of your Hypervisor open the ` hypervisor-config.json ` file with your prefered editor. Your public key can be found there:
+First, navigate to the directory you cloned Skywire into. In that directory, run 
 
-![find_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/7.%20find%20hypervisor%20pk.png)
+```
+skywire-cli visor gen-config --is-hypervisor
+```
 
-After you copied the public key, open skywire-config.json` with your favorite editor and enter your public key in the following field:
-
-![enter_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/8.%20enter%20visor%20pk.png)
-
-Make sure to embed the public key with surrounding `""`. 
-
-After you saved the changes, run the Visor with:
-
-`sudo skywire-visor` (or via `sudo ./skywire-visor` in the Skywire Mainnet directory if `PATH` of `sudo` has not been adjusted.)
-
-Enter your password if prompted. Afterwards, start the Hypervisor with 
-
-`hypervisor`
+This generates a config that will expose the hypervisorUI.
 
 Now navigate to `http://localhost:8000` in your browser.
 
@@ -59,6 +49,10 @@ In order to browse for VPN servers available, click on the `Gear` icon next to t
 In order to select a remote VPN server, click on the public key and select `Yes` in the popup. Afterwards copy the public key you selected
 
 ![copy_remote](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/13.%20copy%20remote.png)
+
+You can also enable the `killswitch` checkbox. The killswitch being enabled will prevent any traffic leaving your machine other than through 
+
+an encrypted VPN connection. 
 
 Afterwards, return to the `Routing` tab and establish a transport to the remote you selected as VPN server:
 
