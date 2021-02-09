@@ -69,13 +69,13 @@ If you wish to set a passcode, you can pass the following argument to the `skywi
 		"name": "vpn-server",
 		"auto_start": false,
 		"port": 44,
-		"args":["-passcode","123456"]
+		"args":["-passcode","123456", "-secure", "true"]
 	}
 ```
 
 
 
-In order to automatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise, the VPN server needs to be started manually after the Visor was started. 
+In order to automatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise, the VPN server needs to be started manually after the Visor was started. The "-secure" flag prevents VPN client users from SSH'ing into the VPN-server's machine. It defaults to true.
 
 ## Operating Skywire VPN Server
 <em>The following assumes that you either use multiple terminals or take care of detaching processes from the terminal yourself.</em>
