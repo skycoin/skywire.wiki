@@ -140,11 +140,11 @@ _Please note:_
 
 Get the `skywire-hypervisor.service` systemd service:
 ```bash
-	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skybian/develop/static/skywire-hypervisor.service -O /etc/systemd/system/skywire-hypervisor.service
+	sudo wget -c https://raw.githubusercontent.com/skycoin/skybian/master/static/skywire-hypervisor.service -O /etc/systemd/system/skywire-hypervisor.service
 ```
 Get the `skywire-visor.service` systemd service:
 ```
-	sudo wget -c https://raw.githubusercontent.com/SkycoinProject/skybian/develop/static/skywire-visor.service -O /etc/systemd/system/skywire-visor.service
+	sudo wget -c https://raw.githubusercontent.com/skycoin/skybian/master/static/skywire-visor.service -O /etc/systemd/system/skywire-visor.service
 ```
 
 Next, we need to enable the systemd service(s); make sure to enable both the skywire-hypervisor and the skywire-visor service on your skywire-hypervisor board and only the skywire-visor service on any standalone skywire-visor board.
