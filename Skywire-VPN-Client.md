@@ -54,6 +54,8 @@ You can also enable the `killswitch` checkbox. The killswitch being enabled will
 
 an encrypted VPN connection. 
 
+![killswitch](https://raw.githubusercontent.com/SkycoinProject/User-Manuals/master/Skywire/killswitch.png)
+
 Afterwards, return to the `Routing` tab and establish a transport to the remote you selected as VPN server:
 
 ![add_tp](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/14.%20add%20tp.png)
