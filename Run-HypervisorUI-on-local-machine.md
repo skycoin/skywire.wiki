@@ -46,7 +46,7 @@ Next, you need to install Git. This can be done with
 
 You can now clone the `skywire-mainnet` repo with:
 
-`git clone https://github.com/SkycoinProject/skywire-mainnet.git`
+`git clone https://github.com/skycoin/skywire.git`
 
 Enter the directory with 
 
@@ -109,7 +109,7 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 	
 9. Download skywire-mainnet v0.3.0:
 
-`sudo wget -c https://github.com/SkycoinProject/skywire-mainnet/releases/download/v0.3.0/skywire-v0.3.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.3.0/skywire-v0.3.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
 
 10. Extract and move the extracted files:
 
