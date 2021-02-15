@@ -44,13 +44,13 @@ Next, you need to install Git. This can be done with
 
 `sudo apt install git-all`(for users of Debian based Linux distributions)
 
-You can now clone the `skywire-mainnet` repo with:
+You can now clone the `skywire` repo with:
 
 `git clone https://github.com/skycoin/skywire.git`
 
 Enter the directory with 
 
-`cd skywire-mainnet`
+`cd skywire`
 
 Build and install by running
 
