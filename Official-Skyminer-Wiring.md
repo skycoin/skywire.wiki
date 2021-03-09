@@ -29,6 +29,7 @@ You can contact the team by:
 * [Power Switching Unit](#power-switching-unit)
 * [Inlet Power Module Fuse Switch](#inlet-power-module-fuse-switch)
 * [PCB Power Distribution Boards](#pcb-power-distribution-boards)
+* [PSU Troubleshooting](#psu-troubleshooting)
 
 ## Safety Precautions
 It’s important that you assemble and operate this product and all components in strict accordance with the instructions in this manual.
@@ -83,3 +84,31 @@ The power switching unit is also being called as 'PSU'.
 <img src="https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/wiring/IMG_8076.JPG"
      alt="Individual Power Switches" /><br>
 </div>
+
+***
+
+## PSU Troubleshooting
+In case one or multiple orange pi prime boards do not turn on & appear to be DOA (dead on arrival), it's often times useful to double-check the output voltage of the PSU. This process requires a multimeter or voltmeter. The following instructions are written & have been tested on a multimeter.
+
+The output voltage of the PSU is expected to be ~5.0 V. In some cases, individual orange pi prime boards require a higher voltage than that before working properly (maximum 5.3 V).
+
+In addition to the general safety precautions, please make sure to:
+- remember to not operate on live equipment, ever! 
+- disconnect the power cords of the orange pi prime boards 
+- disconnect the power cord of the Skyminer router
+
+Adjusting the PSU requires a multimeter:
+- please follow the safety instructions provided by the producer of your multimeter
+- attach the black measuring line to COM on your multimeter
+- attach the red measuring line to mAVΩ on your multimeter
+- set the multimeter to DC and the range to 20 V
+
+The terminal bar on the PSU can be used to measure the output voltage as well as to adjust the output voltage via adjustment screw.
+<u>Note that adjusting the output voltage using the adjustment screw should never be done when the system is energized!</u>
+
+Measuring the output voltage on the PSU terminal bar can be done by:
+- connecting the black measuring line to one of the COM screws 
+- connecting the red measuring line to one of the V+ screws
+
+You can change the output voltage with the mentioned adjustment screw. Please disconnect the power cord first before proceeding.
+Turn the adjustment screw and check the resulting voltage change with the multimeter procedure.
