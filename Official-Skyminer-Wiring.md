@@ -106,6 +106,9 @@ Adjusting the PSU requires a multimeter:
 The terminal bar on the PSU can be used to measure the output voltage as well as to adjust the output voltage via adjustment screw.
 <u>Note that adjusting the output voltage using the adjustment screw should never be done when the system is energized!</u>
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/wiring/terminal-bar_psu_skyminer.JPG" alt="PSU terminal bar measurement info." /><br>
+</div>
 
 Measuring the output voltage on the PSU terminal bar can be done by:
 - connecting the black measuring line to one of the COM screws (black rectangle)
@@ -115,4 +118,4 @@ You can change the output voltage with the mentioned adjustment screw. Please di
 Turn the adjustment screw (white rectangle) and check the resulting voltage change with the multimeter. **Please make sure to not exceed 5.3 V**
 
 Once the new output voltage has been set you can reconnect the power cords of the orange pi primes & the Skyminer router.
-If the board(s) still do not turn on even after adjusting the output voltage, the board(s) are confirmed to be DOA.
+If the board(s) still do not turn on even after adjusting the output voltage, the board(s) are confirmed to be DOA. Official Skyminer owners can request replacements from support via the [support ticket form.](https://store.skycoin.com/pages/support).
