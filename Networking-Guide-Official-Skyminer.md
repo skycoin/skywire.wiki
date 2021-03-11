@@ -6,16 +6,17 @@
 *This guide assumes that you have read and understood the readme.md, downloaded the official images and do every step exactly the way it is described. Misconduct will lead to the inability to connect and to potential reflashing. It is very important that there is no IP collision with your existing home router subnet. The default settings of the official images, as well as the router of the Skyminer, are using the 192.168.0.0/24 subnet while deviating IP configurations may work.*
 
 #### Table of Contents
-* [Introduction](#introduction)
-* [Requirements](#requirements-in-hardware--software)
-* [Setup](#setup)
-   - [Accessing the interface of the router](#accessing-the-interface-of-the-router)
-   - [Port Forwarding rules](#port-forwarding-rules)
-   - [Optional: assign static IP address for the Skyminer router](#optional:-assign-static-ip-address-for-the-skyminer-router)
-* [Usage](#usage)
-   - [Obtain IP Address within your home network](#obtain-ip-address-within-your-home-network)
-   - [Viewing the HypervisorUI](#viewing-the-hypervisorui)
-* [Troubleshooting](#troubleshooting)
+- [Introduction](#introduction)
+- [Requirements in Hardware & Software](#requirements-in-hardware--software)
+- [Setup](#setup)
+  - [Accessing the interface of the router](#accessing-the-interface-of-the-router)
+  - [Port Forwarding rules](#port-forwarding-rules)
+  - [Optional: assign static IP address for the Skyminer router](#optional-assign-static-ip-address-for-the-skyminer-router)
+- [Usage](#usage)
+  - [Obtain IP Address within your home network](#obtain-ip-address-within-your-home-network)
+  - [Viewing the HypervisorUI](#viewing-the-hypervisorui)
+- [Troubleshooting](#troubleshooting)
+  - [Reset Router](#reset-router)
 
 ## Introduction
 

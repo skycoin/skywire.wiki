@@ -14,7 +14,6 @@ Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki
 		- [Installation](#installation)
 	- [Skywire VPN Client Setup](#skywire-vpn-client-setup)
 		- [Setup - HypervisorUI](#setup---hypervisorui)
-		- [!start_app](#)
 		- [Setup - CLI](#setup---cli)
 
 ***
@@ -70,7 +69,7 @@ Afterwards, return to the `Routing` tab and establish a transport to the remote 
 
 After establishing a transport to the remote, return to the `App` tab and click the `Start` button next to the VPN client:
 
-### ![start_app](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/16.%20start%20vpn-client.png)
+![start_app](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/16.%20start%20vpn-client.png)
 
 If the connection was established successfully, the circle next to the `vpn-client` will turn green. If the connection is setup and live, the up- and download windows in the bottom right corner will show constant increases in data sent and received. 
 

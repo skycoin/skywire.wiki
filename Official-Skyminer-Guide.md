@@ -6,14 +6,14 @@
 <em> This guide contains all of the necessary information to assemble, register and operate your official Skyminer. This guide is written under the assumption of no previous knowledge or technical experience.</em>
 </div>
 
-#### Table of Contents
-* [Introduction](#introduction)
-* [Assembly](#assembly)
-* [Software](#software)
-* [Registration](#registration)
-* [Operating Instructions](#operating-instructions)
-* [Troubleshooting](#troubleshooting)
-* [Appendix](#appendix)
+### Table of Contents
+- [Introduction](#introduction)
+- [Assembly](#assembly)
+- [Software](#software)
+- [Registration](#registration)
+- [Operating Instructions](#operating-instructions)
+- [Troubleshooting](#troubleshooting)
+- [Appendix](#appendix)
 
 ***
 

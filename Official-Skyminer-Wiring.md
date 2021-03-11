@@ -25,11 +25,17 @@ You can contact the team by:
 ***
 
 ### Table of Contents
-* [Safety Precautions](#safety-precautions)
-* [Power Switching Unit](#power-switching-unit)
-* [Inlet Power Module Fuse Switch](#inlet-power-module-fuse-switch)
-* [PCB Power Distribution Boards](#pcb-power-distribution-boards)
-* [PSU Troubleshooting](#psu-troubleshooting)
+- [Official Skyminer - Wiring](#official-skyminer---wiring)
+    - [Table of Contents](#table-of-contents)
+  - [Safety Precautions](#safety-precautions)
+      - [Handling  circuit  boards](#handling--circuit--boards)
+      - [Proper  voltage](#proper--voltage)
+      - [Firm  connections](#firm--connections)
+      - [Precautions](#precautions)
+  - [Power Switching Unit](#power-switching-unit)
+  - [Inlet Power Module Fuse Switch](#inlet-power-module-fuse-switch)
+  - [PCB Power Distribution Boards](#pcb-power-distribution-boards)
+  - [PSU Troubleshooting](#psu-troubleshooting)
 
 ## Safety Precautions
 It’s important that you assemble and operate this product and all components in strict accordance with the instructions in this manual.

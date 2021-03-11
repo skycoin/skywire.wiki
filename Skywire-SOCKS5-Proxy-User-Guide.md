@@ -7,11 +7,17 @@ Misconduct will lead to an inability to connect and to potential reflashing. It 
 The default settings of the official images, as well as the router of the Skyminer, are using the 192.168.0.0/24 subnet.*
 
 #### Table of Contents
-
-* [Introduction](#introduction)
-* [Requirements](#requirements)
-* [Usage](#usage)
-* [Troubleshooting](#troubleshooting)
+- [Introduction](#introduction)
+- [Requirements](#requirements)
+- [Usage](#usage)
+  - [Preparation](#preparation)
+    - [IP address of skyminer router](#ip-address-of-skyminer-router)
+    - [Setup FoxyProxy Settings](#setup-foxyproxy-settings)
+  - [Establishing connection to another Skywire visor](#establishing-connection-to-another-skywire-visor)
+  - [Run a Skywire visor locally to use the SOCKS5 proxy from anywhere in the world](#run-a-skywire-visor-locally-to-use-the-socks5-proxy-from-anywhere-in-the-world)
+- [Troubleshooting](#troubleshooting)
+  - [Websites are loading very slowly, slow connection](#websites-are-loading-very-slowly-slow-connection)
+  - [Establishing connections works but websites aren't loading](#establishing-connections-works-but-websites-arent-loading)
 
 ***
 

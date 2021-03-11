@@ -6,14 +6,16 @@ Please refer to the [Skywire VPN Client](https://github.com/skycoin/skywire/wiki
 
 Please note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
 
-### Table Of Contents
-- [Installation](#installation)
-    - [Prerequisites](#prerequisites)
-    - [Install Skywire Visor](#install-skywire-visor)
+#### Table Of Contents
 - [Skywire VPN Server](#skywire-vpn-server)
-    - [Configure Skywire VPN Server](#configure-skywire-vpn-server)
-    - [Operating Skywire VPN Server](#operating-skywire-vpn-server)
-
+		- [Introduction](#introduction)
+			- [Table Of Contents](#table-of-contents)
+	- [Installation](#installation)
+		- [Prerequisites](#prerequisites)
+		- [Install Skywire Visor](#install-skywire-visor)
+	- [Skywire VPN Server](#skywire-vpn-server-1)
+		- [Configure Skywire VPN Server](#configure-skywire-vpn-server)
+	- [Operating Skywire VPN Server](#operating-skywire-vpn-server)
 ***
 
 ## Installation
@@ -22,7 +24,7 @@ Please note that the configuration & starting/stopping of the Skywire VPN Server
 
 In order to run a Skywire VPN server, you need to install
 
-- Golang v1.13 or higher
+- Golang v1.16 or higher
 - `ip` command
 - `git`
 

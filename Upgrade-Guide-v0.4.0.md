@@ -21,9 +21,6 @@ Due to the binary merge of the Skywire visor and Skywire Hypervisor, the hypervi
 
 
 ### Table Of Contents
-- [Upgrade Guide Skywire v0.4.0](#upgrade-guide-skywire-v040)
-    - [Introduction](#introduction)
-    - [Table Of Contents](#table-of-contents)
   - [Skywire Visor Upgrade](#skywire-visor-upgrade)
   - [Skywire Hypervisor Upgrade](#skywire-hypervisor-upgrade)
   - [Upgrade Verification](#upgrade-verification)

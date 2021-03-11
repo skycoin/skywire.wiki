@@ -1,15 +1,15 @@
-# Skywire Mainnet Installation - Extended Version
+# Skywire Installation - Extended Version
 
 ### Table Of Contents
-  - [Introduction](#introduction)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-      - [Hypervisor Board](#hypervisor-board)
-      - [All Boards](#all-boards)
-  - [Systemd Services](#systemd-services)
-  - [Configure Initial Launch](#configure-initial-launch)
-  - [Enhancement](#enhancement)
-    - [Enable TLS](#enable-tls)
+- [Skywire Installation - Extended Version](#skywire-installation---extended-version)
+		- [Table Of Contents](#table-of-contents)
+	- [Introduction](#introduction)
+	- [Prerequisites](#prerequisites)
+	- [Installation](#installation)
+	- [Systemd Service](#systemd-service)
+	- [Configure Initial Launch](#configure-initial-launch)
+	- [Enhancement](#enhancement)
+		- [Enable TLS](#enable-tls)
 
 
 ***

@@ -3,16 +3,18 @@
 # Skywire Authentication System User Guide
 
 #### Table of Contents
-* [Introduction](#introduction)
-* [Account Creation](#account-creation)
-   * [Verification](#verification)
-* [Usage](#usage)
-   * [Login](#login)
-   * [Password Change](#password-change)
-   * [Two-factor Authentication](#two-factor-authentication)
-* [Troubleshooting](#troubleshooting)
-   * [Reset Password](#reset-password)
-   * [Resend Verification Email](#resend-verification-email)
+- [Skywire Authentication System User Guide](#skywire-authentication-system-user-guide)
+      - [Table of Contents](#table-of-contents)
+  - [Introduction](#introduction)
+  - [Account Creation](#account-creation)
+    - [Verification](#verification)
+  - [Usage](#usage)
+    - [Login](#login)
+    - [Password Change](#password-change)
+    - [Two-factor Authentication](#two-factor-authentication)
+  - [Troubleshooting](#troubleshooting)
+    - [Reset Password](#reset-password)
+    - [Resend Verification Email](#resend-verification-email)
 
 ***
 

@@ -1,10 +1,12 @@
 # Troubleshooting 
 
 ### Table Of Content
-
-- [Introduction](#introduction)
-- [Visor Issues](#visor-issues)
-- [Online Status Verification](#online-status-verification)
+- [Troubleshooting](#troubleshooting)
+    - [Table Of Content](#table-of-content)
+  - [Introduction](#introduction)
+  - [Visor Issues](#visor-issues)
+  - [Online Status Verification](#online-status-verification)
+- [Convenience](#convenience)
 
 ***
 
