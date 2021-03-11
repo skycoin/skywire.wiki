@@ -1,21 +1,14 @@
-<div align="center">
-<h3>Attention: please note that this guide does not apply to the latest Skywire version 0.4.0</h3>
-<br>
-The merge of the Skywire visor and Skywire hypervisor binaries requires serious changes to the commands and overall process.<br>
-<em>This guide will be replaced within the next couple of days / 1-2 weeks.</em>
-</div>
-
-***
-
 # Run HypervisorUI on local machine
 
 ### Table Of Content
 
-- [Introduction](#introduction)
-- [Installing the Hypervisor](#Installing-the-Hypervisor)
-- [Installing the Hypervisor on Windows 10](#installing-the-hypervisor-on-windows-10)
-- [Accessing the HypervisorUI](#Accessing-the-HypervisorUI)
-- [Proxy Setup](#Proxy-Setup)
+- [Run HypervisorUI on local machine](#run-hypervisorui-on-local-machine)
+    - [Table Of Content](#table-of-content)
+  - [Introduction](#introduction)
+  - [Installing the Hypervisor](#installing-the-hypervisor)
+  - [Installing the Hypervisor on Windows 10](#installing-the-hypervisor-on-windows-10)
+  - [Accessing the HypervisorUI](#accessing-the-hypervisorui)
+  - [Proxy Setup](#proxy-setup)
 
 ***
 
@@ -27,7 +20,7 @@ If you want to setup the *hypervisorUI* on your own machine, you need to run the
 
 ## Installing the Hypervisor
 
-To install the *hypervisor* and use the *hypervisorUI*, make sure you have Git and Golang installed on your machine. You need Golang version 1.13+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
+To install the *hypervisor* and use the *hypervisorUI*, make sure you have Git and Golang installed on your machine. You need Golang version 1.16+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
 
 Open the terminal and use `cd` to enter the directory that you downloaded the Go binary to. Run 
 
@@ -65,15 +58,17 @@ Build and install by running
 
 `make build; make install`
 
-Afterwards you can generate the *hypervisor* configuration file with 
+Afterwards you can generate a visor configuration exposing the hypervisorUI with:
 
-`hypervisor gen-config`
+`skywire-cli visor gen-config --is-hypervisor`
+
+TODO:Fix the link below.
 
 Copy the Public Key of the *hypervisor* configuration file you just generated and input it into the *Skyimager* as described in {Put guide here}. 
 
 Start the *hypervisor* with
 
-`hypervisor`
+`skywire-visor -c skywire-visor`
 
 
 ## Installing the Hypervisor on Windows 10
@@ -110,33 +105,33 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 
 8. Create the appropriate folders:
 
-`sudo mkdir -p /var/skywire-hypervisor`
+`sudo mkdir -p /var/skywire-visor`
 	
-`sudo mkdir -p /etc/skywire-hypervisor`
+`sudo mkdir -p /etc/skywire-visor`
 	
 `sudo mkdir -p /tmp/{bin,log,run}`
 	
-9. Download skywire-mainnet v0.3.0:
+9. Download skywire-mainnet v0.4.0:
 
-`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.3.0/skywire-v0.3.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.4.0/skywire-v0.4.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
 
 10. Extract and move the extracted files:
 
 `sudo tar xvzf /tmp/skywire.tar.gz -C /tmp/bin`
 
-`sudo mv /tmp/bin/hypervisor /tmp/bin/skywire-hypervisor`
+`sudo mv /tmp/bin/visor /tmp/bin/skywire-visor`
 	
 `sudo cp -rf /tmp/bin/* /usr/bin/`
 
 11. Generate the hypervisor config:
 
-`sudo /usr/bin/skywire-hypervisor gen-config -o /etc/skywire-hypervisor.json`
+`sudo /usr/bin/skywire-visor gen-config -o /etc/skywire-visor.json`
 	
 12. Adjust the config to enable the password authentication:
 
-`sudo sed -i 's+"enable_auth": false+"enable_auth": true+g' /etc/skywire-hypervisor.json`
+`sudo sed -i 's+"enable_auth": false+"enable_auth": true+g' /etc/skywire-visor.json`
 	
-`sudo sed -i 's+.*"db_path".*+"db_path": "/var/skywire-hypervisor/users.db",+' /etc/skywire-hypervisor.json`
+`sudo sed -i 's+.*"db_path".*+"db_path": "/var/skywire-visor/users.db",+' /etc/skywire-visor.json`
 
 13. Download and enable the skywire service, Linux Subsystem does not support a systemd service so instead we made an init.d service just as efficient.
 
@@ -154,7 +149,7 @@ First start and restart of the service:
 	
 14. If you want to connect your visors to the local installed hypervisor you need to get the public key of the hypervisor and add it in the visor config so using the following command it will print the skywire-hypervisor public key		
 
-`cat /etc/skywire-hypervisor.json | grep "public_key" | awk '{print substr($2,2,66)}'`
+`cat /etc/skywire-visor.json | grep "public_key" | awk '{print substr($2,2,66)}'`
 	
 15. Open the web browser and go to http://localhost:8000 
 
@@ -163,7 +158,7 @@ First start and restart of the service:
 
 In order to access the *hypervisorUI*, open a browser and go to `https://localhost:8000`. 
 
-![access](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/access.png)
+![access](https://github.com/skycoin/User-Manuals/blob/master/Skywire/access.png)
 
 When you access the UI the first time, click on `Configure initial launch`. You can now enter a password to restrict access to the UI from within the local network. If you forget the password, you will have to manually access the *hypervisor* node to gain access again. 
 
@@ -171,16 +166,16 @@ When you access the UI the first time, click on `Configure initial launch`. You 
 
 *skywire-visor* allows you to setup proxy connections via remote *visors* to the Internet over the Skywire network. In order to setup a proxy connection, start by clicking on one of the visors that appear in your *hypervisorUI*. This will open up an overview page for the specific visor you chose. 
 
-![visor list](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/visor%20list.png)
+![visor list](https://github.com/skycoin/User-Manuals/blob/master/Skywire/visor%20list.png)
 
 Now click onto the `+` button next to the transport field. Input the `PublicKey` of the remote 
 
 *visor* and select `dmsg` as the transport type. This should setup a `transport` to a remote *visor*. 
 
-![add tp](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/add-tp.png)
+![add tp](https://github.com/skycoin/User-Manuals/blob/master/Skywire/add-tp.png)
 
 Next switch to the `Apps` tab of the UI and click on the gear icon next to the `skysocks-client` application and input the `PublicKey` of the remote visor again. Afterwards, start the `skysocks-client` by clicking on the triangle next to `skysocks-client `. 
 
-![skysocks client](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skysocks%20client.png)
+![skysocks client](https://github.com/skycoin/User-Manuals/blob/master/Skywire/skysocks%20client.png)
 
 The proxy connection should now be succesfully setup. You can use the proxy by configuring your browser to use the connection exposed on `localhost:1080`. 
