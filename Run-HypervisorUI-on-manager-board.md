@@ -1,3 +1,12 @@
+<div align="center">
+<h3>Attention: please note that this guide does not apply to the latest Skywire version 0.4.0</h3>
+<br>
+The merge of the Skywire visor and Skywire hypervisor binaries requires serious changes to the commands and overall process.<br>
+<em>This guide will be replaced within the next couple of days / 1-2 weeks.</em>
+</div>
+
+***
+
 # Run HypervisorUI on manager board
 
 ### Table Of Content
