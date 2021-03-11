@@ -1,6 +1,6 @@
 # Skywire Mainnet Installation - Short Version
 
-To install Skywire from source, make sure you have Git and Golang installed on your machine. You need Golang version 1.13+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
+To install Skywire from source, make sure you have Git and Golang installed on your machine. You need Golang version 1.16+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
 
 Open the terminal and use `cd` to enter the directory that you downloaded the Go binary to. Run 
 
@@ -38,12 +38,10 @@ Build and install by running
 
 `make build; make install`
 
-Afterwards you can generate the *hypervisor* configuration file with 
+Afterwards you can generate the *hypervisor* configuration file with:
 
-`hypervisor gen-config`
+`skywire-cli visor gen-config --is-hypervisor`
 
-Now generate the *visor* config with
+If you do not want to expose/use the hypervisorUI, run:
 
 `skywire-cli visor gen-config`
-
-Lastly, make sure to paste the public key of the hypervisor in the "hypervisors" section of the Visor config file.
