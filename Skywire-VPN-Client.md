@@ -8,10 +8,14 @@ Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki
 
 
 ### Table Of Contents
-- [Installation](#installation)
-- [Skywire VPN Client Setup](#skywire-vpn-client-setup)
-    - [Setup - HypervisorUI](#setup---hypervisorUI)
-    - [Setup - CLI](#setup---cli)
+- [Skywire VPN Client](#skywire-vpn-client)
+		- [Introduction](#introduction)
+		- [Table Of Contents](#table-of-contents)
+		- [Installation](#installation)
+	- [Skywire VPN Client Setup](#skywire-vpn-client-setup)
+		- [Setup - HypervisorUI](#setup---hypervisorui)
+		- [!start_app](#)
+		- [Setup - CLI](#setup---cli)
 
 ***
 
@@ -38,35 +42,35 @@ Now navigate to `http://localhost:8000` in your browser.
 
 Inside the Hypervisor UI, click on the Visor you just connected and access the `Apps` tab. 
 
-![access_app_tab](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/9.%20enter%20app%20tab.png)
+![access_app_tab](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/9.%20enter%20app%20tab.png)
 
 In order to browse for VPN servers available, click on the `Gear` icon next to the VPN client and select `Search`:
 
-![select_gear_icon](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/10.%20select%20gear%20icon.png)
+![select_gear_icon](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/10.%20select%20gear%20icon.png)
 
-![select_search](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/11.%20search%20remotes.png)
+![select_search](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/11.%20search%20remotes.png)
 
 In order to select a remote VPN server, click on the public key and select `Yes` in the popup. Afterwards copy the public key you selected
 
-![copy_remote](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/13.%20copy%20remote.png)
+![copy_remote](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/13.%20copy%20remote.png)
 
 You can also enable the `killswitch` checkbox. The killswitch being enabled will prevent any traffic leaving your machine other than through 
 
 an encrypted VPN connection. 
 
-![killswitch](https://raw.githubusercontent.com/SkycoinProject/User-Manuals/master/Skywire/killswitch.png)
+![killswitch](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/killswitch.png)
 
 Afterwards, return to the `Routing` tab and establish a transport to the remote you selected as VPN server:
 
-![add_tp](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/14.%20add%20tp.png)
+![add_tp](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/14.%20add%20tp.png)
 
-![input_pk](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/15.%20input%20pk%20to%20add%20pt.png)
+![input_pk](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/15.%20input%20pk%20to%20add%20pt.png)
 
 **Note:** The `stcpr` and `sudph` transport types will have the best performance. Try to establish these transport types first. If these are not available (red circle appears next to the transport) establish a `dmsg` transport.
 
 After establishing a transport to the remote, return to the `App` tab and click the `Start` button next to the VPN client:
 
-### ![start_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/16.%20start%20vpn-client.png)
+### ![start_app](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/16.%20start%20vpn-client.png)
 
 If the connection was established successfully, the circle next to the `vpn-client` will turn green. If the connection is setup and live, the up- and download windows in the bottom right corner will show constant increases in data sent and received. 
 
@@ -74,7 +78,7 @@ If the connection was established successfully, the circle next to the `vpn-clie
 
 You can close the Skywire VPN by clicking the stop button:
 
-![close_app](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/vpn_beta/17.%20stop%20vpn-client.png)
+![close_app](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/17.%20stop%20vpn-client.png)
 
 ***
 
