@@ -1,6 +1,7 @@
 <div align="center">
-<h3>Note that this guide does not apply to the latest Skywire v0.4.0</h3>
+<h3>Attention: please note that this guide does not apply to the latest Skywire v0.4.0</h3>
 </div>
+***
 
 # Run HypervisorUI on local machine
 
