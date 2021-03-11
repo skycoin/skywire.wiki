@@ -2,11 +2,17 @@
 
 ### Table Of Content
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Generating images](#Generating-images)
-- [Flashing-images](#Flashing-images)
-- [Whitelisting System Update](#whitelisting-system-update)
+- [Skyimager User Guide](#skyimager-user-guide)
+    - [Table Of Content](#table-of-content)
+  - [Introduction](#introduction)
+  - [Installation](#installation)
+  - [Generating images](#generating-images)
+  - [Flashing images](#flashing-images)
+  - [Whitelisting System Update](#whitelisting-system-update)
+    - [Public Keys HypervisorUI](#public-keys-hypervisorui)
+    - [Public Keys Skyimager](#public-keys-skyimager)
+  - [Appendix](#appendix)
+    - [Hypervisor Local Machine](#hypervisor-local-machine)
 
 ***
 
@@ -36,33 +42,33 @@ After unpacking, open the ./fyne-cross/bin/.../skyimager-gui binary. Now a Graph
 For MacUsers, the system may display a security warning. If that is the case, open your system settings and go to security. There you should find the option to open the binary. 
 
 ## Generating images
+*Note that the following pictures were created with the selection of a pre-release. You should always select the **latest stable base image**!*
 
 ![start_window](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_start.png)
 
 The UI will display a brief overview over the image generation process. Proceed by clicking `Next`.
 
-![second_page](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_2ndpage.png)
+![second_page](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-added-hypervisor.png)
 
-The next window will allow you to configure the image boot parameters. Start by chosing the latest **stable** base image for Skybian available. Skyminer users only need to decide whether they want to run the Manager UI and the hypervisor on their own machine or on one of the boards within the Skywire. The Manager UI and the hypervisor are tools that allow you to manage and monitor your nodes. 
+This next window will allow you to configure the image boot parameters. Start by chosing the latest **stable** base image for Skybian available. 
+You can make several adjustments to the images:
+- you can change the `Gateway IP` address that the boards will use. The gateway IP is the IP of the router to which the boards are connected to.
+- you can enable the images to use a local WIFI network. Note that you should disconnect LAN connections to the boards if you select & activate this option.
+- you can select a passcode for the socks5 proxy server
+- you can decide to set one of the images as hypervisor *or* add the public key of a hypervisor you run on a local machine. Please check the appendix for details & the advantages.
 
-Running the hypervisor and manager UI on your own machine will allow you to control your nodes remotely from your own machine anywhere. On the other side it requires you to setup Golang and Git on your machine. If you do not want to run the hypervisor and Manager on your own machine, you can still manage and monitor your nodes, but you will only be able to do so from within the local network that the Skyminer is in. 
-
-If you do want to run the Manager UI and hypervisor on your own machine, untoggle the `Generate Hypervisor Image` button. Increase the number of visor images to 8. 
-
-![manual_hv](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/manual_hppubkeyenter.png)
-
-If you do not want to run the hypervisor yourself, just click `Continue`.
-
-![manager_board](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/skyimager_2ndpage.png)
+The number of images is *including* the hypervisor. All settings that you've made can be configured in the subsequent step 3 of the Skyimager.
+Continue by clicking `Next`.
 
 If a popup appears that states that the target directory exists already, click `Yes`:
 
 ![popup_dir](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/popup_directory.png)
 
-The next page of the GUI will show you all the parameters for the amount of images you are about to generate. Click `Download and Build` to start generating the images. 
+This is the last and third page of the Skyimager process and it will display all the parameters for the number of images you are about to generate. Click `Download and Build` to start generating the images. 
+*Note that you have the option to change individual settings like the IP addresses in this guide. Beware, use this feature with caution and only if you know what you're doing.*
 
-![boot_params](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/boot_params.png)
-
+You are advised to copy the content of this step and save it as `skyimager-settings.json` file on your disk, preferrably encrypted but that's up to you.
+![boot_params](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-step-3.png)
 
 ## Flashing images
 
@@ -84,7 +90,7 @@ After you have flashed the images, proceed by plugging the flashed cards into th
 
 Close the Skyimager and Etcher.
 
-Continue with the guide to run your `hypervisorUI`. 
+Continue with the guide to access the `hypervisorUI`. 
 
 ***
 
@@ -100,18 +106,38 @@ Editing your registered public keys is explained in this section of the [Skywire
 The *hypervisorUI* includes a list of all connected visors. You can use this list to copy each individual public key and update your registered public keys in the Skywire Whitelisting System.
 
 The visor list might look as follows whereby the number of visible visors differs dependent on the number of visors you generated to be connected to the hypervisor:
+- the public keys are marked by the blue rectangle
+- the red rectangle marks the copy to clipboard function with one click
 
-![visor_list](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/hypervisorUI.png)
-
-By clicking on a visor you'll get to the visor overview page. On this this page you're able to copy the public key into your clipboard with one click:
-
-![visor_overview](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/hypervisorUI_04.png)
+![visor_list](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/hv_visor_list.png)
 
 Make sure to perform the steps for all of your public keys to ensure that the registered public keys are up to date.
 
 ### Public Keys Skyimager
 During Step 3 of the Skyimager 'Generating Images' procedure you'll see a list of the details of the to-be-generated images. You may use this list to obtain the public keys of your nodes to update the registered public keys in the Skywire Whitelisting System. Make sure to use the keys listed under `"local_pk:`
 
-![skyimager_pkey_list](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/Skyimager_Guide/public_key_list.png)
+![skyimager_pkey_list](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-step-3-pubkey-details.png)
 
 Make sure to perform the steps for all of your public keys to ensure that the registered public keys are up to date
+
+
+*** 
+
+## Appendix
+
+### Hypervisor Local Machine
+*Generally, this option should only be used by the rather advanced users.*
+
+Running the hypervisor and manager UI on your own machine will allow you to control your nodes remotely from your own machine anywhere. Note that the hypervisor functions as a *use-when-needed* policy, meaning that it must not be running at all times but can simply be started whenever you need to access it.
+
+On the other hand, running the hypervisor locally requires you to setup `Golang` and `Git` on your machine. In case you do not want to run the hypervisor and Manager on your own machine, you can still manage and monitor your nodes, but you will only be able to do so from within the local network that the Skyminer is in. 
+
+You can add the hypervisor public key to the image config settings in step 2 of the Skyimager process.
+Make sure to untoggle the `Generate Hypervisor Image` if you decide to run a local hypervisor.
+![add_hypervisor](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-add-hypervisor.png)
+
+Please enter the public key of your hypervisor:
+
+![hypervisor_added](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-added-hypervisor.png)
+
+That's it, please continue with step 3 according the `Generate Images` section above.
