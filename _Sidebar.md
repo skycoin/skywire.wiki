@@ -21,7 +21,7 @@
 - [Networking Guide Official Skyminer](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer)
 
 ### Software
-- [Upgrading Skyminer Visors to Skywire v0.4.0](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.0)
+- [Upgrading Skyminer Visors to Skywire v0.4.1](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 - [Short Version: Skywire Mainnet Installation](https://github.com/skycoin/skywire/wiki/Install-Skywire)
 - [Extended Version: Skywire Mainnet Installation](https://github.com/skycoin/skywire/wiki/Install-Skywire-Extended)
