@@ -2,7 +2,7 @@
 
 ### Introduction
 <div align="center">
-<strong><u>Note:</u> This guide is intended only for Skyminer users that flashed their boards with <u>Skybian release 0.1.3</u> or earlier.<strong>
+<strong><u>Note:</u> This guide is intended only for Skyminer users that flashed their boards with <u>Skybian release v0.1.3 & v0.1.2</u>.<br>Skybian v0.1.0 is not supported and users are adviced to reflash by following the <a href="https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide">Skyimager User Guide</a>.<strong>
 </div><br>
 
 The new Skywire v0.4.1 comes natively with the new Skybian v0.2.0 release. You can use Skyimager to flash these images on your micro sd cards if you decide to not follow this upgrade guide.
