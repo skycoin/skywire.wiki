@@ -49,7 +49,13 @@ In order to upgrade the Hypervisor, open the terminal on your computer (use [PuT
 Once opened, enter the following command and swap out the IP used with the IP of the Hypervisor board (i.e. the IP assigned to the Skyminer router - this requires the [port forwarding rules to be in place](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules)).
 
 ```bash
+# Orange Pi Prime Users please execute
 ssh root@192.168.1.10
+
+
+# Raspberry Pi Users please execute
+ssh pi@192.168.1.10 
+sudo su
 ```
 
 Once you hit enter, insert the password for the board. By default that password is `skybian`. 
