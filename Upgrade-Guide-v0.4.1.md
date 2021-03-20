@@ -55,7 +55,7 @@ ssh root@192.168.1.10
 
 # Raspberry Pi Users please execute
 ssh pi@192.168.1.10 
-sudo su
+sudo -i
 ```
 
 Once you hit enter, insert the password for the board. By default that password is `skybian`. 
@@ -63,7 +63,13 @@ Once you hit enter, insert the password for the board. By default that password 
 Once you are logged into the hypervisor board, paste the following command and hit `Enter`:
 
 ```bash
+# Orange Pi Prime Users please execute
 curl https://raw.githubusercontent.com/skycoin/skybian/master/static/migrate-single-binary.sh | bash
+```
+
+```bash
+# Raspberry Pi Users please execute
+curl https://raw.githubusercontent.com/asxtree/skybian/new-skyraspbian/static/migrate-single-binary.sh | bash
 ```
 
 After the script executed, return to the Hypervisor UI and log in (*note that you might have to set a new password since the old `userdb` was not migrated and that the hypervisor board will now be running a Skywire visor by default*).
