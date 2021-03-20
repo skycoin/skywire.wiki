@@ -66,7 +66,7 @@ Once you are logged into the hypervisor board, paste the following command and h
 curl https://raw.githubusercontent.com/skycoin/skybian/master/static/migrate-single-binary.sh | bash
 ```
 
-After the script executed, return to the Hypervisor UI and log in. Note that you have to set a new password since the old `userdb` was not migrated and that the hypervisor board will now be running a Skywire visor by default.
+After the script executed, return to the Hypervisor UI and log in (*note that you might have to set a new password since the old `userdb` was not migrated and that the hypervisor board will now be running a Skywire visor by default*).
 
 The UI should now be upgraded and look similar to the image below:
 
