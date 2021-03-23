@@ -109,29 +109,21 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 	
 `sudo mkdir -p /tmp/{bin,log,run}`
 	
-9. Download skywire-mainnet v0.4.0:
+9. Download skywire-mainnet v0.4.1:
 
-`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.4.0/skywire-v0.4.0-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.4.1/skywire-v0.4.1-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
 
 10. Extract and move the extracted files:
 
 `sudo tar xvzf /tmp/skywire.tar.gz -C /tmp/bin`
-
-`sudo mv /tmp/bin/visor /tmp/bin/skywire-visor`
 	
 `sudo cp -rf /tmp/bin/* /usr/bin/`
 
 11. Generate the hypervisor config:
 
-`sudo /usr/bin/skywire-visor gen-config -o /etc/skywire-visor.json`
+`sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json --is-hypervisor`
 	
-12. Adjust the config to enable the password authentication:
-
-`sudo sed -i 's+"enable_auth": false+"enable_auth": true+g' /etc/skywire-visor.json`
-	
-`sudo sed -i 's+.*"db_path".*+"db_path": "/var/skywire-visor/users.db",+' /etc/skywire-visor.json`
-
-13. Download and enable the skywire service, Linux Subsystem does not support a systemd service so instead we made an init.d service just as efficient.
+12. Download and enable the skywire service, Linux Subsystem does not support a systemd service so instead we made an init.d service just as efficient.
 
 `sudo wget -c https://raw.githubusercontent.com/asxtree/skywire-mainnet/asxtree-patch-1/static/skywire-manager-src/skywire.service -O /etc/init.d/skywire.service`
 
@@ -145,11 +137,11 @@ First start and restart of the service:
 
 `sudo service skywire.service start && sudo service skywire.service restart`
 	
-14. If you want to connect your visors to the local installed hypervisor you need to get the public key of the hypervisor and add it in the visor config so using the following command it will print the skywire-hypervisor public key		
+13. If you want to connect your visors to the local installed hypervisor you need to get the public key of the hypervisor and add it in the visor config so using the following command it will print the skywire-hypervisor public key		
 
-`cat /etc/skywire-visor.json | grep "public_key" | awk '{print substr($2,2,66)}'`
+`cat /etc/skywire-config.json | grep "pk" | awk '{print substr($2,2,66)}'`
 	
-15. Open the web browser and go to http://localhost:8000 
+14. Open the web browser and go to http://localhost:8000 
 
 
 ## Accessing the HypervisorUI
