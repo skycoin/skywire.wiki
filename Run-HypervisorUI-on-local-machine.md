@@ -62,9 +62,7 @@ Afterwards you can generate a visor configuration exposing the hypervisorUI with
 
 `skywire-cli visor gen-config --is-hypervisor`
 
-TODO:Fix the link below.
-
-Copy the Public Key of the *hypervisor* configuration file you just generated and input it into the *Skyimager* as described in {Put guide here}. 
+Copy the Public Key of the *hypervisor* configuration file you just generated and input it into the *Skyimager* as described in the [Skyimager User Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide#generating-images). 
 
 Start the *hypervisor* with
 
