@@ -66,7 +66,7 @@ Copy the Public Key of the *hypervisor* configuration file you just generated an
 
 Start the *hypervisor* with
 
-`skywire-visor -c skywire-visor`
+`skywire-visor -c skywire-config.json`
 
 
 ## Installing the Hypervisor on Windows 10
