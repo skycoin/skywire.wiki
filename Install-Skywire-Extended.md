@@ -70,14 +70,14 @@ Copy the extracted files from `/tmp/bin/` to `/usr/bin/`:
 If you want to expose the hypervisorUI on the board, run
 
 ```bash
-	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-visor.json --is-hypervisor
+	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json --is-hypervisor
 ```
 
 **NOTE:**: The board running with a config generated with the above command will be called the `hypervisor board` and the program exposing the hypervisorUI will be called `hypervisor` in this guide. The only difference between a visor and a hypervisor is that the hypervisor exposes a WebUI that can be used to manage other visors. 
 
 If you only want to run the visor generate the visor config file:
 ```bash
-	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-visor.json
+	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json
 ```
 Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
@@ -85,17 +85,17 @@ The hypervisor public key can be found in the config file of the visor generated
 
 Alternatively, you can simply perform the following command
 ```bash
-	cat /etc/skywire-visor.json | grep "public_key" | awk '{print substr($2,2,66)}'
+	cat /etc/skywire-config.json | grep "public_key" | awk '{print substr($2,2,66)}'
 ```
 Copy this public key and paste it in to the visor config files.
 ```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "PUT YOUR HYPERVISOR KEY HERE" ],/' /etc/skywire-visor.json
+	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "PUT YOUR HYPERVISOR KEY HERE" ],/' /etc/skywire-config.json
 ```
 Where `PUT YOUR HYPERVISOR KEY HERE` is your hypervisor key.
 
 Here is an example of how the command should look like when the key is added to it.
 ```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950" ],/' /etc/skywire-visor.json
+	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950" ],/' /etc/skywire-config.json
 ```
 
 That's it, the installation and configuration is done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
