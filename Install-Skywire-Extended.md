@@ -81,7 +81,7 @@ If you only want to run the visor generate the visor config file:
 ```
 Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
-The hypervisor public key can be found in the config file of the visor generated with the `--is-hypervisor` flag. Simply print it using the `cat` command (`cat skywire-visor.json`). The public key should be located right at the beginning of the file marked via `public_key`, looking as follows
+The hypervisor public key can be found in the config file of the visor generated with the `--is-hypervisor` flag. Simply print it using the `cat` command (`cat skywire-config.json`). The public key should be located right at the beginning of the file marked via `pk`, looking as follows
 
 Alternatively, you can simply perform the following command
 ```bash
