@@ -5,6 +5,7 @@
 - [Skyimager User Guide](#skyimager-user-guide)
     - [Table Of Content](#table-of-content)
   - [Introduction](#introduction)
+  - [Support Boards](#supported-boards)
   - [Installation](#installation)
   - [Generating images](#generating-images)
   - [Flashing images](#flashing-images)
@@ -29,6 +30,14 @@ The login data for `Skybian` images is as follows:
 - username: `root`
 - password: `skybian`
 
+## Supported Boards
+Skyimager & Skybian currently support the following boards:
+- Orange Pi Prime
+- Orange Pi 3
+- Raspberry Pi 1, 2, 3 and 4 (32-bit and 64-bit versions are provided)
+
+Please make sure to select the respective Skybian base image during the image generating process.
+
 ## Installation
 
 To install *Skyimager*, go to the Skybian [release page](https://github.com/skycoin/skybian/releases). On the release page you can download a binary for one of the three major operating systems by clicking on the link corresponding to your operating system. MacOS users should click on the link which contains the word "darwin". After downloading the archive, depending on your operating system, you can unzip the archive by:
@@ -48,14 +57,17 @@ For MacUsers, the system may display a security warning. If that is the case, op
 
 The UI will display a brief overview over the image generation process. Proceed by clicking `Next`.
 
-![second_page](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-added-hypervisor.png)
+![second_page](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-step-2-1.png.png)
 
-This next window will allow you to configure the image boot parameters. Start by chosing the latest **stable** base image for Skybian available. 
+This next window will allow you to configure the image boot parameters. Start by chosing the latest **stable** base image for Skybian available, make sure to select the [respective image for your boards](#supported-boards) with the dropdown menu!
+
+![second_page-dropdown-unfolded](https://raw.githubusercontent.com/skycoin/User-Manuals/master/Skywire/skyimager_guide/skyimager-step-2-2.png)
+
 You can make several adjustments to the images:
 - you can change the `Gateway IP` address that the boards will use. The gateway IP is the IP of the router to which the boards are connected to.
 - you can enable the images to use a local WIFI network. Note that you should disconnect LAN connections to the boards if you select & activate this option.
 - you can select a passcode for the socks5 proxy server
-- you can decide to set one of the images as hypervisor *or* add the public key of a hypervisor you run on a local machine. Please check the appendix for details & the advantages.
+- you can decide to set one of the images as hypervisor *and/or* add the public key of a hypervisor you run on a local machine. Please check the appendix for details & the advantages.
 
 The number of images is *including* the hypervisor. All settings that you've made can be configured in the subsequent step 3 of the Skyimager.
 Continue by clicking `Next`.
