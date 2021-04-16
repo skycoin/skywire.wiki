@@ -25,6 +25,12 @@
 <br>
 Building, operating and maintaining a Skyminer will demand a certain amount of your time and dedication. Our dedicated team of software and hardware engineers are on hand to support you through this process.
 
+The official Skyminer ships with two type of ARM boards.
+- Orange Pi Prime
+- Orange Pi 3 
+
+Please select the appropriate options in the referenced guides when setting up your Skyminer.
+
 The support team can be contacted by:
 * Joining the _exclusive official miner channel_. Details of this can be found in your Skyminer welcome email.
 * Using the [support form](https://store.skycoin.com/pages/support)
@@ -149,7 +155,7 @@ Please perform the [steps to ensure that your nodes are online](https://github.c
 This section will help you with a few common issues.
 
 ### Dead On Arrival 
-If you have received DOA orange pi prime boards, because they can't be accessed via SSH and/or are not showing up in the manager web interface, please perform the following troubleshooting steps:
+If you have received DOA orange pi prime/orange pi 3 board(s), because they can't be accessed via SSH and/or are not showing up in the manager web interface, please perform the following troubleshooting steps:
 * reboot the router
 * reboot the manager
 * reboot the board(s) in question
