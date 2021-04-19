@@ -35,7 +35,6 @@
 ### Hypervisor
 - [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
 - [Run HypervisorUI on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board)
-- [Run Skywire Visor on manager board](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-Skywire-Visor-on-manager-board)
 
 ### VPN
 - [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client)
