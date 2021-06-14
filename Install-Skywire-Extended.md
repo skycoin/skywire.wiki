@@ -85,7 +85,7 @@ The hypervisor public key can be found in the config file of the visor generated
 
 Alternatively, you can simply perform the following command
 ```bash
-	cat /etc/skywire-config.json | grep "public_key" | awk '{print substr($2,2,66)}'
+	cat /etc/skywire-config.json | grep "pk" -m 1 | awk '{print substr($2,2,66)}'
 ```
 Copy this public key and paste it in to the visor config files.
 ```bash
