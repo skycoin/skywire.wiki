@@ -192,6 +192,7 @@ The following section will guide you on how to submit a DIY application. Submitt
 
 
 * <b>Enter the details of your whitelist application:</b>
+   - please refer to the [Skywire Mainnet Rules Article](https://github.com/skycoin/skywire/blob/master/mainnet_rules.md#diy-miner---required-data-for-the-whitelisting-system) for more details on these application requirements.
    - public keys (click on the plus to add more public keys)
    - three pictures, each taken from a different angle
    - location
