@@ -58,7 +58,7 @@ You'll see different indicators that show the node's `status` and status of the 
 
 All of these indicators should be green.
 
-Next, you may want to verify the connection to the uptime tracker by visiting [https://uptime-tracker.skywire.skycoin.com/uptimes](https://uptime-tracker.skywire.skycoin.com/uptimes)
+Next, you may want to verify the connection to the uptime tracker by visiting [http://ut.skywire.skycoin.com/uptimes](http://ut.skywire.skycoin.com/uptimes)
 
 Now you can keyword search for your public key by copying it in the visor overview page inside the *hypervisorUI*.
 
