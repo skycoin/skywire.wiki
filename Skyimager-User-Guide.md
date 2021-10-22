@@ -27,8 +27,12 @@ The *Skyimager* enables users to prepare [Skybian](https://github.com/skycoin/sk
 This guide will outline the general usage of the *Skyimager* as well as the update procedure to register your new public keys in the [Skywire Whitelisting System](https://whitelist.skycoin.com/) to continue receiving rewards for your Skyminer.
 
 The login data for `Skybian` images is as follows:
-- username: `root`
-- password: `skybian`
+- Orange Pi Prime & Orange Pi 3:
+   - username: `root`
+   - password: `skybian`
+- Raspberry Pi
+   - username: `pi`
+   - password: `skybian`
 
 ## Supported Boards
 Skyimager & Skybian currently support the following boards:
