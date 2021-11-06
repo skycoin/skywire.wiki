@@ -60,7 +60,7 @@ Build and install by running
 
 Afterwards you can generate a visor configuration exposing the hypervisorUI with:
 
-`skywire-cli visor gen-config --is-hypervisor`
+`skywire-cli visor config gen --is-hypervisor`
 
 Copy the Public Key of the *hypervisor* configuration file you just generated and input it into the *Skyimager* as described in the [Skyimager User Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide#generating-images). 
 
@@ -111,7 +111,7 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 	
 9. Download skywire-mainnet v0.4.2:
 
-`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.4.2/skywire-v0.4.2-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
+`sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.5.1/skywire-v0.5.1-linux-amd64.tar.gz -O /tmp/skywire.tar.gz`
 
 10. Extract and move the extracted files:
 
@@ -121,7 +121,7 @@ NOTICE: The next commands you can copy them and paste them into the terminal usi
 
 11. Generate the hypervisor config:
 
-`sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json --is-hypervisor`
+`sudo /usr/bin/skywire-cli visor config gen -o /etc/skywire-config.json --is-hypervisor`
 	
 12. Download and enable the skywire service, Linux Subsystem does not support a systemd service so instead we made an init.d service just as efficient.
 
