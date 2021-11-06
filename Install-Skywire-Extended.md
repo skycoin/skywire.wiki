@@ -53,7 +53,7 @@ Next, download the latest version of the skywire-mainnet package using the follo
 
 _NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry Pi we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we would need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is based on, please ask in the [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
 ```bash
-	sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.4.2/skywire-v0.4.2-linux-arm.tar.gz -O /tmp/skywire.tar.gz
+	sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.5.1/skywire-v0.5.1-linux-arm.tar.gz -O /tmp/skywire.tar.gz
 ```
 Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessary files:
 ```bash
@@ -70,14 +70,14 @@ Copy the extracted files from `/tmp/bin/` to `/usr/bin/`:
 If you want to expose the hypervisorUI on the board, run
 
 ```bash
-	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json --is-hypervisor
+	sudo /usr/bin/skywire-cli visor config gen -o /etc/skywire-config.json --is-hypervisor
 ```
 
 **NOTE:**: The board running with a config generated with the above command will be called the `hypervisor board` and the program exposing the hypervisorUI will be called `hypervisor` in this guide. The only difference between a visor and a hypervisor is that the hypervisor exposes a WebUI that can be used to manage other visors. 
 
 If you only want to run the visor generate the visor config file:
 ```bash
-	sudo /usr/bin/skywire-cli visor gen-config -o /etc/skywire-config.json
+	sudo /usr/bin/skywire-cli visor config gen -o /etc/skywire-config.json
 ```
 Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
