@@ -70,7 +70,7 @@ Copy the extracted files from `/tmp/bin/` to `/usr/bin/`:
 If you want to expose the hypervisorUI on the board, run
 
 ```bash
-	sudo /usr/bin/skywire-cli visor config gen -o /etc/skywire-config.json --is-hypervisor
+	sudo /usr/bin/skywire-cli config gen -o /etc/skywire-config.json --is-hypervisor
 ```
 
 **NOTE:**: The board running with a config generated with the above command will be called the `hypervisor board` and the program exposing the hypervisorUI will be called `hypervisor` in this guide. The only difference between a visor and a hypervisor is that the hypervisor exposes a WebUI that can be used to manage other visors. 
