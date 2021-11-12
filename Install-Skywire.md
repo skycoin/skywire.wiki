@@ -40,7 +40,7 @@ Build and install by running
 
 Afterwards you can generate the *hypervisor* configuration file with:
 
-`skywire-cli visor gen-config --is-hypervisor`
+`skywire-cli config gen --is-hypervisor`
 
 If you do not want to expose/use the hypervisorUI, run:
 
