@@ -1,7 +1,7 @@
-# Skywire Installation - Extended Version
+# Skywire Binary Installation Guide
 
 ### Table Of Contents
-- [Skywire Installation - Extended Version](#skywire-installation---extended-version)
+- [Skywire Binary Installation](#skywire-binary-installation)
 		- [Table Of Contents](#table-of-contents)
 	- [Introduction](#introduction)
 	- [Prerequisites](#prerequisites)
@@ -16,9 +16,9 @@
 
 ## Introduction
 
-This guide is intended to be used for installing the Skywire software from source using the compiled packages provided at [Skywire Releases](https://github.com/skycoin/skywire/releases)
+This guide is intended to be used for installing the Skywire software using the compiled binary executable files (minimum version 0.5.1) provided in the [Skywire Release Section](https://github.com/skycoin/skywire/releases)
 
-Furthemore, instructions on how to setup the systemd services are included. The systemd service for the Skywire Visor ensures that the process starts automatically after rebooting the board, or in the unlikely case that the process might crash.
+Furthemore, instructions on how to setup the systemd services are included. The systemd service for skywire allows the process to start automatically after rebooting the board.
 
 We also outline some necessary prerequisites for some SBCs (single board computer) models like the Raspberry Pi for this guide.
 
@@ -26,7 +26,7 @@ We also outline some necessary prerequisites for some SBCs (single board compute
 
 ## Prerequisites
 
-In order to install Skywire you need ensure that the following prerequisites are present:
+In order to install Skywire, ensure that the following prerequisites are present:
 
  - Armbian or Raspbian has been flashed on the micro SD card of the board. You can find the [Armbian image here](https://www.armbian.com/download/) and the latest [Raspbian image here](https://www.raspberrypi.org/downloads/raspbian/).
  - To enable SSH on Raspbian, an extra step is necessary: creating an empty file named `SSH.txt` on the `/boot` partition after flashing the Raspbian image on the micro SD card. Only once that's done must the micro SD card be inserted into the board. 
@@ -53,7 +53,7 @@ Next, download the latest version of the skywire-mainnet package using the follo
 
 _NOTICE that for different architecture boards you need to download the appropriate package build, for example on Raspberry Pi we need the `...linux-arm.tar.gz` while on an Orange Pi PC2 we would need `...linux-arm64.tar.gz` file. If you are unsure on what architecture your board is based on, please ask in the [Skywire Mainnet](https://t.me/skywire) channel on Telegram._
 ```bash
-	sudo wget -c https://github.com/skycoin/skywire/releases/download/v0.5.1/skywire-v0.5.1-linux-arm.tar.gz -O /tmp/skywire.tar.gz
+	sudo curl -L https://github.com/skycoin/skywire/releases/download/v0.5.1/skywire-v0.5.1-linux-arm.tar.gz > /tmp/skywire.tar.gz 
 ```
 Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessary files:
 ```bash
@@ -62,67 +62,88 @@ Extract the downloaded package in the `/tmp/bin` folder and remove the unnecessa
 	sudo rm -rf /tmp/bin/*.md
 ```
 
-Copy the extracted files from `/tmp/bin/` to `/usr/bin/`:
+Install the extracted files from `/tmp/bin/` to `/usr/bin/`:
 ```bash
-	sudo cp -rf /tmp/bin/* /usr/bin/
+	sudo install -Dm755 /tmp/bin/skywire-cli /usr/bin/
+	sudo install -Dm755 /tmp/bin/skywire-visor /usr/bin/
+	sudo install -Dm755 /tmp/bin/apps/skychat /opt/skywire/apps/
+	sudo install -Dm755 /tmp/bin/apps/skysocks /opt/skywire/apps/
+	sudo install -Dm755 /tmp/bin/apps/skysocks-client /opt/skywire/apps/
+	sudo install -Dm755 /tmp/bin/apps/vpn-server /opt/skywire/apps/
+	sudo install -Dm755 /tmp/bin/apps/vpn-client /opt/skywire/apps/
 ```
 
 If you want to expose the hypervisorUI on the board, run
 
 ```bash
-	sudo /usr/bin/skywire-cli config gen -o /etc/skywire-config.json --is-hypervisor
+	sudo /usr/bin/skywire-cli config gen -ipro /opt/skywire/skywire-config.json
 ```
 
 **NOTE:**: The board running with a config generated with the above command will be called the `hypervisor board` and the program exposing the hypervisorUI will be called `hypervisor` in this guide. The only difference between a visor and a hypervisor is that the hypervisor exposes a WebUI that can be used to manage other visors. 
 
 If you only want to run the visor generate the visor config file:
 ```bash
-	sudo /usr/bin/skywire-cli visor config gen -o /etc/skywire-config.json
+	sudo /usr/bin/skywire-cli visor config gen -pro /opt/skywire/skywire-config.json
 ```
 Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
-The hypervisor public key can be found in the config file of the visor generated with the `--is-hypervisor` flag. Simply print it using the `cat` command (`cat skywire-config.json`). The public key should be located right at the beginning of the file marked via `pk`, looking as follows
+The hypervisor public key can be found in the config file of the visor generated with the `-i` or `--is-hypervisor` flag. Simply print it using the `skywire-cli visor pk` command.
 
-Alternatively, you can simply perform the following command
 ```bash
-	cat /etc/skywire-config.json | grep "pk" -m 1 | awk '{print substr($2,2,66)}'
+	skywire-cli visor pk -i /opt/skywire/skywire-config.json
 ```
-Copy this public key and paste it in to the visor config files.
-```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "PUT YOUR HYPERVISOR KEY HERE" ],/' /etc/skywire-config.json
-```
-Where `PUT YOUR HYPERVISOR KEY HERE` is your hypervisor key.
 
-Here is an example of how the command should look like when the key is added to it.
+Copy this public key and regenerate your visor config using it
 ```bash
-	sudo sed -i 's/"hypervisors".*/"hypervisors": [ "03cde1e8e494e8c442e320d1477105fae5815861e8b07977ccd8492185e0053950" ],/' /etc/skywire-config.json
+	skywire-cli config gen --hypervisor-pks 924b125136a9eeac0ceb079005846e02500d26129e073ef0d913bcd364795e8377 -pro /opt/skywire/skywire-config.json
 ```
+Substituiting your hypervisor key for the one above.
 
 That's it, the installation and configuration is done. The next step is to create & enable the systemd services so that the hypervisor & visor processes start automatically upon reboot.
 
 
 ## Systemd Service
 
-Now that we have our hypervisor and visors all set up, we have to continue with the systemd services. Since the systemd service files are included in the skybian image, we'll use it as source to download them.
+Now that we have our hypervisor and visors all set up, we have to continue with the systemd services. 
 
-Get the `skywire-visor.service` systemd service:
+Create the systemd service:
 ```
-	sudo wget -c https://raw.githubusercontent.com/skycoin/skybian/master/static/skywire-visor.service -O /etc/systemd/system/skywire-visor.service
+sudo nano /etc/systemd/system/skywire-visor.service
 ```
+
+paste the following into the editor
+```
+[Unit]
+Description=Skywire Visor
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/skywire-visor -c /opt/skywire/skywire-config.json
+Restart=on-failure
+RestartSec=20
+TimeoutSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+```
+do ctrl+X save and then exit
 
 Next, we need to enable the systemd service(s).
 
-Enable the `skywire-visor.service` systemd service:
+To enable and start the `skywire-visor.service` systemd service:
 ```bash
 	sudo systemctl daemon-reload
 	
-	sudo systemctl enable skywire-visor.service
+	sudo systemctl enable --now skywire-visor.service
 ```
-Next, we need to start the systemd service.
 
-Start the `skywire-visor.service` systemd service:
+To disable and stop the `skywire-visor.service` systemd service:
 ```bash
-	sudo systemctl start skywire-visor.service
+	sudo systemctl disable --now skywire-visor.service
 ```
 
 Restarting the service, if necessary, can be accomplished using the following commands:
@@ -166,7 +187,7 @@ Adjust the `generate.sh` script to generate the certificate in `/etc/skywire-vis
 ```bash
 	sudo nano /tmp/generate.sh
 ```
-Replace `server.key` with `/etc/skywire-visor/key.pem` and `server.crt` with `/etc/skywire-visor/cert.pem`; the script should look like this:
+Replace `server.key` with `/opt/skywire/ssl/key.pem` and `server.crt` with `/opt/skywire/cert.pem`; the script should look like this:
 
 ![start_window](https://github.com/asxtree/User-Manuals/blob/master/Skywire/tlskey.png)
 
@@ -185,14 +206,16 @@ Lastly, change the permissions of the scripts to enable its execution:
 	cd /tmp
 
 	sudo ./generate.sh
+        sudo mkdir -p /opt/skywire/ssl
+        sudo mv /etc/*.pem /opt/skywire/ssl/
 ```
 Now that we have our certificate, let's enable TLS in the hypervisor config file
 ```bash
-	sudo sed -i 's+"enable_tls": false,+"enable_tls": true,+g' /etc/skywire-visor.json
+	sudo sed -i 's+"enable_tls": false,+"enable_tls": true,+g' /opt/skywire/skywire-visor.json
 	
-	sudo sed -i 's+"tls_cert_file": "",+"tls_cert_file": "/etc/skywire-visor/cert.pem",+g' /etc/skywire-visor.json
+	sudo sed -i 's+"tls_cert_file": "",+"tls_cert_file": "/opt/skywire/skywire-visor/cert.pem",+g' /opt/skywire/skywire-visor.json
 	
-	sudo sed -i 's+"tls_key_file": ""+"tls_key_file": "/etc/skywire-visor/key.pem"+g' /etc/skywire-visor.json
+	sudo sed -i 's+"tls_key_file": ""+"tls_key_file": "/opt/skywire/skywire-visor/key.pem"+g' /opt/skywire/skywire-visor.json
 ```
 After you enabled it, restart the hypervisor service using:
 ```bash
