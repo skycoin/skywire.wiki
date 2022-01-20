@@ -1,6 +1,6 @@
-# Skywire Installation - Short Version
+# Run Skywire From Source
 
-To install Skywire from source, make sure you have Git and Golang installed on your machine. You need Golang version 1.16+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
+To run or compile Skywire from source, make sure you have Git and Golang installed on your machine. You need Golang version 1.16+ for `go modules` support. Start by downloading the latest version of Go for your OS and architecture on [golang.org](https://golang.org/dl/) . 
 
 Open the terminal and use `cd` to enter the directory that you downloaded the Go binary to. Run 
 
@@ -33,6 +33,11 @@ You can now clone the `skywire` repo with:
 Enter the directory with 
 
 `cd skywire`
+
+
+To run from source without compiling
+
+`make run-source`
 
 Build and install by running
 
