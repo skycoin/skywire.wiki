@@ -29,7 +29,7 @@
 ### Software
 - [Upgrading Skyminer Visors to Skybian v0.4.1](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
-- [Short Version: Skywire Mainnet Installation](https://github.com/skycoin/skywire/wiki/Install-Skywire)
+- [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
 - [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
 
 ### Hypervisor
