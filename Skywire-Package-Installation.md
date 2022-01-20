@@ -59,9 +59,28 @@ Almost any issue with configuration should be solved by running:
 skywire-autoconfig
 ```
 The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated. Helpful test is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist. It is safe to re-run this command at any time.
-#### 8) Issue Reporting
+#### 8) Uninstalling
+If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package. 
+Uninstalling can be done with APT:
+```
+sudo apt remove skywire-bin
+```
+#### 9) Using DPKG
+In the instance that the packages fail to download with `apt`, it is possible to install the package with `dpkg`
+The packages can be manually downloaded from [https://deb.skywire.skycoin.com/archive](https://deb.skywire.skycoin.com/archive). Copy the URL of the latest versioned release into the curl command:
+```
+sudo curl -L https://deb.skywire.skycoin.com/archive/skywire-bin.deb > skywire-bin.deb
+```
+and install with dpkg
+```
+sudo dpkg -i skywire-bin.deb
+```
+remove or uninstall a package with dpkg
+```
+sudo dpkg -r skywire-bin 
+```
+#### 10) Issue Reporting
 Issues with packages should be reported in [the skycoin/AUR repository](https://github.com/skycoin/AUR)
-
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
 
