@@ -31,6 +31,7 @@
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 - [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
 - [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
+- [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
 
 ### Hypervisor
 - [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
