@@ -5,7 +5,7 @@
 
 ### Introduction
 
-The *[Skybian](https://github.com/skycoin/skybian)* (version >0.5.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and the [Official Skycoin APT repo](https://deb.skywire.skycoin.com).
+The *[Skybian](https://github.com/skycoin/skybian)* (version >0.5.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and the [Official Skycoin APT repo](http://176.9.28.105/).
 
 The skybian image no longer requires the skyimager to generate any configuration file or static IP setting. The ip configuration (if any) happens automatically on the first boot of the image. On the second boot, the skywire configuration is generated and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
 
@@ -29,7 +29,7 @@ Please note that the skyraspbian image does not have the exact same auto-configu
 #### Prerequisite
 The first image will attempt to assign itself the .2 ip address on the current subnet. Make sure that the .2 ip address on the network provided by the skyminer router is not occupied.
 #### Procedure
-* `1)` [Download the skybian image](https://deb.skywire.skycoin.com/img/) and extract it from the archive
+* `1)` [Download the skybian image](http://176.9.28.105/img/) and extract it from the archive
     - [Windows zst extraction utility](https://peazip.github.io/peazip-64bit.html)
     - [MacOS zst extraction utility](https://peazip.github.io/peazip-macos.html)
     - [linux:](https://man.archlinux.org/man/tar.1) `tar -xf /path/to/archive.tar.zst`
@@ -51,7 +51,7 @@ The procedure for using the Skyraspbian image is very similar. The notable diffe
 
 Every board will start a hypervisor instance, which may be manually configured to point at a remote / one hypervisor if desired.
 #### Procedure
-* `1)` [Download the skyraspbian image](https://deb.skywire.skycoin.com/img/) and extract it from the archive
+* `1)` [Download the skyraspbian image](https://176.9.28.105/img/) and extract it from the archive
     - [Windows zst extraction utility](https://peazip.github.io/peazip-64bit.html)
     - [MacOS zst extraction utility](https://peazip.github.io/peazip-macos.html)
     - [linux:](https://man.archlinux.org/man/tar.1) `tar -xf /path/to/archive.tar.zst`
@@ -74,7 +74,7 @@ After you have your cluster set up, be sure to [whitelist your public keys](http
 An archlinuxARM image for rpi has been included __for advanced users.__
 
 Currently the archlinuxARM image requires a linux host to correctly set up the microSD card
-* `1)` [Download the archlinuxARM image](https://deb.skywire.skycoin.com/img/) and extract it from the archive
+* `1)` [Download the archlinuxARM image](https://176.9.28.105/img/) and extract it from the archive
 * `2.1)` determine the block device which represents the microSD card with the `lsblk` command
 ```
 $ lsblk
