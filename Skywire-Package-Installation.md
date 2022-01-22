@@ -58,7 +58,7 @@ Almost any issue with configuration should be solved by running:
 ```
 skywire-autoconfig
 ```
-The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated. Helpful test is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist. It is safe to re-run this command at any time.
+The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated. Helpful text is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist. It is safe to re-run this command at any time.
 #### 8) Uninstalling
 If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package. 
 Uninstalling can be done with APT:
