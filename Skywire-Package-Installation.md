@@ -13,7 +13,7 @@ sudo nano /etc/apt/sources.list
 ```
 add the following line:
 ```
-deb http://deb.skywire.skycoin.com sid main
+deb http://176.9.28.105 sid main
 ```
 press ctrl+X to exit the editor, type y at the prompt to save the file
 alternatively, you can use the `apt-add-repository` command
