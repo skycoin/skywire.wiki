@@ -4,7 +4,7 @@ Using a package of skywire allows the package manager to handle installation, an
 
 ### Debian-based systems ( Debian / Armbian / Raspbian / *buntu )
 
-Skywire is available to install as a package from the [Official Skycoin APT repository](https://deb.skywire.skycoin.com/) using the `apt` command on .deb based linux distros
+Skywire is available to install as a package from the [Official Skycoin APT repository](https://176.9.28.105/) using the `apt` command on .deb based linux distros
 
 #### 1) Add the repository to your apt sources
 Configure the apt repository in your apt sources by editing the `/etc/apt/sources.list` file
