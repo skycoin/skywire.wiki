@@ -18,7 +18,7 @@ deb http://deb.skywire.skycoin.com sid main
 press ctrl+X to exit the editor, type y at the prompt to save the file
 alternatively, you can use the `apt-add-repository` command
 ```
-sudo add-apt-repository 'deb https://deb.skywire.skycoin.com sid main'
+sudo add-apt-repository 'deb http://176.9.28.105 sid main'
 ```
 #### 2) Add the repository signing key
 ```
@@ -67,9 +67,9 @@ sudo apt remove skywire-bin
 ```
 #### 9) Using DPKG
 In the instance that the packages fail to download with `apt`, it is possible to install the package with `dpkg`
-The packages can be manually downloaded from [https://deb.skywire.skycoin.com/archive](https://deb.skywire.skycoin.com/archive). Copy the URL of the latest versioned release into the curl command:
+The packages can be manually downloaded from [https://176.9.28.105/archive](https://176.9.28.105/archive). Copy the URL of the latest versioned release into the curl command:
 ```
-sudo curl -L https://deb.skywire.skycoin.com/archive/skywire-bin.deb > skywire-bin.deb
+sudo curl -L http://176.9.28.105/archive/skywire-bin.deb > skywire-bin.deb
 ```
 and install with dpkg
 ```
