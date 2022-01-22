@@ -216,4 +216,4 @@ When the postinstall script is executed, skywire will be configured and started 
 Text is printed out when the package is installed which provides the exact command used to set remote visors to use that instance as their hypervisor
 *** 
 ### Updates & Troubleshooting
-See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) article for details about updating and troubleshooting.
+See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation#7-troubleshooting) article for details about updating and troubleshooting.
