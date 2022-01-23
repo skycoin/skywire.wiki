@@ -31,7 +31,7 @@ The first image will attempt to assign itself the .2 ip address on the current s
 #### Procedure
 * `1)` [Download the skybian image](http://176.9.28.105/img/) and extract it from the archive
     - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
-    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
+    - MacOS & linux: `tar -xf /path/to/archive.tar.xz`
 * `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Power off every board in the skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board. The board will reboot once during this process.
@@ -50,7 +50,7 @@ Every board will start a hypervisor instance, which may be manually configured t
 #### Procedure
 * `1)` [Download the skyraspbian image](http://176.9.28.105/img/) and extract it from the archive
     - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
-    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
+    - MacOS & linux: `tar -xf /path/to/archive.tar.xz`
 * `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
