@@ -30,12 +30,9 @@ Please note that the skyraspbian image does not have the exact same auto-configu
 The first image will attempt to assign itself the .2 ip address on the current subnet. Make sure that the .2 ip address on the network provided by the skyminer router is not occupied.
 #### Procedure
 * `1)` [Download the skybian image](http://176.9.28.105/img/) and extract it from the archive
-    - [Windows zst extraction utility](https://peazip.github.io/peazip-64bit.html)
-    - [MacOS zst extraction utility](https://peazip.github.io/peazip-macos.html)
-    - [linux:](https://man.archlinux.org/man/tar.1) `tar -xf /path/to/archive.tar.zst`
-* `2)` Use balena etcher, or the dd / dcfldd command on linux, to write the image to a microSD card
-    - [downlad balena etcher](https://www.balena.io/etcher/)
-    - [dd command](https://wiki.archlinux.org/title/Dd)
+    - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
+    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
+* `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Power off every board in the skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board. The board will reboot once during this process.
 * `5)` **Wait until the hypervisor interface appears** at the ip address of the skyminer router (assumes port forwarding) port :8000.
@@ -51,13 +48,10 @@ The procedure for using the Skyraspbian image is very similar. The notable diffe
 
 Every board will start a hypervisor instance, which may be manually configured to point at a remote / one hypervisor if desired.
 #### Procedure
-* `1)` [Download the skyraspbian image](https://176.9.28.105/img/) and extract it from the archive
-    - [Windows zst extraction utility](https://peazip.github.io/peazip-64bit.html)
-    - [MacOS zst extraction utility](https://peazip.github.io/peazip-macos.html)
-    - [linux:](https://man.archlinux.org/man/tar.1) `tar -xf /path/to/archive.tar.zst`
-* `2)` Use balena etcher, or the dd / dcfldd command on linux, to write the image to a microSD card
-    - [downlad balena etcher](https://www.balena.io/etcher/)
-    - [dd command](https://wiki.archlinux.org/title/Dd)
+* `1)` [Download the skyraspbian image](http://176.9.28.105/img/) and extract it from the archive
+    - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
+    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
+* `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
 * `5)` Check with a web browser for the hypervisor interface at the IP address you identified in the previous step, port :8000.
