@@ -2,6 +2,8 @@
 
 Using a package of skywire allows the package manager to handle installation, and the package will be updated with the rest of the software installed on the system as new versions become available or revisions to packaging are made (i.e. minor release).
 
+Please note: The dmsgpty terminal / hypervisor interface will be interrupted on updating or when `skywire-autoconfig` is run. It is expected that any remote instances of skywire will be updated or configured via ssh - not from the dmsgpty terminal of the hypervisor UI.
+
 ### Debian-based systems ( Debian / Armbian / Raspbian / *buntu )
 
 Skywire is available to install as a package from the [Official Skycoin APT repository](https://176.9.28.105/) using the `apt` command on .deb based linux distros
@@ -59,6 +61,7 @@ Almost any issue with configuration should be solved by running:
 skywire-autoconfig
 ```
 The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated. Helpful text is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist. It is safe to re-run this command at any time.
+
 #### 8) Uninstalling
 If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package. 
 Uninstalling can be done with APT:
