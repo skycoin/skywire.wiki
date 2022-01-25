@@ -5,12 +5,14 @@
 
 ### Introduction
 
-The *[Skybian](https://github.com/skycoin/skybian)* (version >0.5.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and the [Official Skycoin APT repo](http://176.9.28.105/).
+The *[Skybian](https://github.com/skycoin/skybian)* (version >0.5.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com).
 
-The skybian image no longer requires the skyimager to generate any configuration file or static IP setting. The ip configuration (if any) happens automatically on the first boot of the image. On the second boot, the skywire configuration is generated and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
+The skybian image no longer uses the skyimager.
+
+The ip configuration (if any) happens automatically on the first boot of the image. On the second boot, the skywire configuration is generated and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
 
 The login data for `Skybian` images is as follows:
-- Orange Pi Prime & Orange Pi 3:
+- Orange Pi Prime:
    - username: `root`
    - password: `skybian`
 - Raspberry Pi
@@ -30,8 +32,8 @@ Please note that the skyraspbian image does not have the exact same auto-configu
 The first image will attempt to assign itself the .2 ip address on the current subnet. Make sure that the .2 ip address on the network provided by the skyminer router is not occupied.
 #### Procedure
 * `1)` [Download the skybian image](http://176.9.28.105/img/) and extract it from the archive
-    - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
-    - MacOS & linux: `tar -xf /path/to/archive.tar.xz`
+    - Windows users must download the .zip archive
+    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
 * `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Power off every board in the skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board. The board will reboot once during this process.
@@ -49,8 +51,8 @@ The procedure for using the Skyraspbian image is very similar. The notable diffe
 Every board will start a hypervisor instance, which may be manually configured to point at a remote / one hypervisor if desired.
 #### Procedure
 * `1)` [Download the skyraspbian image](http://176.9.28.105/img/) and extract it from the archive
-    - [Windows users Download Uncompressed image](http://176.9.28.105/img/uncompressed)
-    - MacOS & linux: `tar -xf /path/to/archive.tar.xz`
+    - Windows users must download the .zip archive
+    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
 * `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
