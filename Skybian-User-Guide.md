@@ -56,7 +56,7 @@ Every board will start a hypervisor instance, which may be manually configured t
 * `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
-* `5)` Check with a web browser for the hypervisor interface at the IP address you identified in the previous step, port :8000.
+* `5)` Check for the hypervisor interface at the IP address you identified in the previous step, port :8000 with a web browser
 * `6)` repeat steps 2-5 with the next board.
 #### Set Remote Hypervisor
 * `1)` Access the hypervisor UI that you want the other boards to use as their hypervisor and copy the public key
