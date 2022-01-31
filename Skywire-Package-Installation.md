@@ -1,12 +1,14 @@
 ## Installing Skywire as a Package
 
-Using a package of skywire allows the package manager to handle installation, and the package will be updated with the rest of the software installed on the system as new versions become available or revisions to packaging are made (i.e. minor release).
+Using a package of skywire allows the package manager to handle the installation and updates. The package will be updated with the rest of the software installed on the system as new versions become available or revisions to packaging are made (i.e. minor release).
 
-Please note: The dmsgpty terminal / hypervisor interface will be interrupted on updating or when `skywire-autoconfig` is run. It is expected that any remote instances of skywire will be updated or configured via ssh - not from the dmsgpty terminal of the hypervisor UI.
+**Please note: The dmsgpty terminal / hypervisor interface will be interrupted on updating or when `skywire-autoconfig` is run. It is expected that any remote instances of skywire will be updated or configured via ssh - not from the dmsgpty terminal of the hypervisor UI.**
 
 ### Debian-based systems ( Debian / Armbian / Raspbian / *buntu )
 
-Skywire is available to install as a package from the [Official Skycoin APT repository](https://176.9.28.105/) using the `apt` command on .deb based linux distros
+Skywire is available to install as a package from the apt repo at [https://deb.skywire.skycoin.com](https://176.9.28.105/) using the `apt` command on .deb based linux distros
+
+Note: using either the domain or the IP address of the server in the following commands will work. These instructions use the IP address to subvert any potential DNS issues. If you have no concerns about DNS issues, you can use instead the domain [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com)
 
 #### 1) Add the repository to your apt sources
 Configure the apt repository in your apt sources by editing the `/etc/apt/sources.list` file
@@ -22,19 +24,34 @@ alternatively, you can use the `apt-add-repository` command
 ```
 sudo add-apt-repository 'deb http://176.9.28.105 sid main'
 ```
+![nano /etc/apt/sources.list](https://fiber.magnetosphere.net/img/nano_sources.list.jpg)
+
 #### 2) Add the repository signing key
 ```
-curl -L https://deb.skywire.skycoin.com/KEY.asc | sudo apt-key add -
+curl -L http://176.9.28.105/KEY.asc | sudo apt-key add -
 ```
+
+![add repository signing key](https://fiber.magnetosphere.net/img/apt-key_add.jpg)
+
 #### 3) Resync the package database
 ```
 sudo apt update
 ```
+
+![apt update](https://fiber.magnetosphere.net/img/apt_update.jpg)
+
 #### 4) Install skywire
 ```
 sudo apt install skywire-bin
 ```
-Note: if you want to use keys from a previous config, place the config file at `/etc/skywire-config.json` before installing skywire; or else remove the config from `/opt/skywire/skywire.json` and run `skywire-autoconfig`
+
+![apt install skywire-bin](https://fiber.magnetosphere.net/img/apt_install_skywire-bin.jpg)
+
+Note: if you want to use keys from a previous config:
+* place the config file at `/etc/skywire-config.json`
+* remove the config from `/opt/skywire/skywire.json`
+* then run `skywire-autoconfig`
+
 #### 5) Configure Remote hypervisor
 Assuming the previous steps have been completed on more than one machine, provide the public key of the hypervisor as an argument to the `skywire-autoconfig` command
 ```
@@ -49,6 +66,9 @@ If the above works, include the result of that command as an argument to `skywir
 ```
 skywire-autoconfig $(skywire-cli --rpc=192.168.0.2 visor pk) 
 ```
+
+![configure a remote hypervisor](https://fiber.magnetosphere.net/img/remote_hypervisor.jpg)
+
 #### 6) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
