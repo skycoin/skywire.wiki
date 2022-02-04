@@ -45,7 +45,7 @@ sudo apt update
 sudo apt install skywire-bin
 ```
 
-![apt install skywire-bin](https://fiber.magnetosphere.net/img/apt_install_skywire-bin.jpg)
+![apt install skywire-bin](https://fiber.magnetosphere.net/img/apt_install_skywire-bin-0.6.0.jpg)
 
 Note: if you want to use keys from a previous config:
 * place the config file at `/etc/skywire-config.json`
@@ -67,7 +67,7 @@ If the above works, include the result of that command as an argument to `skywir
 skywire-autoconfig $(skywire-cli --rpc=192.168.0.2 visor pk) 
 ```
 
-![configure a remote hypervisor](https://fiber.magnetosphere.net/img/remote_hypervisor.jpg)
+![configure a remote hypervisor](https://fiber.magnetosphere.net/img/remote_hypervisor-0.6.0.jpg)
 
 #### 6) Updating
 Skywire will be updated along with the rest of the software on the system with apt
