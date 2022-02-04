@@ -5,7 +5,7 @@
 
 ### Introduction
 
-The *[Skybian](https://github.com/skycoin/skybian)* (version >0.5.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com).
+The *[Skybian](https://github.com/skycoin/skybian)* (version >0.6.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates.
 
 The skybian image no longer uses the skyimager.
 
@@ -23,9 +23,8 @@ Please note that the skyraspbian image does not have the exact same auto-configu
 ### Supported Boards
 #### Skybian:
 - Orange Pi Prime
-- Orange Pi 3
 #### Skyraspbian & ArchlinuxARM
-- Raspberry Pi 1, 2, 3 and 4 (32-bit and 64-bit versions are provided)
+- Raspberry Pi 1, 2, 3 and 4 
 ***
 ### Skyminer setup - Skybian
 #### Prerequisite
