@@ -102,7 +102,24 @@ remove or uninstall a package with dpkg
 ```
 sudo dpkg -r skywire-bin 
 ```
-#### 10) Issue Reporting
+#### 10) Automatic Updates
+By default, deb-based linux distros now include the unattended-updates package, which can be enabled for use with the apt repository configured in the first step.
+Edit the file at `/etc/apt/apt.conf.d/50unattended-upgrades`
+```
+nano /etc/apt/apt.conf.d/50unattended-upgrades
+```
+Add the following line at the first blank line (around line 33)
+```
+        "origin=skycoin,codename=sid,label=skycoin";
+```
+You may wish to uncomment some lines above it as well, this is left to the discretion of the user.
+Save and exit the file (`ctrl+x` type `y` press `return`)
+Run the following commands as root to enable the automatic updates
+```
+echo unattended-upgrades unattended-upgrades/enable_auto_updates boolean true | debconf-set-selections
+dpkg-reconfigure -f noninteractive unattended-upgrades
+```
+#### 11) Issue Reporting
 Issues with packages should be reported in [the skycoin/AUR repository](https://github.com/skycoin/AUR)
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
