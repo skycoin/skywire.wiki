@@ -11,7 +11,7 @@ The skybian image no longer uses the skyimager.
 
 The ip configuration (if any) happens automatically on the first boot of the image. On the second boot, the skywire configuration is generated and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
 
-The skyraspbian image does not have the same auto-peering functionality as the Skybian image currently.<br>
+The skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
 **Every skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
 
 The login data for `Skybian` images is as follows:
