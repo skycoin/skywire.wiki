@@ -5,11 +5,14 @@
 
 ### Introduction
 
-The *[Skybian](https://github.com/skycoin/skybian)* (version >0.6.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates.
+The *[Skybian](https://github.com/skycoin/skybian)* (version >0.6.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates. Automatic updates are preconfigured in the skybian image using unattended-updates.
 
 The skybian image no longer uses the skyimager.
 
 The ip configuration (if any) happens automatically on the first boot of the image. On the second boot, the skywire configuration is generated and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
+
+The skyraspbian image does not have the same auto-peering functionality as the Skybian image currently.<br>
+**Every image will start as a hypervisor using dhcp instead of a static IP address.**<br>
 
 The login data for `Skybian` images is as follows:
 - Orange Pi Prime:
@@ -19,11 +22,11 @@ The login data for `Skybian` images is as follows:
    - username: `pi`
    - password: `raspberry`
 
-Please note that the skyraspbian image does not have the exact same auto-configuration functionality as the Skybian image currently. This article will be updated when such functionality is achieved.
+
 ### Supported Boards
 #### Skybian:
 - Orange Pi Prime
-#### Skyraspbian & ArchlinuxARM
+#### Skyraspbian
 - Raspberry Pi 1, 2, 3 and 4 
 ***
 ### Skyminer setup - Skybian
@@ -66,4 +69,4 @@ Every board will start a hypervisor instance, which may be manually configured t
 After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
 ***
 ### Updates & Troubleshooting
-See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation#7-troubleshooting) article for details about updating and troubleshooting.
+See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation#7-troubleshooting) article for further details about updating and troubleshooting.
