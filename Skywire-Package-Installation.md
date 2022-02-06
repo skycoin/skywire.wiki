@@ -19,7 +19,7 @@ add the following line:
 ```
 deb http://176.9.28.105 sid main
 ```
-press ctrl+X to exit the editor, type y at the prompt to save the file
+press ctrl+X to exit the editor, type y at the prompt to save the file<br>
 alternatively, you can use the `apt-add-repository` command
 ```
 sudo add-apt-repository 'deb http://176.9.28.105 sid main'
@@ -57,7 +57,7 @@ Assuming the previous steps have been completed on more than one machine, provid
 ```
 skywire-autoconfig 924b125136a9eeac0ceb079005846e02500d26129e073ef0d913bcd364795e8377
 ```
-this can also be done using only the IP address of the desired hypervisor if its RPC server is public / not set to localhost in the config file
+this can also be done using only the IP address of the desired hypervisor if its RPC server is public / not set to localhost in the config file<br>
 first test that the hypervisor, when queried, returns it's public key
 ```
 skywire-cli --rpc=192.168.0.2 visor pk
@@ -80,17 +80,20 @@ Almost any issue with configuration should be solved by running:
 ```
 skywire-autoconfig
 ```
-The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated. Helpful text is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist. It is safe to re-run this command at any time.
+The visor or hypervisor should be enabled appropriately with this command. Missing configs will be regenerated.<br>
+Helpful text is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist.<br>
+It is safe to re-run this command at any time.
 
 #### 8) Uninstalling
-If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package. 
+If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package.<br>
 Uninstalling can be done with APT:
 ```
 sudo apt remove skywire-bin
 ```
 #### 9) Using DPKG
-In the instance that the packages fail to download with `apt`, it is possible to install the package with `dpkg`
-The packages can be manually downloaded from [https://176.9.28.105/archive](https://176.9.28.105/archive). Copy the URL of the latest versioned release into the curl command:
+In the instance that the packages fail to download with `apt`, it is possible to install the package with `dpkg`<br>
+The packages can be manually downloaded from [https://176.9.28.105/archive](https://176.9.28.105/archive).<br>
+Copy the URL of the latest versioned release into the curl command:
 ```
 sudo curl -L http://176.9.28.105/archive/skywire-bin.deb > skywire-bin.deb
 ```
@@ -112,9 +115,9 @@ Add the following line at the first blank line (around line 33)
 ```
         "origin=skycoin,codename=sid,label=skycoin";
 ```
-You may wish to uncomment some lines above it as well, this is left to the discretion of the user.
-Save and exit the file (`ctrl+x` type `y` press `return`)
-Run the following commands as root to enable the automatic updates
+You may wish to uncomment some lines above it as well, this is left to the discretion of the user.<br>
+Save and exit the file (`ctrl+x` type `y` press `return`)<br>
+Run the following commands as root to enable the automatic updates<br>
 ```
 echo unattended-upgrades unattended-upgrades/enable_auto_updates boolean true | debconf-set-selections
 dpkg-reconfigure -f noninteractive unattended-upgrades
