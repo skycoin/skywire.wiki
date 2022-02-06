@@ -5,7 +5,7 @@
 
 ### Introduction
 
-The *[Skybian](https://github.com/skycoin/skybian)* (version >0.6.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates. Automatic updates are preconfigured in the skybian image using unattended-upgrades.
+The *[Skybian](https://github.com/skycoin/skybian)* (version >0.6.0) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates. Automatic updates are preconfigured in the skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
 
 The skybian image no longer uses the skyimager.
 
