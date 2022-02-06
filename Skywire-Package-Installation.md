@@ -106,7 +106,11 @@ remove or uninstall a package with dpkg
 sudo dpkg -r skywire-bin 
 ```
 #### 10) Automatic Updates
-By default, deb-based linux distros now include the unattended-updates package, which can be enabled for use with the apt repository configured in the first step.
+By default, many deb-based linux distros now include the unattended-upgrades package, which can be enabled for use with the apt repository configured in the first step.<br>
+If you do not have this package installed, first install unattended-upgrades
+```
+apt install unattended-upgrades
+```
 Edit the file at `/etc/apt/apt.conf.d/50unattended-upgrades`
 ```
 nano /etc/apt/apt.conf.d/50unattended-upgrades
