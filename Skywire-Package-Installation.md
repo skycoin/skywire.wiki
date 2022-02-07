@@ -24,28 +24,28 @@ alternatively, you can use the `apt-add-repository` command
 ```
 sudo add-apt-repository 'deb http://176.9.28.105 sid main'
 ```
-![nano /etc/apt/sources.list](https://fiber.magnetosphere.net/img/nano_sources.list.jpg)
+![nano /etc/apt/sources.list](https://fiber.magnetosphere.net/img/nano_sources.list.png)
 
 #### 2) Add the repository signing key
 ```
 curl -L http://176.9.28.105/KEY.asc | sudo apt-key add -
 ```
 
-![add repository signing key](https://fiber.magnetosphere.net/img/apt-key_add.jpg)
+![add repository signing key](https://fiber.magnetosphere.net/img/apt-key_add.png)
 
 #### 3) Resync the package database
 ```
 sudo apt update
 ```
 
-![apt update](https://fiber.magnetosphere.net/img/apt_update.jpg)
+![apt update](https://fiber.magnetosphere.net/img/apt_update.png)
 
 #### 4) Install skywire
 ```
 sudo apt install skywire-bin
 ```
 
-
+![apt install skywire-bin](https://fiber.magnetosphere.net/img/apt_install_skywire-bin-0.6.0.png)
 
 
 Note: if you want to use keys from a previous config:
@@ -67,7 +67,7 @@ If the above works, include the result of that command as an argument to `skywir
 ```
 skywire-autoconfig $(skywire-cli --rpc=192.168.0.2 visor pk) 
 ```
-
+![configure a remote hypervisor](https://fiber.magnetosphere.net/img/remote_hypervisor-0.6.0.png)
 
 
 #### 6) Updating
