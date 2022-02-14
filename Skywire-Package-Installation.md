@@ -6,9 +6,7 @@ Using a package of skywire allows the package manager to handle the installation
 
 ### Debian-based systems ( Debian / Armbian / Raspbian / *buntu )
 
-Skywire is available to install as a package from the apt repo at [https://deb.skywire.skycoin.com](https://176.9.28.105/) using the `apt` command on .deb based linux distros
-
-Note: using either the domain or the IP address of the server in the following commands will work. These instructions use the IP address to subvert any potential DNS issues. If you have no concerns about DNS issues, you can use instead the domain [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com)
+Skywire is available to install as a package from the apt repo at [https://deb.skywire.skycoin.com](https://deb.skywire.skycoin.com) using the `apt` command on .deb based linux distros
 
 #### 1) Add the repository to your apt sources
 Configure the apt repository in your apt sources by editing the `/etc/apt/sources.list` file
@@ -17,18 +15,18 @@ sudo nano /etc/apt/sources.list
 ```
 add the following line:
 ```
-deb http://176.9.28.105 sid main
+deb http://deb.skywire.skycoin.com sid main
 ```
 press ctrl+X to exit the editor, type y at the prompt to save the file<br>
 alternatively, you can use the `apt-add-repository` command
 ```
-sudo add-apt-repository 'deb http://176.9.28.105 sid main'
+sudo add-apt-repository 'deb http://deb.skywire.skycoin.com sid main'
 ```
 ![nano_sources list](https://user-images.githubusercontent.com/36607567/153953427-8d9748aa-0088-4d14-ba68-970def22a0d3.png)
 
 #### 2) Add the repository signing key
 ```
-curl -L http://176.9.28.105/KEY.asc | sudo apt-key add -
+curl -L http://deb.skywire.skycoin.com/KEY.asc | sudo apt-key add -
 ```
 
 ![apt-key_add](https://user-images.githubusercontent.com/36607567/153953600-2079a2e8-d0a6-4928-b652-7ae085202f65.png)
