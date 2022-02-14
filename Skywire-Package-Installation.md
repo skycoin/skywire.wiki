@@ -24,28 +24,28 @@ alternatively, you can use the `apt-add-repository` command
 ```
 sudo add-apt-repository 'deb http://176.9.28.105 sid main'
 ```
-![nano /etc/apt/sources.list](https://fiber.magnetosphere.net/img/nano_sources.list.png)
+![nano_sources list](https://user-images.githubusercontent.com/36607567/153953427-8d9748aa-0088-4d14-ba68-970def22a0d3.png)
 
 #### 2) Add the repository signing key
 ```
 curl -L http://176.9.28.105/KEY.asc | sudo apt-key add -
 ```
 
-![add repository signing key](https://fiber.magnetosphere.net/img/apt-key_add.png)
+![apt-key_add](https://user-images.githubusercontent.com/36607567/153953600-2079a2e8-d0a6-4928-b652-7ae085202f65.png)
 
 #### 3) Resync the package database
 ```
 sudo apt update
 ```
 
-![apt update](https://fiber.magnetosphere.net/img/apt_update.png)
+![apt_update](https://user-images.githubusercontent.com/36607567/153953668-2e888c20-fddd-4fe8-8952-70996ca1f0a0.png)
 
 #### 4) Install skywire
 ```
 sudo apt install skywire-bin
 ```
 
-![apt install skywire-bin](https://fiber.magnetosphere.net/img/apt_install_skywire-bin-0.6.0.png)
+![apt_install_skywire-bin-0 6 0](https://user-images.githubusercontent.com/36607567/153953919-aa7d0cd9-cb70-4d7d-a6d4-d3fa88c3c601.png)
 
 
 Note: if you want to use keys from a previous config:
@@ -67,7 +67,8 @@ If the above works, include the result of that command as an argument to `skywir
 ```
 skywire-autoconfig $(skywire-cli --rpc=192.168.0.2 visor pk) 
 ```
-![configure a remote hypervisor](https://fiber.magnetosphere.net/img/remote_hypervisor-0.6.0.png)
+![remote_hypervisor-0 6 0](https://user-images.githubusercontent.com/36607567/153953883-b36c9f87-f1c1-4034-bb56-364a66819984.png)
+
 
 
 #### 6) Updating
