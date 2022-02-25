@@ -83,7 +83,7 @@ If you want to expose the hypervisorUI on the board, run
 
 If you only want to run the visor generate the visor config file:
 ```bash
-	sudo /usr/bin/skywire-cli visor config gen -pro /opt/skywire/skywire-config.json
+	sudo /usr/bin/skywire-cli config gen -pro /opt/skywire/skywire-config.json
 ```
 Add the hypervisor public key to each visor config file. This is necessary to that the boards connect to the hypervisor and appear in the hypervisor UI.
 
