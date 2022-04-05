@@ -20,6 +20,7 @@ add the following line:
 deb http://deb.skywire.skycoin.com sid main
 ```
 press ctrl+X to exit the editor, type y at the prompt to save the file<br>
+
 alternatively, you can use the `apt-add-repository` command
 ```
 sudo add-apt-repository 'deb http://deb.skywire.skycoin.com sid main'
@@ -69,15 +70,37 @@ skywire-autoconfig $(skywire-cli --rpc=192.168.0.2 visor pk)
 ```
 ![remote_hypervisor-0 6 0](https://user-images.githubusercontent.com/36607567/153953883-b36c9f87-f1c1-4034-bb56-364a66819984.png)
 
+#### 6) Enable VPN server
 
+The VPN server will be enabled by the skywire-autocofig script if VPNSERVER=true
+```
+sudo VPNSERVER=true skywire-autoconfig
+```
+![image](https://user-images.githubusercontent.com/36607567/161843610-8ac5be2f-4ad1-451b-a91c-f2b55de48da8.png)
 
-#### 6) Updating
+To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
+```
+echo "export VPNSERVER=true" | sudo tee -a /etc/profile
+source /etc/profile
+```
+then log out and log back in
+
+If you run as a regular user (not root) it's also required to execute the following command:
+```
+echo 'Defaults env_keep += "VPNSERVER"' | sudo tee -a /etc/sudoers.d/skywire
+```
+
+In this way, the VPN server will be enabled when the config is updated by `sudo skywire-autoconfig`
+
+and it will not be disabled by updating skywire or re-running `sudo skywire-autoconfig` as it would have been
+
+#### 7) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
 apt update
 apt upgrade
 ```
-#### 7) Troubleshooting
+#### 8) Troubleshooting
 Almost any issue with configuration should be solved by running:
 ```
 skywire-autoconfig
@@ -86,13 +109,13 @@ The visor or hypervisor should be enabled appropriately with this command. Missi
 Helpful text is printed with links to access the hypervisor UI, VPN, as well as links to the uptime tracker and whitelist.<br>
 It is safe to re-run this command at any time.
 
-#### 8) Uninstalling
+#### 9) Uninstalling
 If the above troubleshooting procedure does not work, it may be necessary to uninstall and re-install the package.<br>
 Uninstalling can be done with APT:
 ```
 sudo apt remove skywire-bin
 ```
-#### 9) Using DPKG
+#### 10) Using DPKG
 In the instance that the packages fail to download with `apt`, it is possible to install the package with `dpkg`<br>
 The packages can be manually downloaded from [https://176.9.28.105/archive](https://176.9.28.105/archive).<br>
 Copy the URL of the latest versioned release into the curl command:
@@ -107,7 +130,7 @@ remove or uninstall a package with dpkg
 ```
 sudo dpkg -r skywire-bin 
 ```
-#### 10) Automatic Updates
+#### 11) Automatic Updates
 By default, many deb-based linux distros now include the unattended-upgrades package, which can be enabled for use with the apt repository configured in the first step.<br>
 If you do not have this package installed, first install unattended-upgrades
 ```
@@ -128,8 +151,9 @@ Run the following commands as root to enable the automatic updates<br>
 echo unattended-upgrades unattended-upgrades/enable_auto_updates boolean true | debconf-set-selections
 dpkg-reconfigure -f noninteractive unattended-upgrades
 ```
-#### 11) Issue Reporting
+#### 12) Issue Reporting
 Issues with packages should be reported in [the skycoin/AUR repository](https://github.com/skycoin/AUR)
+
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
 
