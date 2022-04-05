@@ -1,45 +1,44 @@
 # Skywire VPN Client
 
-### Introduction
-This guide explains the setup procedure and includes operating instructions of the Skywire VPN Client.
-Please refer to the [Skywire VPN Server](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Server) guide out in case you want to run a Skywire VPN Server for <em>Skywire VPN</em>.
+**Note:** the configuration & starting/stopping of the Skywire VPN client can also be performed using the Skywire HypervisorUI via the Apps page of the respective Visor.
 
-**Note:** Setting up a Skywire VPN Client is currently only documented for Linux und MacOS. A guide for setting up Skywire VPN on Windows will follow. Installers and a more streamlined UI for setting up VPN connections will be available with the next release.
+**Note:** The VPN client currently requires root to work
 
+## Skywire VPN user interface
 
-### Table Of Contents
-- [Skywire VPN Client](#skywire-vpn-client)
-		- [Introduction](#introduction)
-		- [Table Of Contents](#table-of-contents)
-		- [Installation](#installation)
-	- [Skywire VPN Client Setup](#skywire-vpn-client-setup)
-		- [Setup - HypervisorUI](#setup---hypervisorui)
-		- [Setup - CLI](#setup---cli)
+assuming you have a running visor instance, the VPN interface can be opened in the default browser or a link to this interface can be printed with `skywire-cli visor vpn` subcommands
 
-***
+![image](https://user-images.githubusercontent.com/36607567/161861075-195085a4-eae6-412c-9f0e-392087f9d114.png)
 
-### Installation
-In order to use Skywire VPN, you need to install Skywire on your computer. Follow this [guide](https://github.com/skycoin/skywire/wiki/Install-Skywire) to install Skywire. The rest of this guide assumes that you have installed both the Skywire Visor and Skywire Hypervisor and generated configuration files. 
-
-Once you have Skywire installed, you can either continue [setting up the Skywire VPN Client through the Hypervisor UI](#setup-hypervisorUI) or [via CLI (terminal)](#setup-cli). 
-
-## Skywire VPN Client Setup
-The following sections explain the setup process of the Skywire VPN Client. It's possible by using the hypervisorUI or the regular command line/terminal.
-
-### Setup - HypervisorUI
-<em>This section explains the setup by using the hypervisorUI.</em>
-
-First, navigate to the directory you cloned Skywire into. In that directory, run 
-
+To open the VPN UI in the default browser:
 ```
-skywire-cli visor gen-config --is-hypervisor
+skywire-cli visor vpn ui
 ```
 
-This generates a config that will expose the hypervisorUI.
+To instead print the address of the vpn interface:
+```
+skywire-cli visor vpn ui
+```
+example output:
+```
+http://127.0.0.1:8000/#/vpn/035b47c7cd9c8f1c1f69c4da63f3d57a64fd48f2c7fb1e320d30352316ac1f418c/
+```
 
-Now navigate to `http://localhost:8000` in your browser.
+![image](https://user-images.githubusercontent.com/36607567/161861642-cde626b8-3efb-48f4-b876-f70593c4e681.png)
 
-Inside the Hypervisor UI, click on the Visor you just connected and access the `Apps` tab. 
+![image](https://user-images.githubusercontent.com/36607567/161862642-4e17e111-51f3-41eb-b87d-01fe1bd7a89a.png)
+
+![image](https://user-images.githubusercontent.com/36607567/161862405-d153da1f-e8e1-4350-90e3-cb7353039ce5.png)
+
+![image](https://user-images.githubusercontent.com/36607567/161862517-f020cff2-3b61-4dbe-b3ea-366e5fa4c2d9.png)
+
+
+
+#### VPN usage from the Hypervisor UI
+
+navigate to [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+
+Inside the Hypervisor UI, click on the Visor and access the `Apps` tab.
 
 ![access_app_tab](https://github.com/skycoin/User-Manuals/blob/master/Skywire/vpn_beta/9.%20enter%20app%20tab.png)
 
@@ -105,14 +104,14 @@ Continue by starting the Skywire visor with
 
 Enter your password if prompted. Afterwards, replace the values below with the remote public key you selected: 
 
-`skywire-cli visor add-tp 02f9c5ebd8e480d33b0de67555089bcd85cc1d70c70a17fa5827159c0fcf0a755c --type stcpr`
+`skywire-cli visor tp add 02f9c5ebd8e480d33b0de67555089bcd85cc1d70c70a17fa5827159c0fcf0a755c --type stcpr`
 
 **Note:** The `stcpr` and `sudph` transports are the most performant. It is recommended to try to setup these transports first. If these are not available, setup a `dmsg` transport.
 
 After you setup the transport, start the VPN by running:
 
-`skywire-cli visor start-app vpn-client`
+`skywire-cli visor app start vpn-client`
 
 In order to stop the VPN, run:
 
-`skywire-cli visor stop-app vpn-client`
+`skywire-cli visor app stop vpn-client`
