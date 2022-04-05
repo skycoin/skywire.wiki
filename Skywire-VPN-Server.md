@@ -1,105 +1,72 @@
 # Skywire VPN Server
 
-### Introduction
-This guide explains the setup procedure and includes operating instructions of the Skywire VPN Server.
-Please refer to the [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client) guide out in case you want to use <em>Skywire VPN</em> as a client by using the Skywire VPN Client.
+Note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
 
-Please note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
+#### Generate configuration with VPN Server enabled
 
-#### Table Of Contents
-- [Skywire VPN Server](#skywire-vpn-server)
-		- [Introduction](#introduction)
-			- [Table Of Contents](#table-of-contents)
-	- [Installation](#installation)
-		- [Prerequisites](#prerequisites)
-		- [Install Skywire Visor](#install-skywire-visor)
-	- [Skywire VPN Server](#skywire-vpn-server-1)
-		- [Configure Skywire VPN Server](#configure-skywire-vpn-server)
-	- [Operating Skywire VPN Server](#operating-skywire-vpn-server)
-***
+If you did not generate your configuration file, but have skywire working in front of you, It is recommended to follow any documentation or guidance specific to your installation of skywire (i.e. package or installer) rather than manually regenerating the config file with the VPN server enabled.
 
-## Installation
-
-### Prerequisites
-
-In order to run a Skywire VPN server, you need to install
-
-- Golang v1.16 or higher
-- `ip` command
-- `git`
-
-The Skywire VPN server currently only runs on Linux machines. 
-
-**Note:** For ease of setting up a connection to your VPN server, it is recommended to deploy the VPN server on a machine with a public IP. This will allow clients to establish `stcpr` transports which use a simple TCP connection instead of relayed connections over `dmsg`. 
-
-### Install Skywire Visor
-
-Start by cloning the Skywire repo
+Generically, the command to generate the config with VPN server enabled is:
 
 ```
-git clone https://github.com/skycoin/skywire
+skywire-cli config gen --vpn-server-enable 
 ```
 
-Change directories into the repository
+#### Set Passcode for VPN Server
+
+The Skywire VPN server can be configured to require a passcode for authentication. In order to be publicly advertised in Skycoin's service discovery and eligible for the VPN rewards pool, a passcode must not be set
+
+An example of setting a passcode for the vpn server
 
 ```
-cd skywire
+skywire-cli config update vpns -s <passcode>
 ```
 
-Build and install Skywire with 
-
+Additional options for changing vpn server settings:
 ```
-make build; make install
-```
+skywire-cli config update vpns --help
+``` 
+![image](https://user-images.githubusercontent.com/36607567/161857440-1ba2d8e8-8d81-4591-aec0-d090f7d59cd0.png)
 
-Finally generate a configuration file with
+The "-secure" flag prevents VPN client users from SSH'ing into the VPN-server's machine. default true.
 
-```
-skywire-cli visor gen-config 
-```
-
-## Skywire VPN Server
-The following outlines configurational & operational aspects of the Skywire VPN Server.
-
-### Configure Skywire VPN Server
-The Skywire VPN server can be configured to require a passcode for authentication of clients or be freely accessible but in order to be publicly advertised in Skycoin's service discovery, it is required for the VPN server to be freely accessible without passcode! 
-
-If you wish to set a passcode, you can pass the following argument to the `skywire-config.json`
-
-```
-	{
-		"name": "vpn-server",
-		"auto_start": false,
-		"port": 44,
-		"args":["-passcode","123456", "-secure", "true"]
-	}
-```
-
-
-
-In order to automatically start the VPN server upon startup of the Skywire Visor, set `auto_start` to `true`. Otherwise, the VPN server needs to be started manually after the Visor was started. The "-secure" flag prevents VPN client users from SSH'ing into the VPN-server's machine. It defaults to true.
-
-## Operating Skywire VPN Server
+#### starting the VPN Server with skywire-cli
 <em>The following assumes that you either use multiple terminals or take care of detaching processes from the terminal yourself.</em>
 
-In order to run the Skywire VPN server, first run the Visor
+In order to run the Skywire VPN server, first ensure you have a running Visor. It's possible to check with:
 
 ```
-sudo skywire-visor
+skywire-cli visor info
 ```
 
-**Note:** The VPN server requires root privileges to setup a TUN interface and configure the systems routing rules. 
+the output of that command:
+```
+.:: Visor Summary ::.
+Public key: "035b47c7cd9c8f1c1f69c4da63f3d57a64fd48f2c7fb1e320d30352316ac1f418c"
+Symmetric NAT: false
+IP: 192.168.0.2
+DMSG Server: "0371ab4bcff7b121f4b91f6856d6740c6f9dc1fe716977850aeb5d84378b300a13"
+Ping: "433.787805ms"
+Visor Version: v0.6.0
+Skybian Version: 
+Uptime Tracker: healthy
+Time Online: 3290.162095 seconds
+Build Tag: linux_amd64
+```
 
-Afterwards, start the VPN server with 
+**Note:** The VPN server requires to be started as root to setup a TUN interface and configure the systems routing rules.
+
+For now, be sure skywire-visor was started with elevated privelages.
+
+To start the VPN server with skywire-cli:
+```
+skywire-cli visor app start vpn-server
+```
+
+To stop the VPN server with skywire-cli
 
 ```
-skywire-cli visor start-app vpn-server
-```
-
-In order to stop the VPN server you can either stop the Visor or run
-
-```
-skywire-cli visor stop-app vpn-server
+skywire-cli visor app stop vpn-server
 ```
 
 
