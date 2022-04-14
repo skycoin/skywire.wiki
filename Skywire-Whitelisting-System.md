@@ -29,6 +29,7 @@
     - [Application DECLINED](#application-declined)
     - [Application DISABLED](#application-disabled)
     - [Auto-Application Creation](#auto-application-creation)
+  - [Public Visor Registration](#public-visor-registration)
   - [Manage Registered Data](#manage-registered-data)
     - [Review Data](#review-data)
       - [Review Skycoin Wallet Reward Address](#review-skycoin-wallet-reward-address)
@@ -37,6 +38,7 @@
       - [Change Skycoin Wallet Reward Address](#change-skycoin-wallet-reward-address)
       - [Modify Public Keys](#modify-public-keys)
     - [Transfer Miner](#transfer-miner)
+    - [Rewards](#rewards)
   - [Troubleshooting](#troubleshooting)
     - [Can't reset user's password user action token expired](#cant-reset-users-password-user-action-token-expired)
     - ["I cannot see any data in the system"](#i-cannot-see-any-data-in-the-system)
@@ -192,7 +194,6 @@ The following section will guide you on how to submit a DIY application. Submitt
 
 
 * <b>Enter the details of your whitelist application:</b>
-   - please refer to the [Skywire Mainnet Rules Article](https://github.com/skycoin/skywire/blob/master/mainnet_rules.md#diy-miner---required-data-for-the-whitelisting-system) for more details on these application requirements.
    - public keys (click on the plus to add more public keys)
    - three pictures, each taken from a different angle
    - location
@@ -284,6 +285,18 @@ Once your application was approved you will be able to review the added public k
 *Please refer to the [Review Public Keys](#review-public-keys) section for detailed instructions how to review your currently registered public keys.*
 
 ![wlist_application_auto_confirmed](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/whitelisting_system/wlist_application_auto_confirmed.png)
+
+## Public Visor Registration
+
+**This registration process does not require administrative approval and your changes are immediate.**
+
+Public Visors can be added by visiting the `Public Visors` page using the menu bar on the left. Please enter the public keys of your visors that are running with a public IPv4 address in the field `Public Skywire Visor`. If your visor is running a Skywire VPN Server, you are welcome to add the public key into the `Public Skywire VPN Server` field. Note that these keys can be the same but you can register different keys according to your setup. 
+
+![public-keys-registration](https://user-images.githubusercontent.com/32180146/163490063-67dba1a9-abea-4a47-961a-c37fb1631637.png)
+
+
+
+
 
 ## Manage Registered Data
 The following section will outline the steps to review your currently registered data and change it if necessary.
@@ -381,6 +394,15 @@ Confirm the transfer by clicking on the red <code>TRANSFER</code> button. A popu
 ![wlist_miner_overview_transfer_popup](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/whitelisting_system/wlist_miner_overview_transfer_popup.png)
 
 Confirm the transfer by clicking on the red <code>CONFIRM</code> button.
+
+### Rewards
+The Whitelisting System includes a reward history functionality that provides users with information on their received rewards. Please visit `Rewards` page by using the menu bar on the left.
+![general-rewards](https://user-images.githubusercontent.com/32180146/163490047-238fd84c-7092-4d54-8005-2ad9b373c941.png)
+
+
+Rewards of the newly added `Public Visors` category can be reviewed by visiting the `Public Visors` page using the menu bar.
+![public-rewards](https://user-images.githubusercontent.com/32180146/163490039-5b2ed076-0a77-4120-8606-ec7dd5518a80.png)
+
 
 ## Troubleshooting
 ### Can't reset user's password user action token expired
