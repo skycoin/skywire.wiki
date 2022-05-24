@@ -29,7 +29,7 @@
 ### Software
 - [Upgrading Skyminer Visors to Skybian v0.4.1](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
 - [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
-- [Skybian User Guide (pre-release testing version ≥0.6.0)](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
+- [Skybian User Guide (pre-release testing version 1.0.0)](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
 - [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
 - [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
 - [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
