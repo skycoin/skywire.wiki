@@ -8,13 +8,15 @@ Skywire is available to install as a package from the apt repo at [https://deb.s
 
 Configuring the package repository allows the package to be updated with the rest of the software installed on the system as new versions become available or revisions to packaging are made (i.e. minor release).
 
-#### 1) Download and install the repository and repository signing key
+#### 1) Download and install the repository configuration and signing key
 Installing the skybian package will allow skywire to be installed or updated with `apt`
 
 This step only needs to be done once (or on changes to the apt repo location / keys)
 This has already been done in the new skybian images (1.0.0)
 ```
-curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && sudo dpkg -i skybian-*.deb && rm skybian-*.deb
+curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+sudo dpkg -i skybian-*.deb
+rm skybian-*.deb
 ```
 #### 2) Resync the package database
 ```
