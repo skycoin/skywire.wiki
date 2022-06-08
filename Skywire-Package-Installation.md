@@ -2,6 +2,8 @@
 
 Using a package of skywire allows the package manager to handle the installation and updates.
 
+This guide will always reflect the latest / current procedure for package installation and updating.
+
 ### Debian-based systems ( Debian / Armbian / Raspbian / *buntu )
 
 Skywire is available to install as a package from the apt repo at [https://deb.skywire.skycoin.com](https://deb.skywire.skycoin.com) using the `apt` command on .deb based linux distros
@@ -29,10 +31,6 @@ sudo apt update
 ```
 sudo apt install skywire-bin
 ```
-Note: if this command is executed in the dmsgpty terminal on versions older than 1.0.0, it is required to include `DMSGPTYTERM=1` after sudo & before apt
-```
-sudo DMSGPTYTERM=1 apt install skywire-bin
-```
 
 ![apt_install_skywire-bin-0 6 0](https://user-images.githubusercontent.com/36607567/153953919-aa7d0cd9-cb70-4d7d-a6d4-d3fa88c3c601.png)
 
@@ -42,7 +40,18 @@ Note: if you want to use keys from a previous config:
 * remove the config from `/opt/skywire/skywire.json`
 * then run `skywire-autoconfig`
 
-Note: The default config from skybian was used automatically
+**Note: The default config from skybian was used automatically**
+
+#### 3) Install skywire from DMSGPTY terminal
+
+If the commands are executed in the dmsgpty terminal, on versions older than 1.0.0, it is required to include `DMSGPTYTERM=1` before apt
+```
+DMSGPTYTERM=1 apt install skywire-bin
+```
+
+**You will then be prompted to manually restart the service after the package manager has finished installing the package**
+
+restart the service as the terminal output instructs, and navigate again to the hypervisor UI in the browser to make sure everything worked.
 
 #### 4) Configure Remote hypervisor
 Assuming the previous steps have been completed on more than one machine, provide the public key of the hypervisor as an argument to the `skywire-autoconfig` command
@@ -68,7 +77,7 @@ To enable the VPN server persistently via skywire-autoconfig, execute the follow
 echo "export VPNSERVER=1" | sudo tee -a /etc/profile
 source /etc/profile
 ```
-then log out and log back in
+then, log out and log back in
 
 If you run as a regular user (not root) it's also required to execute the following command:
 ```
@@ -89,6 +98,35 @@ Skywire alone can be explicitly updated with
 ```
 apt update
 apt install skywire
+```
+
+#### 6) Updating via DMSGPTY terminal
+
+For a miner with multiple visors connected to a single hypervior via the dmsgpty terminal:
+
+* it is recommended to update the visors first.
+* it is recommended to record the IP address of each visor you are updating
+
+in case issues with the update are encountered when using the DMSGPTY terminal, attempt to reach the boards via SSH and repeat the steps of this guide
+
+```
+apt update
+DMSGPTYTERM=1 apt upgrade
+```
+Skywire alone can be explicitly updated with
+```
+apt update
+DMSGPTYTERM=1 apt install skywire
+```
+
+You will be prompted to start or restart the systemd service after skywire has been installed and the configuration has been updated
+
+Copy and paste the command specified in the terminal output.
+
+To see the command again, run:
+
+```
+DMSGPTYTERM=1 skywire-autoconfig
 ```
 
 #### 7) Troubleshooting
@@ -144,6 +182,30 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 ```
 #### 11) Issue Reporting
 Issues related to the packaging should be reported in [the skycoin/AUR repository](https://github.com/skycoin/AUR)
+
+#### 12) Short form DMSGPTY terminal compatible
+
+The following commands can be copy / pasted into the dmsgpty terminal in order to update; provided for expediency:
+
+Install or update a hypervisor
+```
+curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+sudo dpkg -i skybian-*.deb
+rm skybian-*.deb
+apt update
+DMSGPTYTERM=1 apt install skywire-bin
+systemctl restart skywire
+```
+
+Install or update a visor
+```
+curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+sudo dpkg -i skybian-*.deb
+rm skybian-*.deb
+apt update
+DMSGPTYTERM=1 apt install skywire-bin
+systemctl restart skywire-visor
+```
 
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
