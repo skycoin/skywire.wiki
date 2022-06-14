@@ -194,7 +194,7 @@ rm skybian-*.deb
 apt update
 export DMSGPTYTERM=1
 apt install skywire-bin
-systemctl restart
+systemctl reboot
 
 ```
 
