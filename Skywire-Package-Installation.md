@@ -200,6 +200,8 @@ systemctl reboot
 
 In case of errors, reach the board via ssh and run `skywire-autoconfig` or re-install the package
 
+**Note: you will need to set the hypervisor password again before logging in to the hypervisor if the previous installation was not provided by a package**
+
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
 
