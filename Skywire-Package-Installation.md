@@ -115,9 +115,11 @@ For a miner with multiple visors connected to a single hypervior via the dmsgpty
 * update the visors first.
 * record the IP address of each visor you are updating (`ifconfig` or `ip addr show`)
 
-in case issues with the update are encountered when using the DMSGPTY terminal, attempt to reach the boards via SSH and repeat the steps of this guide
+In case issues with the update are encountered when using the DMSGPTY terminal, attempt to reach the boards via SSH and repeat the steps of this guide
 
 You will be prompted to start or restart the systemd service after skywire has been installed and the configuration has been updated.
+
+**If you have not previously installed the package ; instead of restarting the service at the prompt, reboot the board**
 
 #### 8) Troubleshooting
 Almost any issue with configuration may be solved by running:
@@ -178,9 +180,13 @@ If you need immediate help, please describe the issue you are having in [skywire
 
 #### 13) Short form DMSGPTY terminal compatible
 
+When updating the official skyminer via DMSGPTY the following is recommended:
+
+* update the visors first.
+* record the IP address of each visor you are updating (`ifconfig` or `ip addr show`)
+
 The following commands can be copy / pasted into the dmsgpty terminal in order to update; provided for expediency:
 
-Install or update a hypervisor
 ```
 curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
 sudo dpkg -i skybian-*.deb
@@ -188,19 +194,11 @@ rm skybian-*.deb
 apt update
 export DMSGPTYTERM=1
 apt install skywire-bin
-systemctl restart skywire
+systemctl restart
+
 ```
 
-Install or update a visor
-```
-curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
-sudo dpkg -i skybian-*.deb
-rm skybian-*.deb
-apt update
-export DMSGPTYTERM=1
-apt install skywire-bin
-systemctl restart skywire-visor
-```
+In case of errors, reach the board via ssh and run `skywire-autoconfig` or re-install the package
 
 ### Arch-based systems ( EndeavourOS / Manjaro )
 Skywire is available to install from the Arch User Repos (AUR) with tools such as `yay` or `pamac`
