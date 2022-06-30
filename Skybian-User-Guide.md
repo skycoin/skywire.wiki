@@ -2,17 +2,25 @@
 
 
 ***
+# THIS GUIDE IS PRE-RELEASE
+
+Images linked in this guide provide pre-release / release candidate software
 
 ### Introduction
 
-The forthcoming *[Skybian](https://github.com/skycoin/skybian)* (version 1.0.0 [PR#134](https://github.com/skycoin/skybian/pull/134)) image for the [official Skyminer](https://store.skycoin.com/products/skyminer) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has the [Official Skycoin APT repo:](http://176.9.28.105/) [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com) configured in it's software sources to receive updates. Automatic updates to the system packages / excluding skywire are preconfigured in the skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
+The *[Skybian](https://github.com/skycoin/skybian)* version 1.0.0 image for the [official Skyminer](https://www.skycoin.com/skyminer/) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has configured in it's software sources the [Skycoin APT repo](http://176.9.28.105/) which provides updated packages as they are released;
+
+Skycoin APT repo:
+[http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com)
+
+Automatic updates to the system packages __excluding skywire__ are preconfigured in the skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
 
 The skybian & skyraspbian images no longer uses the skyimager.
 
-The static ip configuration and skywire config generation happen automatically on the first boot of the image, and skywire is started as either hypervisor or with remote hypervisor. Thus, the same image can now be used for every board in the official skyminer with the procedure outlined below.
+The static ip configuration and skywire config generation happen automatically on the first boot of the image; skywire is then started as either hypervisor or with remote hypervisor. Thus, a single image can now be used for every board in the official skyminer with the procedure outlined in this guide.
 
 The skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
-**Every skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
+**The skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
 
 ***
 ### Skyminer setup - Skybian
@@ -24,18 +32,13 @@ The skyraspbian image does not have the same auto-peering or auto-update functio
 #### Prerequisite
 **The first image will attempt to assign itself the .2 ip address on the current subnet. Make sure that the .2 ip address on the network provided by the skyminer router is not occupied.**
 #### Recommendation
-For faster flashing and better preformance, the maintainer suggests upgrading the microSD cards used in the skyminer to the following minimum specifications:
-* SDXC
-* App preformance class: A2
-* UHS speed class: 3
-* Video speed class: V30
+For faster flashing and better preformance, the maintainer suggests upgrading the microSD cards used in the skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
 #### Procedure
-* `1)` [Download the skybian image](http://176.9.28.105/img/) and extract it from the archive
-    - Windows users must download the .zip archive
-    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
-* `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
+* `1)` [Download the skybian image archive](http://176.9.28.105/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
+  - `tar -xf /path/to/archive.tar.xz`
+* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [balena etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
 * `3)` Power off every board in the skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board.
 * `5)` **Wait until the hypervisor interface appears** at the ip address of the skyminer router (assumes port forwarding) port :8000.
@@ -44,7 +47,15 @@ If flashing the image to the microSD takes more than 1 minute per card for you, 
 * `8)` Repeat steps 6 and 7 for every node in the skyminer
 * `9)` After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
 
-If you prefer instead to use a different computer as the hypervisor of your cluster, the easiest way is to connect that machine to the skyminer router and assign it the .2 ip address. Make sure your hypervisor is running and the RPC server is enabled in your configuration file (delete localhost but leave the port :3435)
+If you prefer instead to use a different computer as the hypervisor of your cluster and have the nodes peer to the hypervisor on that machine:
+* Connect that machine to the skyminer router and assign it the .2 ip address.
+* Install and start skywire
+* Download and start [this systemd service](https://raw.githubusercontent.com/skycoin/skybian/master/script/srvpk.service) to provide the http endpoint for the public key
+* start visors one at a time which have the new skybian image freshly flashed on their cards (not previously booted) nd wait for them to appear in the hypervior
+* once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
+
+The hypervisor can be changed at any time; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) or the steps below in the skyraspbian setup guide.
+
 ***
 ### Skyminer setup - Skyraspbian
 The procedure for using the Skyraspbian image is very similar to the skybian image. The notable difference is that a static IP is not set for the hypervisor.
@@ -56,10 +67,9 @@ Every board will start a hypervisor instance, which may be manually configured t
    - username: `pi`
    - password: `raspberry`
 #### Procedure
-* `1)` [Download the skyraspbian image](http://176.9.28.105/img/) and extract it from the archive
-    - Windows users must download the .zip archive
-    - MacOS & linux: `tar -xf /path/to/archive.tar.zst`
-* `2)` Use [balena etcher](https://www.balena.io/etcher/) or the [dd command](https://wiki.archlinux.org/title/Dd) on linux to write the image to a microSD card
+* `1)` [Download the skybian image archive](http://176.9.28.105/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
+  - `tar -xf /path/to/archive.tar.xz`
+* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [balena etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
 * `5)` Check for the hypervisor interface at the IP address you identified in the previous step, port :8000 with a web browser
@@ -73,4 +83,4 @@ Every board will start a hypervisor instance, which may be manually configured t
 After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
 ***
 ### Updates & Troubleshooting
-See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation#7-troubleshooting) article for further details about updating and troubleshooting.
+See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) article for further details about updating and troubleshooting.
