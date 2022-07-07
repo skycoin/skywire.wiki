@@ -30,7 +30,7 @@ The skyraspbian image does not have the same auto-peering or auto-update functio
    - username: `root`
    - password: `skybian`
 #### Prerequisite
-**The first image will attempt to assign itself the .2 ip address on the current subnet. Make sure that the .2 ip address on the network provided by the skyminer router is not occupied.**
+**The first image will attempt to assign itself the .2 ip address on the current subnet (i.e. 192.168.0.2). Make sure that the .2 ip address on the LAN provided by the skyminer router is not occupied.**
 #### Recommendation
 For faster flashing and better preformance, the maintainer suggests upgrading the microSD cards used in the skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
@@ -41,7 +41,8 @@ If flashing the image to the microSD takes more than 1 minute per card for you, 
 * `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [balena etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
 * `3)` Power off every board in the skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board.
-* `5)` **Wait until the hypervisor interface appears** at the ip address of the skyminer router (assumes port forwarding) port :8000.
+* `5)` **Wait two minutes after the hypervisor interface appears** at the ip address of the skyminer router (assumes port forwarding was set up) port :8000.
+  - The hypervisor __may restart__ after it starts initially.
 * `6)` repeat step 2 with the next microSD card, insert it in the next pi, and power on the board
 * `7)` **wait until the visor appears in the hypervisor user interface.**
 * `8)` Repeat steps 6 and 7 for every node in the skyminer
@@ -51,7 +52,7 @@ If you prefer instead to use a different computer as the hypervisor of your clus
 * Connect that machine to the skyminer router and assign it the .2 ip address.
 * Install and start skywire
 * Download and start [this systemd service](https://raw.githubusercontent.com/skycoin/skybian/master/script/srvpk.service) to provide the http endpoint for the public key
-* start visors one at a time which have the new skybian image freshly flashed on their cards (not previously booted) nd wait for them to appear in the hypervior
+* start visors one at a time which have the new skybian image freshly flashed on their cards (not previously booted) and wait for them to appear in the hypervior
 * once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
 
 The hypervisor can be changed at any time; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) or the steps below in the skyraspbian setup guide.
