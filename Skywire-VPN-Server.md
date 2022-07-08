@@ -2,6 +2,8 @@
 
 Note that the configuration & starting/stopping of the Skywire VPN Server can also be performed using the Skywire HypervisorUI via the <em>Apps</em> page of the respective Visor.
 
+**Note:** the vpn server can be enabled via environmental variable in the linux packages. Please refer to [this guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation#6-enable-vpn-server) 
+
 #### Generate configuration with VPN Server enabled
 
 If you did not generate your configuration file, but have skywire working in front of you, It is recommended to follow any documentation or guidance specific to your installation of skywire (i.e. package or installer) rather than manually regenerating the config file with the VPN server enabled.
