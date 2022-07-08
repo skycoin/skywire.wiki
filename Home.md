@@ -27,13 +27,10 @@
 - [Networking Guide Official Skyminer](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer)
 
 ### Software
-- [Upgrading Skyminer Visors to Skybian v0.4.1](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
-- [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
-- [Skybian User Guide (pre-release testing version 1.0.0)](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
-- [Skyminer setup from base Armbian or Raspbian](https://github.com/skycoin/skywire/wiki/Skyminer-Setup-from-Base-Armbian-Image)
-- [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
-- [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
+- [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
 - [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
+- [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
+- [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
 
 ### Hypervisor
 - [Run HypervisorUI on local machine](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-local-machine)
@@ -49,6 +46,11 @@
 ### Other 
 - [Troubleshooting](https://github.com/SkycoinProject/skywire-mainnet/wiki/Troubleshooting)
 - [Skywire Mainnet Update FAQ](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skywire-Mainnet-Update-FAQ)
+- [Skyminer setup from base Armbian or Raspbian](https://github.com/skycoin/skywire/wiki/Skyminer-Setup-from-Base-Armbian-Image)
+
+### Old Documentation
+- [Upgrading Skyminer Visors to Skybian v0.4.1](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
+- [Skyimager User Guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Skyimager-User-Guide)
 
 ***
 
