@@ -2,10 +2,6 @@
 
 
 ***
-# THIS GUIDE IS PRE-RELEASE
-
-Images linked in this guide provide pre-release / release candidate software
-
 ### Introduction
 
 The *[Skybian](https://github.com/skycoin/skybian)* version 1.0.0 image for the [official Skyminer](https://www.skycoin.com/skyminer/) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has configured in it's software sources the [Skycoin APT repo](http://176.9.28.105/) which provides updated packages as they are released;
@@ -32,9 +28,12 @@ The skyraspbian image does not have the same auto-peering or auto-update functio
 #### Prerequisite
 **The first image will attempt to assign itself the .2 ip address on the current subnet (i.e. 192.168.0.2). Make sure that the .2 ip address on the LAN provided by the skyminer router is not occupied.**
 #### Recommendation
+##### Hardware
 For faster flashing and better preformance, the maintainer suggests upgrading the microSD cards used in the skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
+##### Hypervisor
+Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's static IP configuration, you can access the system directly via keyboard and HDMI monitor.
 #### Procedure
 * `1)` [Download the skybian image archive](http://176.9.28.105/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
   - `tar -xf /path/to/archive.tar.xz`
@@ -56,6 +55,47 @@ If you prefer instead to use a different computer as the hypervisor of your clus
 * once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
 
 The hypervisor can be changed at any time; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) or the steps below in the skyraspbian setup guide.
+
+<details><summary>
+
+#### Troubleshooting
+
+</summary>
+
+If the hypervisor interface goes down or becomes unresponsive, first reboot (power cycle) that board
+
+If the user interface still does not start, first make sure you are using the correct IP address.
+
+Attempt to reach the hypervisor board via ssh (i.e. ssh root@192.168.0.2) or the skyminer router's LAN ip address on the subnet it is connected to - requires that you have set up port forwarding and are using a machine connected to the same subnet or that you are connected directly to the skyminer's router.
+
+Once you have reached the hypervisor board via ssh:
+* check the status of the skywire service `systemctl status skywire`
+* running `skywire-autoconfig` should bring it back online.
+
+If you are still unable to reach the board via SSH, it's recommended to access that board directly via HDMI monitor and keyboard
+
+If you were forced to use the direct connection, somehow the static ip configuration was lost; it can be regenerated with the following steps:
+* first, make sure you have really accessed the hypervisor by running:
+```
+skywire-cli visor hvpk
+```
+the output for hypervisor should be `[]`
+any remote hypervisors which are configured are shown from that command
+* Check the ip address of the board with `ip a` or `ifconfig`
+If the ip address is in the dhcp range (ex. 192.168.0.100) then the board has lost it's static ip setting
+* attempt once more to reach the expected hypervisor via ssh from that board
+```
+ssh root@192.168.0.2
+```
+* if no connection is made, it's safe to re-generate the static IP configuration with:
+```
+skymanager
+skymanager
+```
+The first invocation of the command removes any previously generated static IP configuration.
+The second invocation will produce visible output, and re-generate the static ip config
+
+</details>
 
 ***
 ### Skyminer setup - Skyraspbian
