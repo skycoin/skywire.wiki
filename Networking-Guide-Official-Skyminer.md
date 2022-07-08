@@ -20,14 +20,14 @@
 
 ## Introduction
 
-After finishing off all the steps in this guide you will be able to access the *hypervisorUI* from within your home network, access the devices in the subnet of the Skyminer router via SSH and of course, capable of using the SOCKS5 Skywire proxy.
+After finishing off all the steps in this guide you will be able to access the *Hypervisor UI* from within your home network and access the devices in the subnet of the Skyminer router via SSH.
 
 The Skyminer router has 8 LAN ports, so during this guide, you will need to unplug one from the router to gain access with your computer, later on, you will have to plug it back in. 
 Before you're starting with this guide please turn off all pi's, none of them need to run until you are being told to turn them on.
 
 ## Requirements in Hardware & Software
 
-* Official Skyminer router. You are advised to flash the sd cards of the orange pi prime's with the official images, refer to the [Skyimager Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide) for instructions or [build Skywire from source](https://github.com/skycoin/skywire/wiki/Install-Skywire-Extended). Manual installation of Skywire works just as fine but needs manual adjustments of setting up systemd services etc.
+* Official Skyminer router.
 * Computer/laptop with LAN port
 * LAN cable
 
