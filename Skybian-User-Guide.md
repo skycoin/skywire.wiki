@@ -41,11 +41,26 @@ Designate an easily accessible board as the hypervisor. In the event that the hy
 * `3)` Power off every board in the Skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board.
 * `5)` **Wait two minutes after the hypervisor interface appears** at the IP address of the Skyminer router (assumes port forwarding was set up) on port :8000.
-  - The hypervisor __may restart__ after it starts initially.
+  - Don't log in yet. Any password set right now will be lost.
+  - The hypervisor __may restart__ after it starts initially. This is because the package is being updated.
+  - Wait a few minutes, and if the interface does not restart, reboot the board.
+  - Again, the interface will start initially and then restart. After you observe this, log in.
+  - The hypervisor password must be re-set after every package update currently.
 * `6)` Repeat step 2 with the next microSD card, insert it in the next Pi, and power on the board
 * `7)` **Wait until the visor appears in the hypervisor user interface.**
+  - look for that visor to appear and then go offline, before coming back online again, similarly to the hypervisor
+  - if you do not observe this behavior, reboot the board
 * `8)` Repeat steps 6 and 7 for every node in the skyminer
-* `9)` After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
+* `9)` After you have your cluster set up, turn the power off and on for the whole miner
+* `10)` Access the hypervisor once more to be sure that all the visors appear as expected
+* `11)` [whitelist](https://whitelist.skycoin.com) your [public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
+
+
+<details><summary>
+
+##### Using Desktop as Hypervisor
+
+</summary>
 
 If you prefer instead to use a different computer as the hypervisor of your cluster and have the nodes peer to the hypervisor on that machine (assumes familiarity with Linux and a Linux machine):
 * Connect that machine to the skyminer router and assign it the .2 IP address.
@@ -55,6 +70,8 @@ If you prefer instead to use a different computer as the hypervisor of your clus
 * once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
 
 The hypervisor can be changed at any time; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) or the steps below in the skyraspbian setup guide.
+
+</details>
 
 <details><summary>
 
@@ -114,6 +131,11 @@ Every board will start a hypervisor instance, which may be manually configured t
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
 * `5)` Check for the hypervisor interface at the IP address you identified in the previous step, port :8000 with a web browser
+  - Don't log in yet. Any password set right now will be lost.
+  - The hypervisor __may restart__ after it starts initially. This is because the package is being updated.
+  - Wait a few minutes, and if the interface does not restart, reboot the board.
+  - Again, the interface will start initially and then restart. After you observe this, log in.
+  - The hypervisor password must be re-set after every package update currently.
 * `6)` repeat steps 2-5 with the next board.
 #### Set Remote Hypervisor
 * `1)` Access the hypervisor UI that you want the other boards to use as their hypervisor and copy the public key
