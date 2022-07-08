@@ -23,16 +23,16 @@
 <b> We are happy to welcome you on board the Skyfleet, please read this guide thoroughly to not miss out on any important information.</b>
 </div> 
 <br>
-Building, operating and maintaining a Skyminer will demand a certain amount of your time and dedication. Our dedicated team of software and hardware engineers are on hand to support you through this process.
+Building, operating and maintaining a Skyminer demands a certain amount of time and dedication. Our team of software developers and hardware engineers are here to support you with this process on [telegram](https://t.me/skywire).
 
 The official Skyminer ships with two type of ARM boards.
 - Orange Pi Prime
-- Orange Pi 3 
+- Orange Pi 3
 
 Please select the appropriate options in the referenced guides when setting up your Skyminer.
 
 The support team can be contacted by:
-* Joining the _exclusive official miner channel_. Details of this can be found in your Skyminer welcome email.
+* Joining the _exclusive official miner telegram channel_. Details of this can be found in your Skyminer welcome email.
 * Using the [support form](https://store.skycoin.com/pages/support)
 
 <br>
@@ -47,13 +47,12 @@ It's highlighted in bold and begins with <em>Contact support</em></b>
 We also encourage you to join our great community on Telegram:
 * Public [Skycoin channel](https://t.me/Skycoin)
 * Public [Skywire channel](https://t.me/skywire)
-* Public [Skywire Mainnet channel](https://t.me/skywiremainnet)
 * [Skywire PSA channel](https://t.me/SkywirePSA)
 
 **The steps you're about to follow are:**
-1. Understanding the Skywire testnet rules and requirements to qualify and earn rewards.
-2. Assemble your official Skyminer. 
-3. Flashing the micro sd cards with the prepared images or installing Skywire from source.
+1. Understanding the Skywire mainnet rules and requirements to qualify and earn rewards.
+2. Assemble the official Skyminer. 
+3. Flashing the microSD cards with skybian images or [installing Skywire from source](https://github.com/skycoin/skywire/wiki/Skyminer-Setup-from-Base-Armbian-Image).
 4. Verifying the network settings of your official Skyminer.
 5. Registering your public keys on the Skywire Whitelisting System.
 
@@ -62,28 +61,32 @@ You can find flow chart of all steps in the [appendix](#appendix) (TBD).
 ***
 
 ## Assembly
-Depending on previous experience your Skyminer can take anywhere from 2-6 hours to assemble.
+Depending on previous experience your Skyminer can take anywhere from 2-9 hours to assemble.
+
+
+<br>
 <div align="center">
 <p>
-<b><u>Contact support</u> via the <a href"https://store.skycoin.com/pages/support">support form</a> if you need some advice or anything is missing in your package.</b>
+<b>Contact support via the <a href="https://store.skycoin.com/pages/support">support form</a> if you need some advice or anything is missing in your package!</b>
 </p>
 </div>
-You can find a comprehensive assembly manual by following <a href="https://downloads.skycoin.com/skywire/Skywire_Miner_Assembly_Manual_2_2.pdf"> this link</a> or at <a href="https://www.skycoin.com/downloads/#skywire">skycoin.com/downloads</a>
 
-#### Visual Information
-* Please check out [this guide](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Wiring) if you need pictures of the wiring aspects. 
-* Please check out [the official Skyminer assembly video](https://www.youtube.com/watch?v=22ytucw2A4k).
+You can find a comprehensive assembly manual [here](https://downloads.skycoin.com/skywire/Skywire_Miner_Assembly_Manual_2_2.pdf) or linked in the [downloads](https://www.skycoin.com/downloads/#skywire) section of skycoin.com 
+
+#### Visual Aid
+* [Official skyminer wiring guide](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Wiring) if you need pictures of the wiring aspects. 
+* [Official Skyminer assembly video](https://www.youtube.com/watch?v=22ytucw2A4k).
 ***
 
 ## Software
 Depending on your experience / technical know-how you can:
-* Use [Skybian](https://github.com/skycoin/skybian) via the *Skyimager* by following the [Skyimager User Guide](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide) to get up and running (preferred option, very easy & straightforward)
-* Install Skywire from [source](https://github.com/skycoin/skywire/wiki/Install-Skywire-Extended). This option requires previous technical experience but will give you a better understanding of how your official Skyminer is configured.
+* Use the [Skybian](https://github.com/skycoin/skybian) image via the [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide).
+* Install Skywire [on base armbian](https://github.com/skycoin/skywire/wiki/Skyminer-Setup-from-Base-Armbian-Image) as a [package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation).
 
 
 <div align="center">
 <p>
-<b>Contact support if you need help with any of these two steps.</b>
+<b>Contact support if you require assistance with setting up a skyminer or installing skywire.</b>
 </p>
 </div>
 
