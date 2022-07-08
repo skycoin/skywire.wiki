@@ -11,11 +11,11 @@ Skycoin APT repo:
 
 Automatic updates to the system packages __excluding skywire__ are preconfigured in the skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
 
-The skybian & skyraspbian images no longer uses the skyimager.
+The Skybian & Skyraspbian images no longer uses the Skyimager.
 
-The static ip configuration and skywire config generation happen automatically on the first boot of the image; skywire is then started as either hypervisor or with remote hypervisor. Thus, a single image can now be used for every board in the official skyminer with the procedure outlined in this guide.
+The static IP configuration and Skywire config generation happen automatically on the first boot of the image; Skywire is then started as either hypervisor or with remote hypervisor. Thus, a single image can now be used for every board in the official skyminer with the procedure outlined in this guide.
 
-The skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
+The Skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
 **The skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
 
 ***
@@ -26,32 +26,32 @@ The skyraspbian image does not have the same auto-peering or auto-update functio
    - username: `root`
    - password: `skybian`
 #### Prerequisite
-**The first image will attempt to assign itself the .2 ip address on the current subnet (i.e. 192.168.0.2). Make sure that the .2 ip address on the LAN provided by the skyminer router is not occupied.**
+**The first image will attempt to assign itself the .2 IP address on the current subnet (i.e. 192.168.0.2). Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.** This IP is not occupied by default so most users should be able to proceed to the next step.
 #### Recommendation
 ##### Hardware
-For faster flashing and better preformance, the maintainer suggests upgrading the microSD cards used in the skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
+For faster flashing and better performance, the maintainer suggests upgrading the microSD cards used in the Skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
 ##### Hypervisor
 Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's static IP configuration, you can access the system directly via keyboard and HDMI monitor.
 #### Procedure
-* `1)` [Download the skybian image archive](http://176.9.28.105/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
+* `1)` [Download the Skybian image archive](https://deb.skywire.skycoin.com/img/) in your preferred archive format and extract using your preferred utility or the `tar` command
   - `tar -xf /path/to/archive.tar.xz`
-* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [balena etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
-* `3)` Power off every board in the skyminer with the individual switches
+* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [Balena Etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
+* `3)` Power off every board in the Skyminer with the individual switches
 * `4)` Insert the card into the board which you designate as hypervisor, and power on that board.
-* `5)` **Wait two minutes after the hypervisor interface appears** at the ip address of the skyminer router (assumes port forwarding was set up) port :8000.
+* `5)` **Wait two minutes after the hypervisor interface appears** at the IP address of the Skyminer router (assumes port forwarding was set up) on port :8000.
   - The hypervisor __may restart__ after it starts initially.
-* `6)` repeat step 2 with the next microSD card, insert it in the next pi, and power on the board
-* `7)` **wait until the visor appears in the hypervisor user interface.**
+* `6)` Repeat step 2 with the next microSD card, insert it in the next Pi, and power on the board
+* `7)` **Wait until the visor appears in the hypervisor user interface.**
 * `8)` Repeat steps 6 and 7 for every node in the skyminer
 * `9)` After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
 
-If you prefer instead to use a different computer as the hypervisor of your cluster and have the nodes peer to the hypervisor on that machine:
-* Connect that machine to the skyminer router and assign it the .2 ip address.
+If you prefer instead to use a different computer as the hypervisor of your cluster and have the nodes peer to the hypervisor on that machine (assumes familiarity with Linux and a Linux machine):
+* Connect that machine to the skyminer router and assign it the .2 IP address.
 * Install and start skywire
 * Download and start [this systemd service](https://raw.githubusercontent.com/skycoin/skybian/master/script/srvpk.service) to provide the http endpoint for the public key
-* start visors one at a time which have the new skybian image freshly flashed on their cards (not previously booted) and wait for them to appear in the hypervior
+* start visors one at a time which have the new Skybian image freshly flashed on their cards (not previously booted) and wait for them to appear in the hypervior
 * once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
 
 The hypervisor can be changed at any time; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) or the steps below in the skyraspbian setup guide.
@@ -66,7 +66,7 @@ If the hypervisor interface goes down or becomes unresponsive, first reboot (pow
 
 If the user interface still does not start, first make sure you are using the correct IP address.
 
-Attempt to reach the hypervisor board via ssh (i.e. ssh root@192.168.0.2) or the skyminer router's LAN ip address on the subnet it is connected to - requires that you have set up port forwarding and are using a machine connected to the same subnet or that you are connected directly to the skyminer's router.
+Attempt to reach the hypervisor board via ssh (i.e. `ssh root@192.168.0.2`) or the skyminer router's LAN IP address on the subnet it is connected to - requires that you have set up port forwarding and are using a machine connected to the same subnet or that you are connected directly to the Skyminer's router.
 
 Once you have reached the hypervisor board via ssh:
 * check the status of the skywire service `systemctl status skywire`
@@ -74,7 +74,7 @@ Once you have reached the hypervisor board via ssh:
 
 If you are still unable to reach the board via SSH, it's recommended to access that board directly via HDMI monitor and keyboard
 
-If you were forced to use the direct connection, somehow the static ip configuration was lost; it can be regenerated with the following steps:
+If you were forced to use the direct connection, somehow the static IP configuration was lost; it can be regenerated with the following steps:
 * first, make sure you have really accessed the hypervisor by running:
 ```
 skywire-cli visor hvpk
@@ -99,7 +99,7 @@ The second invocation will produce visible output, and re-generate the static ip
 
 ***
 ### Skyminer setup - Skyraspbian
-The procedure for using the Skyraspbian image is very similar to the skybian image. The notable difference is that a static IP is not set for the hypervisor.
+The procedure for using the Skyraspbian image is very similar to the Skybian image. The notable difference is that a static IP is not set for the hypervisor.
 
 Every board will start a hypervisor instance, which may be manually configured to point at a remote / one hypervisor if desired.
 #### Supported Boards:
@@ -108,9 +108,9 @@ Every board will start a hypervisor instance, which may be manually configured t
    - username: `pi`
    - password: `raspberry`
 #### Procedure
-* `1)` [Download the skybian image archive](http://176.9.28.105/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
+* `1)` [Download the Skybian image archive](https://deb.skywire.skycoin.com/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
   - `tar -xf /path/to/archive.tar.xz`
-* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [balena etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
+* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [Balena Etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
 * `3)` Insert the card into the board and apply power
 * `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
 * `5)` Check for the hypervisor interface at the IP address you identified in the previous step, port :8000 with a web browser
