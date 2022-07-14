@@ -1,9 +1,12 @@
 ## Skybian User Guide
+***
 
+<details><summary>
+
+### Introduction
+</summary>
 
 ***
-### Introduction
-
 The *[Skybian](https://github.com/skycoin/skybian)* version 1.0.0 image for the [official Skyminer](https://www.skycoin.com/skyminer/) makes use of the [Skywire package](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) and has configured in it's software sources the [Skycoin APT repo](http://176.9.28.105/) which provides updated packages as they are released;
 
 Skycoin APT repo:
@@ -17,30 +20,56 @@ The static IP configuration and Skywire config generation happen automatically o
 
 The Skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
 **The skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
+***
+</details>
+
+<details><summary>
+
+### Preface
+</summary>
 
 ***
-### Skyminer setup - Skybian
-#### Supported Boards:
-- Orange Pi Prime & 3
-#### Skybian login:
-   - username: `root`
-   - password: `skybian`
-#### Prerequisite
-**The first image will attempt to assign itself the .2 IP address on the current subnet (i.e. 192.168.0.2).**<br>
-**Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.**<br>
-This IP is not usually occupied by default.
+The steps of the guides outlined below will always reflect the current version of the images.
+The steps are anticipated to change in subtle ways as the images are improved with new functionality - such as the ability for visors to dynamically re-peer to a hypervisor running at the designated static IP address, or to re-peer to a new hypervisor if the hypervisor image is re-flashed.
+
+Please revisit this guide in the future and always follow the procedure as currently outlined.
+
+Note that updates to the images (specifically the skybian package) may introduce new functionality which will be reflected in the documentation here.
+***
+
+</details>
+
 <details><summary>
 
 #### Recommendation
 </summary>
 
+***
 ##### Hardware
 For faster flashing and better performance, the maintainer suggests upgrading the microSD cards used in the Skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
-##### Hypervisor
+##### Official Skyminer Hypervisor
 Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's static IP configuration, you can access the system directly via keyboard and HDMI monitor.
+***
 </details>
+
+
+<details><summary>
+
+### Official Skyminer setup - Skybian Orange Pi Prime / Orange Pi 3
+</summary>
+
+#### Skybian login:
+   - username: `root`
+   - password: `skybian`
+</details>
+
+#### Prerequisite
+**The first image will attempt to assign itself the .2 IP address on the current subnet (i.e. 192.168.0.2).**<br>
+**Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.**<br>
+This IP is not usually occupied by default.
+
 
 #### Procedure
 * `1)` **[Download the Skybian image archive](https://deb.skywire.skycoin.com/img/)**
@@ -153,15 +182,20 @@ The second invocation will produce visible output, and re-generate the static ip
 </details>
 
 ***
-### Skyminer setup - Skyraspbian
+
+<details><summary>
+
+### Skyminer setup - Skyraspbian Raspberry Pi 32 / 64 bit
+</summary>
+
+#### SkyRaspbian login:
+   - username: `pi`
+   - password: `raspberry`
+</details>
+
 The procedure for using the Skyraspbian image is very similar to the Skybian image. The notable difference is that a static IP is not set for the hypervisor.
 
 Every board will start a hypervisor instance, which may be manually configured to point at a remote / one hypervisor if desired.
-#### Supported Boards:
-- Raspberry Pi 1, 2, 3 and 4 
-#### Raspbian login:
-   - username: `pi`
-   - password: `raspberry`
 #### Procedure
 * `1)` **[Download the Skyraspbian image archive](https://deb.skywire.skycoin.com/img/)**
 
