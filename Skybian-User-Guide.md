@@ -9,11 +9,11 @@ The *[Skybian](https://github.com/skycoin/skybian)* version 1.0.0 image for the 
 Skycoin APT repo:
 [http://deb.skywire.skycoin.com](http://deb.skywire.skycoin.com)
 
-Automatic updates to the system packages __excluding skywire__ are preconfigured in the skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
+Automatic updates to the system packages __excluding Skywire__ are preconfigured in the Skybian image using [unattended-upgrades](https://wiki.debian.org/UnattendedUpgrades).
 
-The Skybian & Skyraspbian images no longer uses the Skyimager.
+The Skybian & Skyraspbian images no longer use the Skyimager.
 
-The static IP configuration and Skywire config generation happen automatically on the first boot of the image; Skywire is then started as either hypervisor or with remote hypervisor. Thus, a single image can now be used for every board in the official skyminer with the procedure outlined in this guide.
+The static IP configuration and Skywire config generation happen automatically on the first boot of the image; Skywire is then started with hypervisor running locally or with remote hypervisor. Thus, a single image can now be used for every board in the official Skyminer with the procedure outlined in this guide.
 
 The Skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
 **The skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
@@ -26,35 +26,73 @@ The Skyraspbian image does not have the same auto-peering or auto-update functio
    - username: `root`
    - password: `skybian`
 #### Prerequisite
-**The first image will attempt to assign itself the .2 IP address on the current subnet (i.e. 192.168.0.2). Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.** This IP is not occupied by default so most users should be able to proceed to the next step.
+**The first image will attempt to assign itself the .2 IP address on the current subnet (i.e. 192.168.0.2).**<br>
+**Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.**<br>
+This IP is not usually occupied by default.
+<details><summary>
+
 #### Recommendation
+</summary>
+
 ##### Hardware
 For faster flashing and better performance, the maintainer suggests upgrading the microSD cards used in the Skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
 ##### Hypervisor
 Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's static IP configuration, you can access the system directly via keyboard and HDMI monitor.
-#### Procedure
-* `1)` [Download the Skybian image archive](https://deb.skywire.skycoin.com/img/) in your preferred archive format and extract using your preferred utility or the `tar` command
-  - `tar -xf /path/to/archive.tar.xz`
-* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [Balena Etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
-* `3)` Power off every board in the Skyminer with the individual switches
-* `4)` Insert the card into the board which you designate as hypervisor, and power on that board.
-* `5)` **Wait two minutes after the hypervisor interface appears** at the IP address of the Skyminer router (assumes port forwarding was set up) on port :8000.
-  - Don't log in yet. Any password set right now will be lost.
-  - The hypervisor __may restart__ after it starts initially. This is because the package is being updated.
-  - Wait a few minutes, and if the interface does not restart, reboot the board.
-  - Again, the interface will start initially and then restart. After you observe this, log in.
-  - The hypervisor password must be re-set after every package update currently.
-* `6)` Repeat step 2 with the next microSD card, insert it in the next Pi, and power on the board
-* `7)` **Wait until the visor appears in the hypervisor user interface.**
-  - look for that visor to appear and then go offline, before coming back online again, similarly to the hypervisor
-  - if you do not observe this behavior, reboot the board
-* `8)` Repeat steps 6 and 7 for every node in the skyminer
-* `9)` After you have your cluster set up, turn the power off and on for the whole miner
-* `10)` Access the hypervisor once more to be sure that all the visors appear as expected
-* `11)` [whitelist](https://whitelist.skycoin.com) your [public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
+</details>
 
+#### Procedure
+* `1)` **[Download the Skybian image archive](https://deb.skywire.skycoin.com/img/)**
+
+  - Windows users should download the .zip archive
+
+  - Linux users can download the .tar.xz or .tar.zst
+
+* `2)` **Extract the image archive using your preferred utility**
+
+  - Windows users can extract the .zip archive with [7zip](https://www.7-zip.org/download.html)
+   > the .tar archives are not extracted correctly on windows **_by any tool_**
+  - Linux, use: `tar -xf /path/to/archive.tar.xz`
+   > [.tar.zst extracts much faster](https://archlinux.org/news/now-using-zstandard-instead-of-xz-for-package-compression/)
+
+* `3)` **Flash the image to a microSD card**
+
+  - Windows and MacOS users are advised to use [Balena Etcher](https://www.balena.io/etcher/)
+   > if etcher indicates the image is corrupt, please reach out to us on [telegram](https://t.me/skywire) or [file an issue](https://github.com/skycoin/skybian/issues/new?assignees=&labels=bug&template=bug_report.md&title=)
+  - Linux users may use the [dd command](https://wiki.archlinux.org/title/Dd)
+
+* `4)` **Power off every board in the Skyminer with the individual switches**
+
+* `5)` **Insert the card into the (next) board and power on that board.**
+  > The first board should be the one you have designated as hypervisor
+
+* `6)` **Wait two minutes after the hypervisor interface appears**
+  - Check for the hypervisor interface at the IP address of the Skyminer router on port :8000 (assumes [port forwarding](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules) was set up).<br><br>
+
+
+  > Don't log in yet! Any password set right now will be lost.<br>
+  > The hypervisor **may restart** after it starts initially. This is because the package is being updated.<br>
+  > Wait a few minutes, and if the hypervisor interface or the board itself does not restart, reboot the board.<br>
+  > Again, the interface will start initially and then restart. After you observe this, log in.<br>
+  > The hypervisor password must be re-set after every package update currently.<br>
+
+* `7)` **Repeat step 3 and 5 with another microSD card and board**
+
+* `8)` **Wait until the visor appears in the hypervisor user interface.**
+
+  > look for that visor to appear and then go offline, before coming back online again, similarly to the hypervisor<br>
+  > if you do not observe this behavior, reboot the board<br>
+
+* `9)` **Repeat steps 7 and 8 for every node in the skyminer**
+
+#### Finishing up
+
+After you have your cluster set up, **turn the power off and on for the whole miner**<br>
+
+**Access the hypervisor once more** to be sure that all the visors appear as expected
+
+**Don't forget to [whitelist](https://whitelist.skycoin.com) your [public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)!**<br>
 
 <details><summary>
 
@@ -125,25 +163,53 @@ Every board will start a hypervisor instance, which may be manually configured t
    - username: `pi`
    - password: `raspberry`
 #### Procedure
-* `1)` [Download the Skybian image archive](https://deb.skywire.skycoin.com/img/) in your preferred archive format and extract using  your preferred utility or the `tar` command
-  - `tar -xf /path/to/archive.tar.xz`
-* `2)` Use the [dd command](https://wiki.archlinux.org/title/Dd) on linux or [Balena Etcher](https://www.balena.io/etcher/) on other platforms to write the image to a microSD card
-* `3)` Insert the card into the board and apply power
-* `4)` Log into your router interface and look for the list of DHCP Clients. Identify the board you just booted in the list.  
-* `5)` Check for the hypervisor interface at the IP address you identified in the previous step, port :8000 with a web browser
-  - Don't log in yet. Any password set right now will be lost.
-  - The hypervisor __may restart__ after it starts initially. This is because the package is being updated.
-  - Wait a few minutes, and if the interface does not restart, reboot the board.
-  - Again, the interface will start initially and then restart. After you observe this, log in.
-  - The hypervisor password must be re-set after every package update currently.
-* `6)` repeat steps 2-5 with the next board.
+* `1)` **[Download the Skyraspbian image archive](https://deb.skywire.skycoin.com/img/)**
+
+  - Windows users should download the .zip archive
+
+  - Linux users can download the .tar.xz or .tar.zst
+
+* `2)` **Extract the image archive using your preferred utility**
+
+  - Windows users can extract the .zip archive with [7zip](https://www.7-zip.org/download.html)
+   > the .tar archives are not extracted correctly on windows **_by any tool_**
+  - Linux, use: `tar -xf /path/to/archive.tar.xz`
+   > [.tar.zst extracts much faster](https://archlinux.org/news/now-using-zstandard-instead-of-xz-for-package-compression/)
+
+* `3)` **Flash the image to a microSD card**
+
+  - Windows and MacOS users are advised to use [Balena Etcher](https://www.balena.io/etcher/)
+   > if etcher indicates the image is corrupt, please reach out to us on [telegram](https://t.me/skywire) or [file an issue](https://github.com/skycoin/skybian/issues/new?assignees=&labels=bug&template=bug_report.md&title=)
+  - Linux users may use the [dd command](https://wiki.archlinux.org/title/Dd)
+
+* `4)` **Insert the card into the (next) board and power on that board.**
+  > The first board should be the one you have designated as hypervisor
+
+* `5)` **Wait two minutes after the hypervisor interface appears**
+  - Check for the hypervisor interface at the DHCP IP address assigned by the router to the board.<br><br>
+  > Don't log in yet! Any password set right now will be lost.<br>
+  > The hypervisor **may restart** after it starts initially. This is because the package is being updated.<br>
+  > Wait a few minutes, and if the hypervisor interface or the board itself does not restart, reboot the board.<br>
+  > Again, the interface will start initially and then restart. After you observe this, log in.<br>
+  > The hypervisor password must be re-set after every package update currently.<br>
+
+* `6)` **repeat steps 3-5 with the next board.**
+
 #### Set Remote Hypervisor
+This procedure is detailed in the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) article.
 * `1)` Access the hypervisor UI that you want the other boards to use as their hypervisor and copy the public key
 * `2)` Access the next board (via ssh) and run `skywire-autoconfig <pk>` replacing `<pk>` with the public key you copied from the hypervisor
 * `3)` Check the designated hypervisor to see that the additional visor appears in the list
-* `4)` Repeat steps 2 and 3 for each additional board
+* `4)` Repeat the previous two steps for each additional board
 
-After you have your cluster set up, be sure to [whitelist your public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)
+#### Finishing up
+
+After you have your cluster set up, **turn the power off and on for the whole miner**<br>
+
+**Access the hypervisor once more** to be sure that all the visors appear as expected
+
+**Don't forget to [whitelist](https://whitelist.skycoin.com) your [public keys](https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System#modify-public-keys)!**<br>
+
 ***
 ### Updates & Troubleshooting
 See the [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation) article for further details about updating and troubleshooting.
