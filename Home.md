@@ -1,5 +1,5 @@
 <div align="center">
-<h1>Welcome to the Skywire Mainnet wiki!</h1>
+<h1>Welcome to the Skywire wiki!</h1>
 </div>
 
 ## Organization
