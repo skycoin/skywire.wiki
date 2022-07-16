@@ -233,7 +233,7 @@ sudo VPNSERVER=1 skywire-autoconfig
 
 To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
 ```
-echo "export VPNSERVER=1" | sudo tee -a /etc/profile/profile.d/skyenv.sh
+echo "export VPNSERVER=1" | sudo tee -a /etc/profile.d/skyenv.sh
 sudo skywire-autoconfig
 ```
 
