@@ -60,14 +60,14 @@ Skywire is a Software Defined Network. It separates the Data Plane from the Cont
 
 ### Skywire Data Plane
 
-The main software module making up the Skywire network is called the visor. A visor is identified by a unique PubKey. A visor is a gateway to the Skywire network - it can establish [transports]() to other visors, request routes to remote visors or be a hop along a route over the Skywire network. A visor can host apps and exposes an API for applications to use the network. 
+The main software module making up the Skywire network is called the visor. A visor is identified by a unique PubKey. A visor is a gateway to the Skywire network - it can establish [transports](https://github.com/skycoin/skywire/wiki/Transports) to other visors, request routes to remote visors or be a hop along a route over the Skywire network. A visor can host apps and exposes an API for applications to use the network. 
 
 ### Skywire Control Plane
 
 The Skywire Control Plane is responsible for establishing routes between Skywire visors. It consists of 3 separate services:
 
-- [Transport Discovery]()
-- [Route Finder]()
-- [Setup Node]()
+- [Transport Discovery](https://github.com/skycoin/skywire/wiki/Transport-Discovery)
+- [Route Finder](https://github.com/skycoin/skywire/wiki/Route-Finder)
+- [Setup Node](https://github.com/skycoin/skywire/wiki/Setup-Node)
 
 Visors request routes from the control plane and the control plane is responsible for determining efficient paths through the network and establishing a route by delivering routing rules to the visors along a route. The control plane, more specifically the transport discovery, maintains an overview over the network topology by storing the transports between visors that currently exist in a given network. 
