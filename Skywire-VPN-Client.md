@@ -96,9 +96,9 @@ After installing Skywire, open up `skywire-config.json` with your prefered edito
 
 In order to obtain a list of available VPN servers, you can use the following link:
 
-`https://service.discovery.skycoin.com/api/services?type=vpn`
+[https://sd.skycoin.com/api/services?type=vpn](https://sd.skycoin.com/api/services?type=vpn)
 
-Continue by starting the Skywire visor with
+Continue by starting the Skywire visor with root / sudo permissions if it is not already running
 
 `sudo skywire-visor`
 
