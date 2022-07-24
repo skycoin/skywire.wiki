@@ -41,7 +41,7 @@ Note that updates to the images (specifically the skybian package) may introduce
 
 <details><summary>
 
-#### Recommendation
+#### Recommendations and Precautions
 </summary>
 
 ***
@@ -49,8 +49,39 @@ Note that updates to the images (specifically the skybian package) may introduce
 For faster flashing and better performance, the maintainer suggests upgrading the microSD cards used in the Skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
-##### Official Skyminer Hypervisor
-Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's static IP configuration, you can access the system directly via keyboard and HDMI monitor.
+##### Official Miner Power Supply
+A flaw or oversight in the design of the power bus bar / switch boards of the official miner can subject a board which is booted and running to enough voltage drop that it becomes unresponsive over the network at the moment an adjacent board on the same switch bar is turned on - without actually shutting down and with little visible indication otherwise that this has happened.
+
+The previous skybian images comprised a set of preconfigured images that the user would generate from a base image. With the new skybian images, the first boot is a critical juncture for achieving a correct configuration; by consequence the new auto-peering system is more sensitive to the existing hardware defect.
+
+<details><summary>
+
+**Some steps you can take to mitigate this issue**
+
+</summary> 
+
+* (As a cautionary note: **Always Be Observant Of The Correct Polarity** and be careful of electrostatic discharge when directly handling the pi boards)
+* Check the voltage coming from the power supply with a volt meter.
+* **Making sure any connected boards are switched off first** carefully adjust the voltage to between 5.1 and 5.3 volts
+* **MAKING SURE THE SUPPLY IS NOW UNPLUGGED** Disconnect and reconnect the wires to the power supply output, to ensure the best connection with the least voltage drop.
+* Similarly, disconnect and reconnect the power connection for the router.
+* **Do not accidentally reverse the polarity of the wires** Red is Positive (+) Black is Negative (-)
+* Clean any connections which are visibly dirty or corroded. A smooth shiny surface will allow for the lowest resistance connection.
+* Make sure the screws are very secure on the connections, but do not over tighten.
+* Disconnect and reconnect all the wires that hook to the switch bars. Be careful not to damage any of the connectors. Ensure a tight and secure connection.
+* Unplug the cannon plugs from the PIs and plug them back in. Be sure the connector is snug. Rotate it back and forth gently to polish the internal elements of the connectors against each other.
+
+</details>
+
+As an alternative, a separate power supply can be dedicated to the hypervisor; meaning that it will no longer be affected by the voltage drop of adjacent boards being switched on.
+
+Another strategy is to make sure that you are only booting additional visors (freshly flashed cards) for the first time on the bus / switch board opposite the one the designated hypervisor is connected to.
+
+##### Official Skyminer Hypervisor Placement
+Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's 
+static IP configuration, you can access the system directly via keyboard and HDMI monitor.
+
+
 ***
 </details>
 
@@ -74,7 +105,7 @@ This IP is not usually occupied by default.
 #### Procedure
 * `1)` **[Download the Skybian image archive](https://deb.skywire.skycoin.com/img/)**
 
-  - Windows users should download the .zip archive
+  - Windows and Mac users should download the .zip archive
 
   - Linux users can download the .tar.xz or .tar.zst
 
@@ -96,24 +127,42 @@ This IP is not usually occupied by default.
 * `5)` **Insert the card into the (next) board and power on that board.**
   > The first board should be the one you have designated as hypervisor
 
-* `6)` **Wait two minutes after the hypervisor interface appears**
+* `6)` **Wait two minutes after the hypervisor interface appears** 
   - Check for the hypervisor interface at the IP address of the Skyminer router on port :8000 (assumes [port forwarding](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules) was set up).<br><br>
 
 
   > Don't log in yet! Any password set right now will be lost.<br>
   > The hypervisor **may restart** after it starts initially. This is because the package is being updated.<br>
   > Wait a few minutes, and if the hypervisor interface or the board itself does not restart, reboot the board.<br>
-  > Again, the interface will start initially and then restart. After you observe this, log in.<br>
+  > Again, the interface will start initially and then restart.
+  > After you observe this, log in.<br>
   > The hypervisor password must be re-set after every package update currently.<br>
 
-* `7)` **Repeat step 3 and 5 with another microSD card and board**
+* `7)` **Copy the public key of the designated hypervisor to a text file or otherwise save it externally**
 
-* `8)` **Wait until the visor appears in the hypervisor user interface.**
+* `8)` **Repeat step 3 and 5 with another microSD card and board**
+
+* `9)` **Wait until the visor appears in the hypervisor user interface.**
 
   > look for that visor to appear and then go offline, before coming back online again, similarly to the hypervisor<br>
   > if you do not observe this behavior, reboot the board<br>
 
-* `9)` **Repeat steps 7 and 8 for every node in the skyminer**
+* `10)` **If all the visors suddenly seem to go offline when you boot another card**
+
+  > Don't worry!<br>
+  > If you simply turn off that board and the designated hypervisor<br>
+  > then turn on the designated hypervisor again, everything __should__ be back to how it was<br>
+  > **Before you do that**, access the dmsgpty terminal and run the following comands<br>
+  > substituiting the designated hypervisor public key for the placeholder text:<br>
+  > `skywire-autoconfig <designated-hypervisor-public-key>`<br>
+  > _you have now set the correct hypervisor_<br>
+  > `skymanager`<br>
+  > _running the above command will reset any existing static ip configuration_<br>
+  > Now you should restart that board and the designated hypervisor<br>
+  > The designated hypervisor should start at it's static ip<br>
+  > The visor you just configured should appear in it, along with any other visors<br>
+
+* `11)` **Repeat steps 8 and 9 for every node in the skyminer**
 
 #### Finishing up
 
