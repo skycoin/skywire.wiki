@@ -152,7 +152,7 @@ This IP is not usually occupied by default.
   > Don't worry!<br>
   > If you simply turn off that board and the designated hypervisor<br>
   > then turn on the designated hypervisor again, everything __should__ be back to how it was<br>
-  > **Before you do that**, access the dmsgpty terminal and run the following comands<br>
+  > **Before you do that**, access the dmsgpty terminal for the current (incorrect) hypervisor and run the following comands<br>
   > substituiting the designated hypervisor public key for the placeholder text:<br>
   > `skywire-autoconfig <designated-hypervisor-public-key>`<br>
   > _you have now set the correct hypervisor_<br>
