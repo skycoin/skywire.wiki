@@ -75,7 +75,7 @@ The previous skybian images comprised a set of preconfigured images that the use
 
 As an alternative, a separate power supply can be dedicated to the hypervisor; meaning that it will no longer be affected by the voltage drop of adjacent boards being switched on.
 
-Another strategy is to make sure that you are only booting additional visors (freshly flashed cards) for the first time on the bus / switch board opposite the one the designated hypervisor is connected to.
+The currently recommended strategy is to make sure that you are only booting additional visors (freshly flashed cards) for the first time on the bus / switch board opposite the one the designated hypervisor is connected to.
 
 ##### Official Skyminer Hypervisor Placement
 Designate an easily accessible board as the hypervisor. In the event that the hypervisor user interface goes down or the board loses it's 
@@ -101,6 +101,13 @@ static IP configuration, you can access the system directly via keyboard and HDM
 **Make sure that the .2 IP address on the LAN provided by the skyminer router is not occupied.**<br>
 This IP is not usually occupied by default.
 
+A separate power supply for the hypervisor is **recommended**<br>
+Due to voltage drop which occurs when adjacent boards are booted sequentially<br>
+running boards can be knocked offline when a board next to it is turned on.<br>
+The board will set itself with a static ip address which is in conflict with your existing hypervisor.<br>
+
+If this happens for you, there is no faster or more efficient way of dealing with it than reflashing the card, restarting the hypervisor, and booting the card again in a different pi
+
 
 #### Procedure
 * `1)` **[Download the Skybian image archive](https://deb.skywire.skycoin.com/img/)**
@@ -125,7 +132,13 @@ This IP is not usually occupied by default.
 * `4)` **Power off every board in the Skyminer with the individual switches**
 
 * `5)` **Insert the card into the (next) board and power on that board.**
-  > The first board should be the one you have designated as hypervisor
+  > The first board should be the one you have designated as hypervisor<br>
+  - The designated hypervisor should not be connected to the same [power distribution board](https://user-images.githubusercontent.com/36607567/180834945-29c3ca68-d9d1-4fb8-8eef-3cd07096a2ae.png) as a card which is booting for the first time
+
+  > [official miner power supply issue](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide/#official-miner-power-supply)<br>
+  - The designated hypervisor can alternatively use a separate power supply (5VDC, 3 amps) if one is available.
+
+
 
 * `6)` **Wait two minutes after the hypervisor interface appears** 
   - Check for the hypervisor interface at the IP address of the Skyminer router on port :8000 (assumes [port forwarding](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer#port-forwarding-rules) was set up).<br><br>
@@ -150,17 +163,10 @@ This IP is not usually occupied by default.
 * `10)` **If all the visors suddenly seem to go offline when you boot another card**
 
   > Don't worry!<br>
-  > If you simply turn off that board and the designated hypervisor<br>
-  > then turn on the designated hypervisor again, everything __should__ be back to how it was<br>
-  > **Before you do that**, access the dmsgpty terminal for the current (incorrect) hypervisor and run the following comands<br>
-  > substituiting the designated hypervisor public key for the placeholder text:<br>
-  > `skywire-autoconfig <designated-hypervisor-public-key>`<br>
-  > _you have now set the correct hypervisor_<br>
-  > `skymanager`<br>
-  > _running the above command will reset any existing static ip configuration_<br>
-  > Now you should restart that board and the designated hypervisor<br>
-  > The designated hypervisor should start at it's static ip<br>
-  > The visor you just configured should appear in it, along with any other visors<br>
+  > Turn off that board and the designated hypervisor<br>
+  > Then turn on the designated hypervisor again
+  > everything __should__ be back to how it was<br>
+  > reflash the card and boot it in a different board.<br>
 
 * `11)` **Repeat steps 8 and 9 for every node in the skyminer**
 
