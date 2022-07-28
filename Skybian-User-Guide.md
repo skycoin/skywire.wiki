@@ -49,6 +49,8 @@ Note that updates to the images (specifically the skybian package) may introduce
 For faster flashing and better performance, the maintainer suggests upgrading the microSD cards used in the Skyminer to [these minimum specifications](https://user-images.githubusercontent.com/36607567/176752907-2af9276a-b083-4f1c-bb0f-68a5e7989566.jpeg)
 
 If flashing the image to the microSD takes more than 1 minute per card for you, consider upgrading your hardware
+
+A usb3.0 (or sata) microSD card reader / writer is required
 ##### Official Miner Power Supply
 A flaw or oversight in the design of the power bus bar / switch boards of the official miner can subject a board which is booted and running to enough voltage drop that it becomes unresponsive over the network at the moment an adjacent board on the same switch bar is turned on - without actually shutting down and with little visible indication otherwise that this has happened.
 
@@ -126,7 +128,8 @@ If this happens for you, there is no faster or more efficient way of dealing wit
 * `3)` **Flash the image to a microSD card**
 
   - Windows and MacOS users are advised to use [Balena Etcher](https://www.balena.io/etcher/)
-   > if etcher indicates the image is corrupt, please reach out to us on [telegram](https://t.me/skywire) or [file an issue](https://github.com/skycoin/skybian/issues/new?assignees=&labels=bug&template=bug_report.md&title=)
+   > if etcher indicates the image is corrupt, please reach out to us on [telegram](https://t.me/skywire) or [file an issue](https://github.com/skycoin/skybian/issues/new?assignees=&labels=bug&template=bug_report.md&title=)<br>
+   > Failure to write or i/o errors indicate the drive writing the image has errors. These errors are common on internal microSD card slots for desktops and laptops. Try using a microSD to usb adapter (usb3.0) <br>
   - Linux users may use the [dd command](https://wiki.archlinux.org/title/Dd)
 
 * `4)` **Power off every board in the Skyminer with the individual switches**
