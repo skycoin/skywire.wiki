@@ -17,6 +17,7 @@ This guide will always reflect the latest / current procedure for package instal
 <hr>
 
 Skywire is available to install as a package on .deb based linux distros from the apt repo at [https://deb.skywire.skycoin.com](https://deb.skywire.skycoin.com) using the <code>apt</code> command on .deb based linux distros<br><br>
+Pre-release and release candidate packages are made available from the apt repo at [https://deb.skywire.dev](https://deb.skywire.dev)<br><br>
 Configuring the package repository in the software sources allows packages provided by the APT repo to be updated with the rest of the system software as new versions become available or revisions to packaging and scripts are made (i.e. minor release).
 </details>
 <details><summary>
@@ -39,12 +40,18 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 
 #### 1) Download and install the apt repository configuration and signing key
 
+```
+curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+sudo dpkg -i skybian-*.deb
+rm skybian-*.deb
+```
+
 </summary>
 <hr>
 
 Installing the skybian package will allow skywire to be installed or updated with `apt`
 
-**This has already been done in the new skybian images (1.0.0)**
+**This has already been done in the skybian images (>v1.0.0)**
 
 <details><summary><b>Important note about previous configuations</b></summary>
 <hr>
@@ -57,15 +64,21 @@ If you have previously configured the skycoin APT repo in `/etc/apt/sources.list
 
 It's recommended to remove the configuration from `/etc/apt/sources.list` and use the skybian package to accomplish this configuration.
 </details>
-<hr>
-</details>
 
+<details><summary><b>Testing repository configuration</b></summary>
+<hr>
 
 ```
-curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+curl https://deb.skywire.dev/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
 sudo dpkg -i skybian-*.deb
 rm skybian-*.deb
 ```
+
+
+</details>
+
+
+</details>
 <hr>
 <details><summary>
 
@@ -87,21 +100,7 @@ sudo apt update
 <hr>
 <details><summary>
 
-#### 3) Using the DMSGPTY terminal
-</summary>
-<hr>
-
-If the commands in this guide are executed in the DMSGPTY terminal, on versions older than 1.0.0, it is required to export `DMSGPTYTERM=1` before installing or updating skywire:
-
-```
-export DMSGPTYTERM=1
-```
-
-</details>
-<hr>
-<details><summary>
-
-#### 4) Install skywire
+#### 3) Install skywire
 <details><summary>
 
 ```
@@ -156,38 +155,16 @@ The previous behavior, starting the service on installation or updates, has been
 
 Navigate to the hypervisor UI via one of the links which printed out in the terminal to ensure it worked as expected.
 
-
-**If you encounter errors during installation, see step 12 of this guide.**
-
-</details>
-<hr>
-<details><summary>
-
-#### 4.1) installing skywire from DMSGPTY terminal
-
-</summary>
-<hr>
-
-Proceed to the next step if not using the DMSGPTY terminal.
-
-**Note: when installing or updating skywire from the DMSGPTY terminal, you will be prompted to manually restart the service after the package is installed**
-
-Examine the terminal output from the previous step and restart the service as the terminal output instructs. 
-
-Then, navigate again to the hypervisor UI in the browser to make sure everything worked.
+All additional configuration is optional
 
 </details>
 <hr>
 <details><summary>
 
-#### 5) Configure Remote hypervisor
-
-</summary>
-<hr>
+#### 4) Remote Hypervisor Configuration
+<details><summary>
 
 Assuming the previous steps have been completed on more than one machine, provide the public key of the hypervisor as an argument to the `skywire-autoconfig` command
-
-<details><summary>
 
 ```
 skywire-autoconfig 924b125136a9eeac0ceb079005846e02500d26129e073ef0d913bcd364795e8377
@@ -200,25 +177,25 @@ skywire-autoconfig 924b125136a9eeac0ceb079005846e02500d26129e073ef0d913bcd364795
 <hr>
 </details>
 
+</summary>
+<hr>
+
 
 To subsequently reset to a local hypervisor configuration and remove any remote hypervisors
 ```
 skywire-autoconfig 0
 ```
 
+To reset both local and remote hypervisor configurations
+```
+skywire-autoconfig 1
+```
+
 </details>
 <hr>
 <details><summary>
 
-#### 6) Enable VPN server
-
-</summary>
-<hr>
-
-**Note: the VPN server is enabled in this way for the new skybian images**
-
-The VPN server will be enabled by the `skywire-autocofig` script if `VPNSERVER=1`
-
+#### 5) Enable VPN server
 <details><summary>
 
 ```
@@ -230,6 +207,13 @@ sudo VPNSERVER=1 skywire-autoconfig
 ![image](https://user-images.githubusercontent.com/36607567/161843610-8ac5be2f-4ad1-451b-a91c-f2b55de48da8.png)
 <hr>
 </details>
+
+</summary>
+<hr>
+
+**Note: the VPN server is enabled in this way for the new skybian images**
+
+The VPN server will be enabled by the `skywire-autocofig` script if `VPNSERVER=1`
 
 To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
 ```
@@ -245,7 +229,33 @@ In this way, the VPN server will not be disabled by updating skywire or re-runni
 <hr>
 <details><summary>
 
-#### 7) Updating
+#### 5) Enable Public Visor
+
+```
+sudo VISORISPUBLIC=1 skywire-autoconfig
+```
+
+</summary>
+<hr>
+
+
+The visor will be configured as "public" by the `skywire-autocofig` script if `VISORISPUBLIC=1`
+
+To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
+```
+echo "export VISORISPUBLIC=1" | sudo tee -a /etc/profile.d/skyenv.sh
+sudo skywire-autoconfig
+```
+
+In this way, the VPN server will not be disabled by updating skywire or re-running `sudo skywire-autoconfig` as it would have been
+
+[Full list of envs used by skywire-autoconfig](https://github.com/skycoin/AUR/wiki/skywire-bin)
+
+</details>
+<hr>
+<details><summary>
+
+#### 6) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
 apt update
@@ -265,30 +275,7 @@ apt install skywire
 <hr>
 <details><summary>
 
-#### 7.1) Updating via DMSGPTY terminal
-
-</summary>
-<hr>
-
-**Read Carefully**
-
-For a miner with multiple visors connected to a single hypervior via the dmsgpty terminal:
-
-* update the visors first.
-* record the IP address of each visor you are updating (`ifconfig` or `ip addr show`)
-
-In case issues with the update are encountered when using the DMSGPTY terminal, attempt to reach the boards via SSH and repeat the steps of this guide
-
-You will be prompted to start or restart the systemd service after skywire has been installed and the configuration has been updated.
-
-**If you have not previously installed the package ; instead of restarting the service at the prompt, reboot the board**
-
-
-</details>
-<hr>
-<details><summary>
-
-#### 8) Troubleshooting
+#### 7) Troubleshooting
 Almost any issue with configuration may be solved by running:
 ```
 skywire-autoconfig
@@ -306,7 +293,7 @@ It is safe to re-run this command at any time.
 <hr>
 <details><summary>
 
-#### 9) Uninstalling
+#### 8) Uninstalling
 </summary>
 <hr>
 
@@ -321,7 +308,7 @@ sudo apt remove skywire-bin
 <hr>
 <details><summary>
 
-#### 10) Using DPKG
+#### 9) Using DPKG
 </summary>
 <hr>
 
@@ -344,7 +331,7 @@ sudo dpkg -r skywire-bin
 <hr>
 <details><summary>
 
-#### 11) Automatic Updates
+#### 10) Automatic Updates
 </summary>
 <hr>
 
@@ -373,7 +360,7 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 <hr>
 <details><summary>
 
-#### 12) Support and Issue Reporting
+#### 11) Support and Issue Reporting
 </summary>
 <hr>
 
@@ -386,23 +373,20 @@ If you need immediate help, please describe the issue you are having in [skywire
 <hr>
 <details><summary>
 
-#### 13) Short form DMSGPTY terminal compatible
+#### 12) Short form
 </summary>
 <hr>
 
-When updating the official skyminer via DMSGPTY the following is recommended:
+When updating the official skyminer it is recommended to **always update the visors first**.
 
-* update the visors first.
-* record the IP address of each visor you are updating (`ifconfig` or `ip addr show`)
-
-The following commands can be copy / pasted into the dmsgpty terminal in order to update; provided for expediency:
+The following commands can be copy / pasted into the terminal in order to update. Provided for expediency:
 
 ```
+rm skybian-*.deb
 curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
 sudo dpkg -i skybian-*.deb
 rm skybian-*.deb
 apt update
-export DMSGPTYTERM=1
 apt install skywire-bin
 systemctl reboot
 
