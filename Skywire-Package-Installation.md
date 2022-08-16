@@ -229,7 +229,7 @@ In this way, the VPN server will not be disabled by updating skywire or re-runni
 <hr>
 <details><summary>
 
-#### 5) Enable Public Visor
+#### 6) Enable Public Visor
 
 ```
 sudo VISORISPUBLIC=1 skywire-autoconfig
@@ -255,7 +255,7 @@ In this way, the VPN server will not be disabled by updating skywire or re-runni
 <hr>
 <details><summary>
 
-#### 6) Updating
+#### 7) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
 apt update
@@ -275,7 +275,7 @@ apt install skywire
 <hr>
 <details><summary>
 
-#### 7) Troubleshooting
+#### 8) Troubleshooting
 Almost any issue with configuration may be solved by running:
 ```
 skywire-autoconfig
@@ -293,7 +293,7 @@ It is safe to re-run this command at any time.
 <hr>
 <details><summary>
 
-#### 8) Uninstalling
+#### 9) Uninstalling
 </summary>
 <hr>
 
@@ -308,7 +308,7 @@ sudo apt remove skywire-bin
 <hr>
 <details><summary>
 
-#### 9) Using DPKG
+#### 10) Using DPKG
 </summary>
 <hr>
 
@@ -331,7 +331,7 @@ sudo dpkg -r skywire-bin
 <hr>
 <details><summary>
 
-#### 10) Automatic Updates
+#### 11) Automatic Updates
 </summary>
 <hr>
 
@@ -360,7 +360,7 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 <hr>
 <details><summary>
 
-#### 11) Support and Issue Reporting
+#### 12) Support and Issue Reporting
 </summary>
 <hr>
 
@@ -373,7 +373,7 @@ If you need immediate help, please describe the issue you are having in [skywire
 <hr>
 <details><summary>
 
-#### 12) Short form
+#### 13) Short form
 </summary>
 <hr>
 
