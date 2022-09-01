@@ -16,10 +16,10 @@ Automatic updates to the system packages __excluding Skywire__ are preconfigured
 
 The Skybian & Skyraspbian images no longer use the Skyimager.
 
-The static IP configuration and Skywire config generation happen automatically on the first boot of the image; Skywire is then started with hypervisor running locally or with remote hypervisor. Thus, a single image can now be used for every board in the official Skyminer with the procedure outlined in this guide.
+The Skywire config generation and any static IP configuration happens automatically on the first boot of the image; Skywire is then started with hypervisor running locally or with remote hypervisor. Thus, a single image can now be used for every board in the official Skyminer with the procedure outlined in this guide.
 
-The Skyraspbian image does not have the same auto-peering or auto-update functionality as the Skybian image currently.<br>
-**The skyraspbian image will start as a hypervisor using dhcp instead of a static IP address.**<br>
+A variant of the Skybian image for the orange pi prime with __autopeering__ is provided. All other images do not have the autopeering.<br>
+**The non-autopeering images will start as a hypervisor using dhcp instead of a static IP address.**<br>
 ***
 </details>
 
@@ -54,7 +54,10 @@ A usb3.0 (or sata) microSD card reader / writer is required
 ##### Official Miner Power Supply
 A flaw or oversight in the design of the power bus bar / switch boards of the official miner can subject a board which is booted and running to enough voltage drop that it becomes unresponsive over the network at the moment an adjacent board on the same switch bar is turned on - without actually shutting down and with little visible indication otherwise that this has happened.
 
-The previous skybian images comprised a set of preconfigured images that the user would generate from a base image. With the new skybian images, the first boot is a critical juncture for achieving a correct configuration; by consequence the new auto-peering system is more sensitive to the existing hardware defect.
+The original skybian images comprised a set of preconfigured images that the user would generate from a base image.
+With the second iteration of skybian image autopeering system, the first boot was a critical juncture for achieving a correct configuration; by consequence the first implementation of the auto-peering system was more sensitive to the existing hardware defect.
+
+With the revision to the skybian autopeering system introduced in v1.1.0, visors should connect and then reconnect to a hypervisor running at a designated static ip address automatically or on restart of the process / board.
 
 <details><summary>
 
@@ -64,7 +67,7 @@ The previous skybian images comprised a set of preconfigured images that the use
 
 * (As a cautionary note: **Always Be Observant Of The Correct Polarity** and be careful of electrostatic discharge when directly handling the pi boards)
 * Check the voltage coming from the power supply with a volt meter.
-* **Making sure any connected boards are switched off first** carefully adjust the voltage to between 5.1 and 5.3 volts
+* **Making sure any connected boards are switched off first** carefully adjust the voltage to between 5.25 and 5.3 volts
 * **MAKING SURE THE SUPPLY IS NOW UNPLUGGED** Disconnect and reconnect the wires to the power supply output, to ensure the best connection with the least voltage drop.
 * Similarly, disconnect and reconnect the power connection for the router.
 * **Do not accidentally reverse the polarity of the wires** Red is Positive (+) Black is Negative (-)
@@ -90,7 +93,7 @@ static IP configuration, you can access the system directly via keyboard and HDM
 
 <details><summary>
 
-### Official Skyminer setup - Skybian Orange Pi Prime / Orange Pi 3
+### Official Skyminer setup - Skybian Autopeering image
 </summary>
 
 #### Skybian login:
@@ -190,7 +193,7 @@ After you have your cluster set up, **turn the power off and on for the whole mi
 If you prefer instead to use a different computer as the hypervisor of your cluster and have the nodes peer to the hypervisor on that machine (assumes familiarity with Linux and a Linux machine):
 * Connect that machine to the skyminer router and assign it the .2 IP address.
 * Install and start skywire
-* Download and start [this systemd service](https://raw.githubusercontent.com/skycoin/skybian/master/script/srvpk.service) to provide the http endpoint for the public key
+* run `skywire-cli hv pk -w`S
 * start visors one at a time which have the new Skybian image freshly flashed on their cards (not previously booted) and wait for them to appear in the hypervior
 * once you have all the nodes peered to your hypervisor, stop the srvpk service and connect your computer back to its original router.
 
@@ -243,8 +246,12 @@ The second invocation will produce visible output, and re-generate the static ip
 
 <details><summary>
 
-### Skyminer setup - Skyraspbian Raspberry Pi 32 / 64 bit
+### Skyminer setup - Skybian & Skyraspbian images
 </summary>
+
+#### Skybian login:
+   - username: `root`
+   - password: `skybian`
 
 #### SkyRaspbian login:
    - username: `pi`
