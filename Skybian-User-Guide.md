@@ -111,7 +111,13 @@ Due to voltage drop which occurs when adjacent boards are booted sequentially<br
 running boards can be knocked offline when a board next to it is turned on.<br>
 The board will set itself with a static ip address which is in conflict with your existing hypervisor.<br>
 
-If this happens for you, there is no faster or more efficient way of dealing with it than reflashing the card, restarting the hypervisor, and booting the card again in a different pi
+If this happens for you, there is no faster or more efficient way of dealing with it than reflashing the card, restarting the hypervisor, and booting the card again in a different pi. If it happens consistently, consider using the non autopeering image and manually setting the hypervisor key.
+
+#### Technical Preface
+
+With the revisions to the autopeering system, it now becomes possible for visors to re-peer to a new hypervisor (public key) if the existing hypervisor is replaced or reflashed. This should happen automatically when the new hypervisor comes online at the pre-determined static IP address.
+
+In practice, it is still necessary to turn the visors on and off, or otherwise restart the skywire.service for the visors to peer to a new hypervisor running on the same static ip address
 
 
 #### Procedure
