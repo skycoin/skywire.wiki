@@ -36,6 +36,47 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 
 <hr>
 </details>
+
+<!-- MarkdownTOC autolink="true" bracket="round" levels="1,2,3" -->
+
+- [Supported Installations](#Installing-Skywire-as-a-Package)
+    - [Apt repository](#APT-repository)
+    - [AUR repository](#AUR-repository)
+- [0) One-line installation via apt](#1-download-and-install-the-apt-repository-configuration-and-signing-key)
+- [1) Repository Configuration & Signing Key](#1-download-and-install-the-apt-repository-configuration-and-signing-key)
+- [2) Resync package database](#2-resync-the-package-database)
+- [3) install skywire](#3-install-skywire)
+- [4) Remote Hypervisor](#4-remote-hypervisor-configuration)
+- [5) Enabling the VPN Server](#5-enable-vpn-server)
+- [6) Enable Public Visor](#6-enable-public-visor)
+- [7) Updating](#7-updating)
+- [8) Troubleshooting](#8-troubleshooting)
+- [9) Uninstalling](#9-uninstalling)
+- [10) Using `dpkg`](#10-using-dpkg)
+- [11) Automatic Updates](#11-automatic-updates)
+- [12) Support and Issue Reporting](#12-support-and-issue-reporting)
+- [Archlinux](#arch-based-systems--endeavouros--manjaro-)
+<!-- /MarkdownTOC -->
+
+#### 0) One-line installation via apt
+steps 1, 2, and 3 are accomplished by the following command
+
+<details><summary>
+
+```
+sudo dpkg -i $(curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && echo -e skybian-$(dpkg --print-architecture).deb) && rm skybian-*.deb && install-skywire
+```
+
+_proceed to step [4](#4-remote-hypervisor-configuration)_
+</summary>
+<hr>
+
+![one line skywire installation via apt](https://user-images.githubusercontent.com/36607567/190867086-c95cc9e6-0ac4-4413-a6e9-7a419c0dd0b9.gif)
+
+</details>
+
+
+
 <details><summary>
 
 #### 1) Download and install the apt repository configuration and signing key
@@ -73,7 +114,6 @@ curl https://deb.skywire.dev/archive/skybian-$(dpkg --print-architecture).deb -o
 sudo dpkg -i skybian-*.deb
 rm skybian-*.deb
 ```
-
 
 </details>
 
@@ -371,34 +411,7 @@ If you need immediate help, please describe the issue you are having in [skywire
 
 </details>
 <hr>
-<details><summary>
 
-#### 13) Short form
-</summary>
-<hr>
-
-When updating the official skyminer it is recommended to **always update the visors first**.
-
-The following commands can be copy / pasted into the terminal in order to update. Provided for expediency:
-
-```
-rm skybian-*.deb
-curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
-sudo dpkg -i skybian-*.deb
-rm skybian-*.deb
-apt update
-apt install skywire-bin
-systemctl reboot
-
-```
-
-In case of errors, reach the board via ssh and run `skywire-autoconfig` or re-install the package
-
-**Note: you will need to set the hypervisor password again before logging in to the hypervisor if the previous installation was not provided by a package**
-
-
-</details>
-<hr>
 <details><summary>
 
 ### Arch-based systems ( EndeavourOS / Manjaro )
