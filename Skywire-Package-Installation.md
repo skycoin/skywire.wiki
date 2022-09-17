@@ -38,10 +38,6 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 </details>
 
 <!-- MarkdownTOC autolink="true" bracket="round" levels="1,2,3" -->
-
-- [Supported Installations](#Installing-Skywire-as-a-Package)
-    - [Apt repository](#APT-repository)
-    - [AUR repository](#AUR-repository)
 - [0) One-line installation via apt](#1-download-and-install-the-apt-repository-configuration-and-signing-key)
 - [1) Repository Configuration & Signing Key](#1-download-and-install-the-apt-repository-configuration-and-signing-key)
 - [2) Resync package database](#2-resync-the-package-database)
