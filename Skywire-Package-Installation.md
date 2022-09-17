@@ -51,6 +51,7 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 - [10) Using `dpkg`](#10-using-dpkg)
 - [11) Automatic Updates](#11-automatic-updates)
 - [12) Support and Issue Reporting](#12-support-and-issue-reporting)
+- [13) Debug logging endpoint](#13-debug-logging-endpoint)
 - [Archlinux](#arch-based-systems--endeavouros--manjaro-)
 <!-- /MarkdownTOC -->
 
@@ -404,6 +405,34 @@ Issues related to the packaging should be reported in [the skycoin/AUR repositor
 
 If you need immediate help, please describe the issue you are having in [skywire telegram](https://t.me/skywire)
 
+
+</details>
+<hr>
+
+<details><summary>
+
+#### 13) Debug logging endpoint
+</summary>
+<hr>
+
+serves on port :7998
+
+```
+cd /etc/systemd/system
+wget https://github.com/skycoin/skybian/raw/master/script/skylog.service
+systemctl daemon-reload
+cd ~/
+wget "https://fl.us.mirror.archlinuxarm.org/aarch64/extra/gnu-netcat-0.7.1-8-aarch64.pkg.tar.xz"
+tar -xf *.pkg.tar.xz
+install -Dm755 usr/bin/netcat /usr/bin/netcat
+install -Dm755 usr/bin/nc /usr/bin/nc
+rm -rf *.pkg.tar.* usr
+nano /etc/systemd/system/skylog.service
+systemctl daemon-reload
+systemctl enable --now skylog
+sed -i 's/info/debug/g' /opt/skywire/skywire.json
+systemctl restart skywire
+```
 
 </details>
 <hr>
