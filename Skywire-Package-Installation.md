@@ -61,7 +61,7 @@ steps 1, 2, and 3 are accomplished by the following command
 <details><summary>
 
 ```
-sudo dpkg -i $(curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && echo -e skybian-$(dpkg --print-architecture).deb) && rm skybian-*.deb && install-skywire
+sudo dpkg -i $(curl -L https://github.com/skycoin/apt-repo/releases/download/current/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && echo -e skybian-$(dpkg --print-architecture).deb) && rm skybian-*.deb && install-skywire
 ```
 
 _proceed to step [4](#4-remote-hypervisor-configuration)_
@@ -79,7 +79,7 @@ _proceed to step [4](#4-remote-hypervisor-configuration)_
 #### 1) Download and install the apt repository configuration and signing key
 
 ```
-curl https://deb.skywire.skycoin.com/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
+curl -L https://github.com/skycoin/apt-repo/releases/download/current/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
 sudo dpkg -i skybian-*.deb
 rm skybian-*.deb
 ```
@@ -102,18 +102,6 @@ If you have previously configured the skycoin APT repo in `/etc/apt/sources.list
 
 It's recommended to remove the configuration from `/etc/apt/sources.list` and use the skybian package to accomplish this configuration.
 </details>
-
-<details><summary><b>Testing repository configuration</b></summary>
-<hr>
-
-```
-curl https://deb.skywire.dev/archive/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb
-sudo dpkg -i skybian-*.deb
-rm skybian-*.deb
-```
-
-</details>
-
 
 </details>
 <hr>
