@@ -2,7 +2,7 @@ This document is WIP and references features which are not currently released
 
 As a replacement for the previous whitelisting system, a method was created for setting the reward address per visor in a file (`reward.txt`) which is served via dmsghttp. An additional file (`system.json`) is created at runtime with system hardware information. Transport log files in csv format are generated as transports are established. Logs are updated with the bandwidth passed along the transport.
 
-dmsghttp logserver root
+### DMSGHTTP logserver root
 ```
 /
 ├── reward.txt
