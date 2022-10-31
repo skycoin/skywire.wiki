@@ -13,26 +13,9 @@ As a replacement for the previous whitelisting system, a method was created for 
 
 ```
 
-### Reward setting
-
-reward setting can either be done manually or with
-```
-sudo skywire-cli priv set <skycoin-address>
-```
-
-the file is written to `/opt/skywire/local/reward.txt`
-
-the setting can be verified with
-
-```
-skywire-cli config priv get
-```
-or
-```
-skywire-cli visor priv get
-```
-
 ### Transport logs
+
+It is necessary to collect transport logs unconditionally from both client and server, or both ends of the transport.
 
 Transport logs are generated in csv format
 
@@ -44,8 +27,33 @@ tp_id,recv,sent,time_stamp
 
 ```
 
-### System hardware survey
-the hardware survey is reated automatically on visor startup.
+
+### Reward setting
+
+reward setting can either be done manually via any desired method or with
+
+```
+sudo skywire-cli reward <skycoin-address>
+```
+
+the file is written to `/opt/skywire/local/reward.txt`
+
+the file should only contain a single valid skycoin address.
+
+the setting can be verified with
+
+```
+skywire-cli reward
+```
+or
+```
+skywire-cli reward --help
+```
+
+### System Survey
+In the instance that a reward address is set as specified above
+
+the system survey is created automatically on visor startup
 
 the file is written to `/opt/skywire/local/system.json`
 
@@ -53,9 +61,217 @@ an example of this file
 
 ```
 {
-	"UUID": "70ed723c-db06-455b-a823-cda62fdb9ee5",
-	"PubKey": "035d99d82196585df66dd416acde8fabe028903053945395c277c082932f630d6e",
-	"Disks": {
+	"uuid": "2adff662-c889-4973-a6eb-be68ebfe45ea",
+	"public_key": "035d99d82196585df66dd416acde8fabe028903053945395c277c082932f630d6e",
+	"go_os": "linux",
+	"go_arch": "amd64",
+	"zcalusic_sysinfo": {
+		"sysinfo": {
+			"version": "0.9.5",
+			"timestamp": "2022-10-31T10:40:51.148148577-05:00"
+		},
+		"node": {
+			"hostname": "mainframe",
+			"machineid": "42830379b8ff476696287310f5a62b25",
+			"timezone": "America/Chicago"
+		},
+		"os": {
+			"name": "EndeavourOS",
+			"vendor": "endeavouros",
+			"architecture": "amd64"
+		},
+		"kernel": {
+			"release": "6.0.2-arch1-1",
+			"version": "#1 SMP PREEMPT_DYNAMIC Sat, 15 Oct 2022 14:00:49 +0000",
+			"architecture": "x86_64"
+		},
+		"product": {
+			"name": "System Product Name",
+			"vendor": "System manufacturer",
+			"version": "System Version",
+			"serial": "System Serial Number"
+		},
+		"board": {
+			"name": "P8Z77-V LK",
+			"vendor": "ASUSTeK COMPUTER INC.",
+			"version": "Rev X.0x",
+			"serial": "130106735703073",
+			"assettag": "To be filled by O.E.M."
+		},
+		"chassis": {
+			"type": 3,
+			"vendor": "Chassis Manufacture",
+			"version": "Chassis Version",
+			"serial": "Chassis Serial Number",
+			"assettag": "Asset-1234567890"
+		},
+		"bios": {
+			"vendor": "American Megatrends Inc.",
+			"version": "1402",
+			"date": "03/21/2014"
+		},
+		"cpu": {
+			"vendor": "GenuineIntel",
+			"model": "Intel(R) Core(TM) i7-3770K CPU @ 3.50GHz",
+			"speed": 3511,
+			"cache": 8192,
+			"cpus": 1,
+			"cores": 4,
+			"threads": 8
+		},
+		"memory": {
+			"type": "DDR3",
+			"speed": 1333,
+			"size": 32768
+		},
+		"storage": [
+			{
+				"name": "nvme0n1",
+				"model": "SPCC M.2 PCIe SSD",
+				"serial": "2A1407950FDE00144440",
+				"size": 512
+			},
+			{
+				"name": "sda",
+				"driver": "sd",
+				"vendor": "ATA",
+				"model": "JAJS600M128C",
+				"serial": "30040655310",
+				"size": 128
+			},
+			{
+				"name": "sdb",
+				"driver": "sd",
+				"vendor": "ATA",
+				"model": "WDC WD10EURX-61U",
+				"serial": "WD-WCC4J1FTPZKE",
+				"size": 1000
+			},
+			{
+				"name": "sdc",
+				"driver": "sd",
+				"vendor": "ATA",
+				"model": "SanDisk SDSSDA12",
+				"serial": "174470463509",
+				"size": 120
+			},
+			{
+				"name": "sdd",
+				"driver": "sd",
+				"vendor": "ATA",
+				"model": "WDC WD20EVDS-63T",
+				"serial": "WD-WCAVY3707401",
+				"size": 2000
+			},
+			{
+				"name": "sde",
+				"driver": "sd",
+				"vendor": "Generic",
+				"model": "STORAGE DEVICE",
+				"serial": "000000001532"
+			}
+		],
+		"network": [
+			{
+				"name": "enp3s0",
+				"driver": "r8169",
+				"macaddress": "60:a4:4c:5e:97:68",
+				"port": "tp/mii",
+				"speed": 1000
+			}
+		]
+	},
+	"ip.skycoin.com": {
+		"ip_address": "70.121.6.231",
+		"latitude": 33.1371,
+		"longitude": -96.7488,
+		"postal_code": "75035",
+		"continent_code": "NA",
+		"country_code": "US",
+		"country_name": "United States",
+		"region_code": "TX",
+		"region_name": "Texas",
+		"province_code": "",
+		"province_name": "",
+		"city_name": "Frisco",
+		"timezone": "America/Chicago"
+	},
+	"ip_addr": [
+		{
+			"ifindex": 1,
+			"ifname": "lo",
+			"flags": [
+				"LOOPBACK",
+				"UP",
+				"LOWER_UP"
+			],
+			"mtu": 65536,
+			"qdisc": "noqueue",
+			"operstate": "UNKNOWN",
+			"group": "default",
+			"txqlen": 1000,
+			"link_type": "loopback",
+			"address": "00:00:00:00:00:00",
+			"broadcast": "00:00:00:00:00:00",
+			"addr_info": [
+				{
+					"family": "inet",
+					"local": "127.0.0.1",
+					"prefixlen": 8,
+					"scope": "host",
+					"label": "lo",
+					"valid_life_time": 4294967295,
+					"preferred_life_time": 4294967295
+				},
+				{
+					"family": "inet6",
+					"local": "::1",
+					"prefixlen": 128,
+					"scope": "host",
+					"valid_life_time": 4294967295,
+					"preferred_life_time": 4294967295
+				}
+			]
+		},
+		{
+			"ifindex": 2,
+			"ifname": "enp3s0",
+			"flags": [
+				"BROADCAST",
+				"MULTICAST",
+				"UP",
+				"LOWER_UP"
+			],
+			"mtu": 1500,
+			"qdisc": "fq_codel",
+			"operstate": "UP",
+			"group": "default",
+			"txqlen": 1000,
+			"link_type": "ether",
+			"address": "60:a4:4c:5e:97:68",
+			"broadcast": "ff:ff:ff:ff:ff:ff",
+			"addr_info": [
+				{
+					"family": "inet",
+					"local": "192.168.2.130",
+					"prefixlen": 24,
+					"scope": "global",
+					"label": "enp3s0",
+					"valid_life_time": 71108,
+					"preferred_life_time": 71108
+				},
+				{
+					"family": "inet6",
+					"local": "fe80::a1b:9c1b:5864:f12b",
+					"prefixlen": 64,
+					"scope": "link",
+					"valid_life_time": 4294967295,
+					"preferred_life_time": 4294967295
+				}
+			]
+		}
+	],
+	"ghw_blockinfo": {
 		"total_size_bytes": 3760783810560,
 		"disks": [
 			{
@@ -168,7 +384,7 @@ an example of this file
 				"partitions": []
 			},
 			{
-				"name": "sdf",
+				"name": "sde",
 				"size_bytes": 0,
 				"physical_block_size_bytes": 512,
 				"drive_type": "hdd",
@@ -183,7 +399,7 @@ an example of this file
 			}
 		]
 	},
-	"Product": {
+	"ghw_productinfo": {
 		"family": "To be filled by O.E.M.",
 		"name": "System Product Name",
 		"vendor": "System manufacturer",
@@ -192,7 +408,7 @@ an example of this file
 		"sku": "SKU",
 		"version": "System Version"
 	},
-	"Memory": {
+	"ghw_memoryinfo": {
 		"total_physical_bytes": 34091302912,
 		"total_usable_bytes": 33333567488,
 		"supported_page_sizes": [
