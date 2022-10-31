@@ -61,14 +61,14 @@ an example of this file
 
 ```
 {
-	"uuid": "2adff662-c889-4973-a6eb-be68ebfe45ea",
 	"public_key": "035d99d82196585df66dd416acde8fabe028903053945395c277c082932f630d6e",
+	"skycoin_address": "2WRY5PazXYNviUJnhKsciNS8YWgKa1th8hF",
 	"go_os": "linux",
 	"go_arch": "amd64",
 	"zcalusic_sysinfo": {
 		"sysinfo": {
 			"version": "0.9.5",
-			"timestamp": "2022-10-31T10:40:51.148148577-05:00"
+			"timestamp": "2022-10-31T12:26:54.043881977-05:00"
 		},
 		"node": {
 			"hostname": "mainframe",
@@ -257,8 +257,8 @@ an example of this file
 					"prefixlen": 24,
 					"scope": "global",
 					"label": "enp3s0",
-					"valid_life_time": 71108,
-					"preferred_life_time": 71108
+					"valid_life_time": 64745,
+					"preferred_life_time": 64745
 				},
 				{
 					"family": "inet6",
@@ -415,6 +415,7 @@ an example of this file
 			2097152
 		],
 		"modules": null
-	}
+	},
+	"uuid": "688b353e-8ed2-42dd-8a54-524a348b4fe3"
 }
 ```
