@@ -47,6 +47,9 @@
 - [Official Skyminer Wiring](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Wiring)
 - [Networking Guide Official Skyminer](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer)
 
+### Android
+- [Skywire on android via termux](https://github.com/skycoin/skywire/wiki/skywire-on-android-via-termux)
+
 ### Other 
 - [Troubleshooting](https://github.com/skycoin/skywire/wiki/Troubleshooting)
 - [Skywire Mainnet Update FAQ](https://github.com/skycoin/skywire/wiki/Skywire-Mainnet-Update-FAQ)
