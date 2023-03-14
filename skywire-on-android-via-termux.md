@@ -43,7 +43,9 @@ first, stop the socks server, you want to use the client instead
 ```
 
 Next, select a key from the service discovery, you can also filter by country. This process will be further automated with cli commands in the future
+
 [sd.skycoin.com/api/services?type=proxy](https://sd.skycoin.com/api/services?type=proxy)
+
 [sd.skycoin.com/api/services?type=proxy&country=US](https://sd.skycoin.com/api/services?type=proxy&country=US)
 
 
