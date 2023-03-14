@@ -39,7 +39,7 @@ now, open another terminal by swiping right from the left edge of the screen and
 
 first, stop the socks server, you want to use the client instead
 ```
-./skywire-cli skysocksc stop
+./skywire-cli visor app stop skysocks
 ```
 
 Next, select a key from the service discovery, you can also filter by country. This process will be further automated with cli commands in the future
