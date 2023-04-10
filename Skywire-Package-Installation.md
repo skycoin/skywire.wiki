@@ -61,7 +61,7 @@ steps 1, 2, and 3 are accomplished by the following command
 <details><summary>
 
 ```
-sudo dpkg -i $(curl -L https://github.com/skycoin/apt-repo/releases/download/current/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && echo -e skybian-$(dpkg --print-architecture).deb) && rm skybian-*.deb && install-skywire
+sudo dpkg -i $(curl -L https://github.com/skycoin/apt-repo/releases/download/current/skybian-$(dpkg --print-architecture).deb -o skybian-$(dpkg --print-architecture).deb && echo -e skybian-$(dpkg --print-architecture).deb) && sudo rm skybian-*.deb && sudo install-skywire || apt install skywire-bin
 ```
 
 _proceed to step [4](#4-remote-hypervisor-configuration)_
