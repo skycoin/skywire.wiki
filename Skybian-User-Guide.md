@@ -1,6 +1,6 @@
 ## Skybian User Guide
 ***
-
+At the current time, it is recommended to install an armbian image which is sutiable for your board, and then install skywire instead of using a skybian image
 <details><summary>
 
 ### Introduction
