@@ -41,6 +41,10 @@
 ### Skyfwding
 - [Forward Ports Over Skywire](https://github.com/skycoin/skywire/wiki/Forward-Ports-Over-Skywire)
 
+### Dmsg
+- [dmsgpty-cli](https://github.com/skycoin/skywire/wiki/dmsgpty-cli) (coming soon)
+- [dmsghttp](https://github.com/skycoin/skywire/wiki/dmsghttp) (coming soon)
+
 ### Skyminer
 - [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
 - [Official Skyminer Guide](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Guide)
