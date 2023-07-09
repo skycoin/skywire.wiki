@@ -1,17 +1,64 @@
-This document is WIP and references features which are not currently released
+As a replacement for the previous whitelisting system, a method was created for setting the reward address per visor in a file (`reward.txt`) which is served via dmsghttp from the "local" folder.
 
-As a replacement for the previous whitelisting system, a method was created for setting the reward address per visor in a file (`reward.txt`) which is served via dmsghttp. An additional file (`system.json`) is created at runtime with system hardware information. Transport log files in csv format are generated as transports are established. Logs are updated with the bandwidth passed along the transport.
+A system survey file (`node-info.json`) is generated at runtime if the reward address is set. This survey contains system hardware information, for the purpose of verifying hardware requirements.
 
-### DMSGHTTP logserver root
+Transport bandwidth log files in csv format are generated as bandwidth is consumed from any transports, for purposes of verifying bandwidth for eventual bandwidth-based rewards.
+
+### Files & folders served by the DMSGHTTP logserver
+
+The files and folders served by the dmsghttp logserver are contained within the `local_path` of the skywire installation.
+
+For package-based linux installations, this path is at `/opt/skywire/local`
+
+On other operating systems or installation types, refer to the config your visor is using for the location of the `local_path`
+
 ```
-/
+local
+├── custom
+├── node-info.json
 ├── reward.txt
-├── 10-19-22.csv
-├── 10-20-22.csv
-├── 10-21-22.csv
-└── system.json
+└── transport_logs
+    ├── 2023-07-03.csv
+    ├── 2023-07-04.csv
+    ├── 2023-07-05.csv
+    ├── 2023-07-06.csv
+    ├── 2023-07-07.csv
+    ├── 2023-07-08.csv
+    └── 2023-07-09.csv
+```
+
+The `custom` dir is included for filesharing use by the user and is served by default over dmsghttp as well.
+This path may be specified (changed) in the visor's config. The default is `local/custom`.
+
+Files contained within the `custom` path will be served from the root of the dmsghttp logserver without needing to specify `/custom/` in the url
+
+Other endpoints include:
+<hr>
 
 ```
+/health
+```
+
+`/health` returns basic health info, for example
+```
+{"build_info":{"version":"v1.3.10","commit":"f747553","date":"2023-06-02T05:49:31Z"},"started_at":"2023-07-04T04:18:04.77263338Z"}
+```
+<hr>
+
+```
+/node-info
+```
+
+`/node-info` returns the system survey as a response rather than serving it as a file from disk
+<hr>
+
+### Whitelisted access
+
+Considering that the system survey contains very specific information about the machine which generated it, a field in the visor's config called `survey_whitelist` is used to set whitelist-based access to the system survey file and the `/node-info` endpoint of the dmsghttp logserver. Previously, the survey was PGP encrypted, but this was removed in v1.3.8 in favor of the whitelist-based authentication for accessing the survey.
+
+The current whitelisted keys for survey access are included at [conf.skywire.skycoin.com](https://conf.skywire.skycoin.com)
+
+Users may add their own keys if desired, but removing any whitelisted key will result in reward disqualification.
 
 ### Transport logs
 
@@ -30,20 +77,20 @@ tp_id,recv,sent,time_stamp
 
 ### Reward setting
 
-reward setting can either be done manually via any desired method or with
+Setting the reward address for a visor can be accomplished with:
 
 ```
 sudo skywire-cli reward <skycoin-address>
 ```
 
-the file is written to `/opt/skywire/local/reward.txt`
+the file is written to the `local_path` specified in the visor's config, which is `/opt/skywire/local/reward.txt` for package-based linux installations
 
-the file should only contain a single valid skycoin address.
+the file should only contain a single valid skycoin address and no extra lines or characters
 
 the setting can be verified with
 
 ```
-skywire-cli reward
+skywire-cli reward -r
 ```
 or
 ```
