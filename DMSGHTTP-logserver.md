@@ -1,3 +1,5 @@
+The dmsghttp log server is included with the skywire-visor.
+
 As a replacement for the previous whitelisting system, a method was created for setting the reward address per visor in a file (`reward.txt`) which is served via dmsghttp from the "local" folder.
 
 A system survey file (`node-info.json`) is generated at runtime if the reward address is set. This survey contains system hardware information, for the purpose of verifying hardware requirements.
