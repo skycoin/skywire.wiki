@@ -16,8 +16,7 @@ This guide will always reflect the latest / current procedure for package instal
 </summary>
 <hr>
 
-Skywire is available to install as a package on .deb based linux distros from the apt repo at [https://deb.skywire.skycoin.com](https://deb.skywire.skycoin.com) using the <code>apt</code> command on .deb based linux distros<br><br>
-Pre-release and release candidate packages are made available from the apt repo at [https://deb.skywire.dev](https://deb.skywire.dev)<br><br>
+Skywire is available to install as a package on .deb based linux distros from the apt repo at [https://deb.skywire.dev](https://deb.skywire.dev) using <code>apt</code> on .deb based linux distros<br><br>
 Configuring the package repository in the software sources allows packages provided by the APT repo to be updated with the rest of the system software as new versions become available or revisions to packaging and scripts are made (i.e. minor release).
 </details>
 <details><summary>
@@ -30,7 +29,7 @@ Configuring the package repository in the software sources allows packages provi
 the [skycoin/AUR](https://github.com/skycoin/AUR) contains builds for both the debian and archlinux packages.<br><br>
 This repo is a collection of [AUR](aur.archlinux.org) repositories.<br><br>
 Several types of build for skywire are maintained there.<br><br>
-The skywire or skywire-bin package can be built and installed from the AUR with tools such as <code>yay</code>
+The skywire or skywire-bin package can be built and installed from the AUR with tools such as <code>yay</code> or manually cloned with <code>git</code> and compiled into a package with <code>makepkg</code>
 
 </details>
 
@@ -87,16 +86,14 @@ rm skybian-*.deb
 </summary>
 <hr>
 
-Installing the skybian package will allow skywire to be installed or updated with `apt`
-
-**This has already been done in the skybian images (>v1.0.0)**
+Installing the skybian package installs the apt repo configuration and repository signing key. This will allow skywire to be installed or updated with `apt` from the configured repo
 
 <details><summary><b>Important note about previous configuations</b></summary>
 <hr>
 
 ### Previously, the APT repo was configured in `/etc/apt/sources.list`
 
-This is no longer recommended; as the skybian package provides both the repository configuration and the signing key.
+This is no longer recommended or supported; the skybian package provides both the repository configuration and the signing key.
 
 If you have previously configured the skycoin APT repo in `/etc/apt/sources.list`, installing the skybian package will cause an updating conflict, as the repository will seem to be configured twice.
 
@@ -167,7 +164,7 @@ To simultaneously start and enable the service to start on boot:
 sudo systemctl enable --now skywire
 ```
 
-updating skywire from this point (outside of the skyminer) will not change the running state of any service except to restart it.
+updating skywire from this point (outside of the skyminer) will not change the running or enabled state of any service except to restart it.
 
 The previous behavior, starting the service on installation or updates, has been maintained for the skybian installation by use of the environmental variable `SKYBIAN=true` with skywire-autoconfig
 
@@ -225,15 +222,20 @@ skywire-cli reward <skycoin-address>
 </summary>
 <hr>
 
+```
+$ skywire-cli reward 2jBbGxZRGoQG1mqhPBnXnLTxK6oxsTf8os6
+Reward address:
+  2jBbGxZRGoQG1mqhPBnXnLTxK6oxsTf8os6
+
+```
+
 <hr>
 </details>
 
 </summary>
 <hr>
 
-The new rewards system will replace the current system which relies on the skywire whitelist interface in the coming months.
-
-When the above command is executed, the reward address is written to the specified file and incorporated into the system survey, which is served over dmsghttp along with transport logs.
+When the above command is executed, the reward address is written to the specified file and incorporated into the system survey, which is [served over dmsghttp](https://github.com/skycoin/skywire/wiki/DMSGHTTP-logserver) along with transport logs.
 
 **NOTE:** Setting a reward address is not a garauntee of rewards.
 
@@ -260,19 +262,8 @@ sudo VPNSERVER=1 skywire-autoconfig
 </summary>
 <hr>
 
-**Note: the VPN server is enabled in this way for the new skybian images**
 
 The VPN server will be enabled by the `skywire-autocofig` script if `VPNSERVER=1`
-
-To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
-```
-echo "export VPNSERVER=1" | sudo tee -a /etc/profile.d/skyenv.sh
-sudo skywire-autoconfig
-```
-
-In this way, the VPN server will not be disabled by updating skywire or re-running `sudo skywire-autoconfig` as it would have been
-
-[Full list of envs used by skywire-autoconfig](https://github.com/skycoin/AUR/wiki/skywire-bin)
 
 </details>
 <hr>
@@ -289,16 +280,6 @@ sudo VISORISPUBLIC=1 skywire-autoconfig
 
 
 The visor will be configured as "public" by the `skywire-autocofig` script if `VISORISPUBLIC=1`
-
-To enable the VPN server persistently via skywire-autoconfig, execute the following commands:
-```
-echo "export VISORISPUBLIC=1" | sudo tee -a /etc/profile.d/skyenv.sh
-sudo skywire-autoconfig
-```
-
-In this way, the VPN server will not be disabled by updating skywire or re-running `sudo skywire-autoconfig` as it would have been
-
-[Full list of envs used by skywire-autoconfig](https://github.com/skycoin/AUR/wiki/skywire-bin)
 
 </details>
 <hr>
@@ -365,7 +346,7 @@ In the instance that the packages fail to download with `apt`, it is possible to
 The packages can be manually downloaded from [https://176.9.28.105/archive](https://176.9.28.105/archive).<br>
 **Copy the URL of the latest versioned release into the curl command:**
 ```
-sudo curl -L http://176.9.28.105/archive/skywire-bin.deb > skywire-bin.deb
+sudo curl -L http://deb.skywire.dev/archive/skywire-bin.deb > skywire-bin.deb
 ```
 and install with dpkg
 ```
