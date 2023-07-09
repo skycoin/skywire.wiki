@@ -1,1 +1,89 @@
-Welcome to the skywire wiki!
+<div align="center">
+<h1>Welcome to the Skywire wiki!</h1>
+</div>
+
+## Organization
+<ul>
+    <li>
+        <strong>
+            <a href="https://github.com/skycoin/skywire/blob/develop/mainnet_rules.md">Important: Skywire Mainnet Rules Article</a>
+        </strong>
+    </li>
+    <li>
+        <a href="https://github.com/skycoin/skywire/wiki/Skywire-Whitelisting-System"> ̶S̶k̶y̶w̶i̶r̶e̶ ̶W̶h̶i̶t̶e̶l̶i̶s̶t̶i̶n̶g̶ ̶S̶y̶s̶t̶e̶m̶</a>
+    </li>
+    <li>
+        <a href="https://github.com/skycoin/skywire/wiki/Skywire-Authentication-System"> ̶S̶k̶y̶w̶i̶r̶e̶ ̶A̶u̶t̶h̶e̶n̶t̶i̶c̶a̶t̶i̶o̶n̶ ̶S̶y̶s̶t̶e̶m̶</a>
+    </li>
+</ul>
+
+***
+
+## Setup
+
+### Software
+- [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
+- [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
+- [Run Skywire from Source](https://github.com/skycoin/skywire/wiki/Run-Skywire-from-Source)
+
+### Hypervisor
+- [Run HypervisorUI on local machine](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-local-machine)
+- [Run HypervisorUI on manager board](https://github.com/skycoin/skywire/wiki/Run-HypervisorUI-on-manager-board)
+
+### VPN
+- [Skywire VPN Client](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Client)
+- [Skywire VPN Server](https://github.com/skycoin/skywire/wiki/Skywire-VPN-Server)
+
+### Socks Proxy
+- [Skywire SOCKS5 Proxy User Guide](https://github.com/skycoin/skywire/wiki/Skywire-SOCKS5-Proxy-User-Guide)
+- [SSH over SOCKS5 Proxy](https://github.com/skycoin/skywire/wiki/SSH-over-SOCKS5-Proxy)
+
+### Skyfwding
+- [Forward Ports Over Skywire](https://github.com/skycoin/skywire/wiki/Forward-Ports-Over-Skywire)
+
+### Dmsg
+- [dmsgpty-cli](https://github.com/skycoin/skywire/wiki/dmsgpty-cli)
+- [dmsghttp](https://github.com/skycoin/skywire/wiki/dmsghttp)
+- [dmsghttp-logserver](https://github.com/skycoin/skywire/wiki/DMSGHTTP-logserver)
+
+### Skyminer
+- [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
+- [Official Skyminer Guide](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Guide)
+- [Official Skyminer Wiring](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Wiring)
+- [Networking Guide Official Skyminer](https://github.com/skycoin/skywire/wiki/Networking-Guide-Official-Skyminer)
+
+### Android
+- [Skywire on android via termux](https://github.com/skycoin/skywire/wiki/skywire-on-android-via-termux)
+
+### Other 
+- [Troubleshooting](https://github.com/skycoin/skywire/wiki/Troubleshooting)
+- [Skywire Mainnet Update FAQ](https://github.com/skycoin/skywire/wiki/Skywire-Mainnet-Update-FAQ)
+- [Skyminer setup from base Armbian or Raspbian](https://github.com/skycoin/skywire/wiki/Skyminer-Setup-from-Base-Armbian-Image)
+
+### Old Documentation
+- [ ̶U̶p̶g̶r̶a̶d̶i̶n̶g̶ ̶S̶k̶y̶m̶i̶n̶e̶r̶ ̶V̶i̶s̶o̶r̶s̶ ̶t̶o̶ ̶S̶k̶y̶b̶i̶a̶n̶ ̶v̶0̶.̶4̶.̶1̶](https://github.com/skycoin/skywire/wiki/Upgrade-Guide-v0.4.1)
+- [ ̶S̶k̶y̶i̶m̶a̶g̶e̶r̶ ̶U̶s̶e̶r̶ ̶G̶u̶i̶d̶e̶](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide)
+
+***
+
+## Skywire Overview
+
+Skywire is a Software Defined Network. It separates the Data Plane from the Control Plane of the network. Skywire currently functions as an overlay network that allows nodes to establish routes to each other by PubKey but it will be able to establish local networks that function independently of the Internet. There are several prototype applications built that use the Skywire network such as:
+
+* [Skychat](https://github.com/skycoin/skywire/tree/develop/cmd/apps/skychat)
+* [SOCKS5 proxy client](https://github.com/skycoin/skywire/tree/develop/cmd/apps/skysocks-client) & server
+* [VPN client](https://github.com/skycoin/skywire/tree/develop/cmd/apps/vpn-client) & server
+
+### Skywire Data Plane
+
+The main software module making up the Skywire network is called the visor. A visor is identified by a unique PubKey. A visor is a gateway to the Skywire network - it can establish [transports](https://github.com/skycoin/skywire/wiki/Transports) to other visors and request or provide routes to remote visors over the Skywire network. A visor can host apps and exposes an API for applications to use the network. 
+
+### Skywire Control Plane
+
+The Skywire Control Plane is responsible for establishing routes between Skywire visors. It consists of 3 separate services:
+
+- [Transport Discovery](https://github.com/skycoin/skywire/wiki/Transport-Discovery)
+- [Route Finder](https://github.com/skycoin/skywire/wiki/Route-Finder)
+- [Setup Node](https://github.com/skycoin/skywire/wiki/Setup-Node)
+
+The visors requests routes from the control plane ; the control plane is responsible for determining efficient paths through the network and establishing a route by delivering routing rules to the visors along a route. The control plane, specifically the transport discovery, maintains an overview over the network topology by storing the transports between visors that currently exist in a given network. The record of these transports is not persisted, except locally in transport logs, which are used for reward calculations.
