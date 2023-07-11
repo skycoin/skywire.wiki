@@ -42,15 +42,14 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 - [2) Resync package database](#2-resync-the-package-database)
 - [3) install skywire](#3-install-skywire)
 - [4) Remote Hypervisor](#4-remote-hypervisor-configuration)
-- [5) Enabling the VPN Server](#5-enable-vpn-server)
-- [6) Enable Public Visor](#6-enable-public-visor)
+- [5) Set Reward Address](#5-set-reward-address)
+- [6) Additional Configuration](#5-additional-configuration)
 - [7) Updating](#7-updating)
 - [8) Troubleshooting](#8-troubleshooting)
 - [9) Uninstalling](#9-uninstalling)
 - [10) Using `dpkg`](#10-using-dpkg)
 - [11) Automatic Updates](#11-automatic-updates)
 - [12) Support and Issue Reporting](#12-support-and-issue-reporting)
-- [13) Debug logging endpoint](#13-debug-logging-endpoint)
 - [Archlinux](#arch-based-systems--endeavouros--manjaro-)
 <!-- /MarkdownTOC -->
 
@@ -237,46 +236,21 @@ The uptime and hardware requirements listed in the [mainnet rules](https://githu
 <details><summary>
 
 
-#### 6) Enable VPN server
+#### 6) Additional Configuration
+
+In v1.3.11. more flags were added for `skywire-cli config gen` and a .conf template was created so that users could persist settings more effectively across updates or reinstallation. This .conf template is currently interpreted by the skywire-autoconfig script to create the flagset to pass to `skywire-cli config gen`.
+
+This .conf file will be automatically created with the currently set defaults from /etc/profile.d/skyenv.sh 
+
+`/etc/skywire.conf`
+
+Edit this file by uncommenting or commenting the desired lines, adding keys, etc. to change config defaults. 
+
+
+
 <details><summary>
 
-```
-sudo VPNSERVER=1 skywire-autoconfig
-```
-</summary>
-<hr>
-
-![image](https://user-images.githubusercontent.com/36607567/161843610-8ac5be2f-4ad1-451b-a91c-f2b55de48da8.png)
-<hr>
-</details>
-
-</summary>
-<hr>
-
-
-The VPN server will be enabled by the `skywire-autocofig` script if `VPNSERVER=1`
-
-</details>
-<hr>
-<details><summary>
-
-#### 7) Enable Public Visor
-
-```
-sudo VISORISPUBLIC=1 skywire-autoconfig
-```
-
-</summary>
-<hr>
-
-
-The visor will be configured as "public" by the `skywire-autocofig` script if `VISORISPUBLIC=1`
-
-</details>
-<hr>
-<details><summary>
-
-#### 8) Updating
+#### 7) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
 apt update
@@ -296,7 +270,7 @@ apt install skywire
 <hr>
 <details><summary>
 
-#### 9) Troubleshooting
+#### 8) Troubleshooting
 Almost any issue with configuration may be solved by running:
 ```
 skywire-autoconfig
@@ -314,7 +288,7 @@ It is safe to re-run this command at any time.
 <hr>
 <details><summary>
 
-#### 10) Uninstalling
+#### 9) Uninstalling
 </summary>
 <hr>
 
@@ -329,7 +303,7 @@ sudo apt remove skywire-bin
 <hr>
 <details><summary>
 
-#### 11) Using DPKG
+#### 10) Using DPKG
 </summary>
 <hr>
 
@@ -352,7 +326,7 @@ sudo dpkg -r skywire-bin
 <hr>
 <details><summary>
 
-#### 12) Automatic Updates
+#### 11) Automatic Updates
 </summary>
 <hr>
 
@@ -381,7 +355,7 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 <hr>
 <details><summary>
 
-#### 13) Support and Issue Reporting
+#### 12) Support and Issue Reporting
 </summary>
 <hr>
 
@@ -389,34 +363,6 @@ Issues related to the packaging should be reported in [the skycoin/AUR repositor
 
 If you need immediate help, please describe the issue you are having in [skywire telegram](https://t.me/skywire)
 
-
-</details>
-<hr>
-
-<details><summary>
-
-#### 14) Debug logging endpoint
-</summary>
-<hr>
-
-serves on port :7998
-
-```
-cd /etc/systemd/system
-wget https://github.com/skycoin/skybian/raw/master/script/skylog.service
-systemctl daemon-reload
-cd ~/
-wget "https://fl.us.mirror.archlinuxarm.org/aarch64/extra/gnu-netcat-0.7.1-8-aarch64.pkg.tar.xz"
-tar -xf *.pkg.tar.xz
-install -Dm755 usr/bin/netcat /usr/bin/netcat
-install -Dm755 usr/bin/nc /usr/bin/nc
-rm -rf *.pkg.tar.* usr
-nano /etc/systemd/system/skylog.service
-systemctl daemon-reload
-systemctl enable --now skylog
-sed -i 's/info/debug/g' /opt/skywire/skywire.json
-systemctl restart skywire
-```
 
 </details>
 <hr>
