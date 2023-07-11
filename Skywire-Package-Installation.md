@@ -43,7 +43,7 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 - [3) install skywire](#3-install-skywire)
 - [4) Remote Hypervisor](#4-remote-hypervisor-configuration)
 - [5) Set Reward Address](#5-set-reward-address)
-- [6) Additional Configuration](#5-additional-configuration)
+- [6) Additional Configuration](#6-additional-configuration)
 - [7) Updating](#7-updating)
 - [8) Troubleshooting](#8-troubleshooting)
 - [9) Uninstalling](#9-uninstalling)
