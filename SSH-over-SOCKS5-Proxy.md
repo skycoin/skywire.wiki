@@ -1,6 +1,11 @@
 ### SSH over SOCKS5 Proxy
 
-To remotely access a machine running skywire via ssh, it is possible to use the socks5 proxy. This is useful for instances when you cannot otherwise ssh directly to the remote machine. This will require `openbsd-netcat` or `ncat` from `nmap`. 
+To remotely access a machine running skywire via ssh, it is possible to use the socks5 proxy. This is useful for instances when you cannot otherwise ssh directly to the remote machine. This will require as a dependency either:
+
+* `openbsd-netcat`
+
+or
+* `ncat` from `nmap`. 
 
 #### Start the SOCKS5 Proxy client
 
