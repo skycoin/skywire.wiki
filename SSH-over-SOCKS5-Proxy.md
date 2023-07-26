@@ -40,6 +40,11 @@ _Note: don't forget to shut down the connection when you are done accessing the 
 skywire-cli skysocksc stop
 ```
 
+https://github.com/skycoin/skywire/assets/36607567/17d53ca0-03b0-4a29-b381-05ead5c41c96
+
+
+
+
 ### SSHFS over socks5 proxy
 
 Similarly to the above example with `ssh`, it is possible to mount a remote filesystem using the socks5 proxy connection and `sshfs`
