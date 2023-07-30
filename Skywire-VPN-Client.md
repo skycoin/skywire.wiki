@@ -4,20 +4,40 @@
 
 **Note:** The VPN client currently requires root to work
 
-## Skywire VPN user interface
+## Skywire VPN cli interface
 
-assuming you have a running visor instance, the VPN interface can be opened in the default browser or a link to this interface can be printed with `skywire-cli visor vpn` subcommands
+assuming you have a running visor, the VPN interface can be opened in the default browser or a link to this interface can be printed with `skywire-cli vpn` subcommands
 
-![image](https://user-images.githubusercontent.com/36607567/161861075-195085a4-eae6-412c-9f0e-392087f9d114.png)
+![image](https://github.com/skycoin/skywire/assets/36607567/b9fa8381-4593-4736-927a-97ebba361da2)
+
+To list VPN servers:
+
+```
+skywire-cli vpn list
+```
+
+To start the VPN:
+
+```
+skywire-cli vpn start <pk>
+```
+
+To stop the VPN:
+
+```
+skywire-cli vpn stop
+```
+
+#### VPN UI
 
 To open the VPN UI in the default browser:
 ```
-skywire-cli visor vpn ui
+skywire-cli vpn ui
 ```
 
 To instead print the address of the vpn interface:
 ```
-skywire-cli visor vpn ui
+skywire-cli vpn url
 ```
 example output:
 ```
@@ -34,7 +54,7 @@ http://127.0.0.1:8000/#/vpn/035b47c7cd9c8f1c1f69c4da63f3d57a64fd48f2c7fb1e320d30
 
 
 
-#### VPN usage from the Hypervisor UI
+
 
 navigate to [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 
@@ -80,8 +100,7 @@ You can close the Skywire VPN by clicking the stop button:
 
 ***
 
-### Setup - CLI
-<em>This section outlines the installation steps by using a regular command-line interface/terminal.</em>
+##  Manual VPN configuration
 
 After installing Skywire, open up `skywire-config.json` with your prefered editor. Insert the public key of the VPN server into the `vpn-server` field in the following way:
 
@@ -115,3 +134,5 @@ After you setup the transport, start the VPN by running:
 In order to stop the VPN, run:
 
 `skywire-cli visor app stop vpn-client`
+
+
