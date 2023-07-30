@@ -41,15 +41,16 @@ The skywire or skywire-bin package can be built and installed from the AUR with 
 - [1) Repository Configuration & Signing Key](#1-download-and-install-the-apt-repository-configuration-and-signing-key)
 - [2) Resync package database](#2-resync-the-package-database)
 - [3) install skywire](#3-install-skywire)
-- [4) Remote Hypervisor](#4-remote-hypervisor-configuration)
-- [5) Set Reward Address](#5-set-reward-address)
-- [6) Additional Configuration](#6-additional-configuration)
-- [7) Updating](#7-updating)
-- [8) Troubleshooting](#8-troubleshooting)
-- [9) Uninstalling](#9-uninstalling)
-- [10) Using `dpkg`](#10-using-dpkg)
-- [11) Automatic Updates](#11-automatic-updates)
-- [12) Support and Issue Reporting](#12-support-and-issue-reporting)
+- [4) skywire-autoconfig](#4-skywire-autoconfig)
+- [5) Remote Hypervisor](#5-remote-hypervisor-configuration)
+- [6) Set Reward Address](#6-set-reward-address)
+- [7) Additional Configuration](#7-additional-configuration)
+- [8) Updating](#8-updating)
+- [9) Troubleshooting](#9-troubleshooting)
+- [10) Uninstalling](#10-uninstalling)
+- [11) Using `dpkg`](#11-using-dpkg)
+- [12) Automatic Updates](#12-automatic-updates)
+- [13) Support and Issue Reporting](#13-support-and-issue-reporting)
 - [Archlinux](#arch-based-systems--endeavouros--manjaro-)
 <!-- /MarkdownTOC -->
 
@@ -59,7 +60,7 @@ steps 1, 2, and 3 are accomplished by the following command
 <details><summary>
 
 ```
-sudo dpkg -i $(curl -L https://github.com/skycoin/apt-repo/releases/download/current/skyrepo-$(dpkg --print-architecture).deb -o skyrepo-$(dpkg --print-architecture).deb && echo -e skyrepo-$(dpkg --print-architecture).deb) && sudo rm skyrepo-*.deb && sudo install-skywire || apt install skywire-bin
+sudo dpkg -i $(curl -L https://github.com/skycoin/apt-repo/releases/download/current/skyrepo-$(dpkg --print-architecture).deb -o skyrepo-$(dpkg --print-architecture).deb && echo -e skyrepo-$(dpkg --print-architecture).deb) && sudo rm skyrepo-*.deb && sudo install-skywire || sudo apt install skywire-bin
 ```
 
 _proceed to step [4](#4-remote-hypervisor-configuration)_
@@ -86,6 +87,9 @@ rm skyrepo-*.deb
 <hr>
 
 Installing the skybian package installs the apt repo configuration and repository signing key. This will allow skywire to be installed or updated with `apt` from the configured repo
+
+![image](https://github.com/skycoin/skywire/assets/36607567/1aa08f72-7690-4a59-bb05-84ca5d544109)
+
 
 <details><summary><b>Important note about previous configuations</b></summary>
 <hr>
@@ -163,13 +167,58 @@ The previous behavior, starting the service on installation or updates, has been
 
 Navigate to the hypervisor UI via one of the links which printed out in the terminal to ensure it worked as expected.
 
-All additional configuration is optional
-
 </details>
+
+All additional configuration is optional
 <hr>
 <details><summary>
 
-#### 4) Remote Hypervisor Configuration
+#### 4) `skywire-autoconfig`
+
+</summary>
+<hr>
+
+The [skywire-autoconfig](https://aur.archlinux.org/cgit/aur.git/tree/skywire-autoconfig?h=skywire-bin) script runs as part of the postinstall process of linux package installation for the debian and archlinux packages
+
+The script will enable `skywire.service` and start it if `SKYBIAN=true`
+
+`SKYBIAN=true` is set by default in `/etc/profile.d/skyenv.sh` by the skyrepo package, which contains the apt repository configuration & signing key
+
+`skywire.service` will be restarted by skywire-autoconfig if it is already running
+
+![image](https://github.com/skycoin/skywire/assets/36607567/fa36a078-2dd6-4b88-a430-b6c377c2deea)
+if `skywire.service` is not running or `SKYBIAN=true` is not set, the service can be started with
+
+```
+sudo systemctl start skywire.service
+```
+
+To enable the service to start at boot and start it:
+```
+sudo systemctl enable --now skywire.service
+```
+
+or simply by providing the env `SKYBIAN=true` to `skywire-autoconfig`
+
+```
+SKYBIAN=true skywire-autoconfig
+```
+
+![image](https://github.com/skycoin/skywire/assets/36607567/bda1ded5-b677-4081-b106-ef11a622a940)
+
+Once the service is started, `skywire-autoconfig` will print helpful text including
+
+* links to any locally running UI
+* the visor public key
+* any remote hypervisor public key which is set
+* the reward address, if set
+* etc.
+
+<hr>
+</details>
+
+
+#### 5) Remote Hypervisor Configuration
 <details><summary>
 
 Assuming the previous steps have been completed on more than one machine, provide the public key of the hypervisor as an argument to the `skywire-autoconfig` command
@@ -189,12 +238,12 @@ skywire-autoconfig 924b125136a9eeac0ceb079005846e02500d26129e073ef0d913bcd364795
 <hr>
 
 
-To subsequently reset to a local hypervisor configuration and remove any remote hypervisors
+To subsequently reconfigure the visor back to a local hypervisor configuration and remove any remote hypervisors:
 ```
 skywire-autoconfig 0
 ```
 
-To reset both local and remote hypervisor configurations
+To reset both local and remote hypervisor configurations (meaning no locally running hypervisor UI and excluding any remote hypervisor)
 ```
 skywire-autoconfig 1
 ```
@@ -203,7 +252,7 @@ skywire-autoconfig 1
 <hr>
 <details><summary>
 
-#### 5) Set Reward Address
+#### 6) Set Reward Address
 <details><summary>
 
 ```
@@ -236,21 +285,19 @@ The uptime and hardware requirements listed in the [mainnet rules](https://githu
 <details><summary>
 
 
-#### 6) Additional Configuration
+#### 7) Additional Configuration
 
-In v1.3.11. more flags were added for `skywire-cli config gen` and a .conf template was created so that users could persist settings more effectively across updates or reinstallation. This .conf template is currently interpreted by the skywire-autoconfig script to create the flagset to pass to `skywire-cli config gen`.
+In v1.3.11. more flags were added for `skywire-cli config gen` and a .conf template was created so that users could persist settings more effectively across updates or re-installation. This .conf template is updated by the skywire-autoconfig script to produce the configuration which corresponds with the arguments which are passed to `skywire-autoconfig`.
 
-This .conf file will be automatically created with the currently set defaults from /etc/profile.d/skyenv.sh 
+This .conf file will be automatically created with any defaults set in `/etc/profile.d/skyenv.sh` when using the linux packages
 
 `/etc/skywire.conf`
 
 Edit this file by uncommenting or commenting the desired lines, adding keys, etc. to change config defaults. 
 
-
-
 <details><summary>
 
-#### 7) Updating
+#### 8) Updating
 Skywire will be updated along with the rest of the software on the system with apt
 ```
 apt update
@@ -265,12 +312,17 @@ apt update
 apt install skywire
 ```
 
+In the instance of changes to the apt repository config, it is necessary to re-install the skyrepo package before updating skywire.
+
+This can be accomplished by simply copying the one-line installation via apt from step 0 of this guide
+
+The same command should be displayed on any skycoin apt repository mirror such as deb.skywire.skycoin.com
 
 </details>
 <hr>
 <details><summary>
 
-#### 8) Troubleshooting
+#### 9) Troubleshooting
 Almost any issue with configuration may be solved by running:
 ```
 skywire-autoconfig
@@ -283,12 +335,14 @@ Helpful text is printed with links to access the hypervisor UI, VPN, as well as 
 Any errors with the underlying skywire-cli commands encountered by the script will be printed to the terminal.<br>
 It is safe to re-run this command at any time.
 
+For assistance, please reach out to us on telegram [@skywire](https://t.me/skywire)
+
 
 </details>
 <hr>
 <details><summary>
 
-#### 9) Uninstalling
+#### 10) Uninstalling
 </summary>
 <hr>
 
@@ -303,7 +357,7 @@ sudo apt remove skywire-bin
 <hr>
 <details><summary>
 
-#### 10) Using DPKG
+#### 11) Using DPKG
 </summary>
 <hr>
 
@@ -326,7 +380,7 @@ sudo dpkg -r skywire-bin
 <hr>
 <details><summary>
 
-#### 11) Automatic Updates
+#### 12) Automatic Updates
 </summary>
 <hr>
 
@@ -355,7 +409,7 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 <hr>
 <details><summary>
 
-#### 12) Support and Issue Reporting
+#### 13) Support and Issue Reporting
 </summary>
 <hr>
 
