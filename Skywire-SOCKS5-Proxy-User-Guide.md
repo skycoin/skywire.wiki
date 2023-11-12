@@ -134,6 +134,8 @@ In order to make it run persistently, we can use the `-k` flag
 $ ncat -k -l -p 8080 --sh-exec "ncat --proxy-type socks5 --proxy 127.0.0.1:1080 127.0.0.1 8080"
 ```
 
+Further integration which will eliminate the need for `ncat` is forthcoming.
+
 ##### SSH & SSHFS
 
 [SSH over SOCKS5 Proxy](https://github.com/skycoin/skywire/wiki/SSH-over-SOCKS5-Proxy)
