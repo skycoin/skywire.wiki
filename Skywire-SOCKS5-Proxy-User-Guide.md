@@ -85,14 +85,20 @@ darkhttpd/1.14, copyright (c) 2003-2022 Emil Mikulic.
 listening on: http://0.0.0.0:8080/
 ```
 
-I connected to the proxy server from another machine running a visor
+get the public key of that visor in another terminal
+```
+$ skywire-cli visor pk
+```
+
+
+copy the public key output by the previous command to the following command in order to connect to the proxy server from another machine running a visor
 ```
 $ skywire-cli proxy start <visor-pk>
 Starting........
 Running!
 ```
 
-I used curl to access that webserver running on the other machine through the proxy via localhost
+Use curl to access that webserver running on the other machine through the proxy via localhost
 ```
 $ curl -x socks5h://localhost:1080 http://127.0.0.1:8080/
 <!DOCTYPE html>
@@ -112,10 +118,20 @@ $ curl -x socks5h://localhost:1080 http://127.0.0.1:8080/
 </html>
 ```
 
-##### Reverse proxy a remote application through the socks5 proxy to a localhost port with `ncat`
+##### Reverse proxy a remote application through the socks5 proxy
+A remote application can be reverse-proxied through the skywire socks5 proxy to a localhost port with `ncat`
 
 ```
 $ ncat -l -p 8080 --sh-exec "ncat --proxy-type socks5 --proxy 127.0.0.1:1080 127.0.0.1 8080"
+```
+
+Now the web application can be accessed via http://127.0.0.1:8080 without the need for a proxy configuration of the web browser or http client.
+
+Note: the above command is one-shot and will exit after the port has been accessed.
+In order to make it run persistently, we can use the `-k` flag
+
+```
+$ ncat -k -l -p 8080 --sh-exec "ncat --proxy-type socks5 --proxy 127.0.0.1:1080 127.0.0.1 8080"
 ```
 
 ##### SSH & SSHFS
