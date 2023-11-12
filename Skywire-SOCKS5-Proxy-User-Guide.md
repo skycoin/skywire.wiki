@@ -2,124 +2,121 @@
 
 ### Skywire SOCKS5 Proxy User Guide
 
-*This guide assume that you have setup a Skyminer as described in the Setup Guide.
-Misconduct will lead to an inability to connect and to potential reflashing. It is very important that there is no IP collision with your existing home router subnet. 
-The default settings of the official images, as well as the router of the Skyminer, are using the 192.168.0.0/24 subnet.*
+#### 1) List proxy servers:
+```
+$ skywire-cli proxy list
+03bfdf2535949f00eb1c16e1e01bc3b56210b6e88e3b60ae87acac22883da4c78f:3 | ID
+03cadf11fe0494383ea314eb7967021f1c211eed2685b4984167d3e3a676a1f035:3 | ID
+039c3c545a8d970c107c437d9f5a319cdf68c41c2c98abbf7eb10923721240622f:3 | ID
+0232d57f349580fc5da27203a12648b76602f8b170421b594454145d027ad8881c:3 | PT
+02b3dea3306d83276e6b147993726e37ebbb11db3d8d0dce93857c28b81cda7a6c:3 | ID
+023045d6d1bccca34720742bc9934763c385840a6471921db87148d4d0337ffb2f:3 | CA
+03ec202bf6567f3fe4fa4e1a26704e19dc0f44a15136aec74230b95228e52271f0:3 | ID
+02470cfaef0611409a40fe00f6fb7d4e0b698c7847c05b07d762cc7eb851f4a60c:3 | ID
+02cef9af8fc9b46f01e9978818c073d61ee4ed313fc0c42e070230c9170648f1dc:3 | ID
+02ecf2f12cec90ac16ad7250765f28a617cebd5b983b899580a3c938530f49759a:3 | US
+0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454:3 | CH
+02836f9a39e38120f338dbc98c96ee2b1ffd73420259d1fb134a2d0a15c8b66ceb:3 | LU
+03e9c5091902eb9043de445a202890b04d968677a5198f85f2d0cfcabc4fe3cccc:3 | LU
+03b3f06a39f73e966a9796f2ef4c51b253f7f40bab62ca59cf80b3913aec07941a:3 | ID
+02d82dfe9a0eefbdb928f10332dcd013b3d0f0046d7369c54f4545396f68e1ae33:3 | RU
+...
+```
 
-#### Table of Contents
-- [Introduction](#introduction)
-- [Requirements](#requirements)
-- [Usage](#usage)
-  - [Preparation](#preparation)
-    - [IP address of skyminer router](#ip-address-of-skyminer-router)
-    - [Setup FoxyProxy Settings](#setup-foxyproxy-settings)
-  - [Establishing connection to another Skywire visor](#establishing-connection-to-another-skywire-visor)
-  - [Run a Skywire visor locally to use the SOCKS5 proxy from anywhere in the world](#run-a-skywire-visor-locally-to-use-the-socks5-proxy-from-anywhere-in-the-world)
-- [Troubleshooting](#troubleshooting)
-  - [Websites are loading very slowly, slow connection](#websites-are-loading-very-slowly-slow-connection)
-  - [Establishing connections works but websites aren't loading](#establishing-connections-works-but-websites-arent-loading)
+##### 1.1) (Optional) Verify visor status
+The remote visor providing the given proxy server should have the `/health` endpoint of the logserver available over dmsghttp, which can be fetched with `dmsgcurl` from [https://github.com/skycoin/dmsg](https://github.com/skycoin/dmsg)
 
-***
+```
+dmsgcurl dmsg://0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454:80/health -n -l fatal
+{"build_info":{"version":"v1.3.13","commit":"ddf2d11","date":"2023-08-29T12:07:46Z"},"started_at":"2023-10-15T11:39:47.456460209Z"}
+```
 
-## Introduction
+The survey index page of the reward system displays these metrics, updated hourly, for all visors. If a visor does not have a recently fetched health.json or if it's health.json cannot be fetched over dmsghttp, it's safe to assume that the visor is not connected to dmsg.
 
-This guide will teach you how to use the Skywire SOCKS5 proxy utilizing a proxy app of your choice, the example is made with [FoxyProxy](https://getfoxyproxy.org/).
-You can use the Skywire SOCKS5 proxy to circumvent geo-blocking as an example use case.  
-
-
-## Requirements
-
-* Running Skywire hypervisor & visors(s)
-* Prepared port forwarding rules dependent on your network topology (see this [guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer))
-* Network connection
-* [Firefox](https://www.mozilla.org), [Chrome](https://www.google.com/chrome/) or other browsers capable of using a proxy service
-
-***
-
-## Usage
-
-### Preparation 
-
-#### IP address of skyminer router
-
-There are several options on how to obtain the IP address of your Skyminer router within your home network. The easiest would be to login to your home router and search under 'Connected devices' for a device called Myap. 
-Other options are network scanners like nmap (GUI version called [zenmap](https://nmap.org/zenmap/)) or by [logging into the Skyminer router itself](https://github.com/SkycoinProject/skywire-mainnet/wiki/Networking-Guide-Official-Skyminer#obtain-ip-address-within-your-home-network), since it will display it's own IP address.
-
-#### Setup FoxyProxy Settings
+[fiber.skywire.dev/](https://fiber.skywire.dev/log-collection/tree)
 
 
-By now you have:
+##### 1.2) (Optional) Create a transport of a certain type to that visor
+```
+skywire-cli visor tp add -t sudph 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+```
 
-* obtained the IP address of your skyminer router, the following examples based on the IP `10.0.0.31`, yours might be different and **you have to adjust it**.
-* installed FoxyProxy plugin
+#### 2) Connect to proxy server / start proxy client
+```
+skywire-cli proxy start 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+```
 
-Click on `Options`:
+#### 3) Consume SOCKS5 proxy connection
 
-![Options](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/SOCKS5%20guide/Options.png)
+The socks5 proxy is typically configured per the application, instead of acting globally as the vpn does. This gives added flexibility and has some performance benefits over the vpn, and will fail with no connection or effective killswitch. The drawback is that not all applications can easily be configured to use a SOCKS5 proxy.
 
-`Add` a new rule:
+##### Check IP address with curl
+```
+curl -x socks5://127.0.0.1:1080 http://ip.skycoin.com/ | jq
+```
 
-![Empty](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/SOCKS5%20guide/FoxyProxy_empty_remote.png)
+##### Configuring Tor Browser with SOCKS5 proxy;
+Before connecting to the TOR network, go to settings and scroll to the bottom
 
-You have to change the following:
+![image](https://github.com/skycoin/skywire/assets/36607567/ed8a9937-9f0d-49c0-a830-4a8359aa5ab5)
 
-* Proxy Type to `SOCKS5`
-* Title or Description as you prefer, i suggest using `SkywireSOCKS5`
-* IP address to the IP address of your skyminer router, in this example `10.0.0.31`
-* Port to the displayed port of the connection, use `1080` 
-* Enter the password of the remote `skysocks-server` is password protected. If the remote is password protected, you will also need to "Skywire" into the `Username` field.
+Go to the Advanced Settings or Connection Settings and fill in the following fields
 
-*Note: The Skywire SOCKS5 proxy uses always port `1080` for establishing the connection.* 
+![image](https://github.com/skycoin/skywire/assets/36607567/46b9e492-5fd4-4f62-8824-14a07bb83652)
 
-Should look like this: 
+##### Firefox, Waterfox & variants
+the settings location in these browsers is in a similar place and is configured as follows:
 
-![Settings](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_local.png)
+![image](https://github.com/skycoin/skywire/assets/36607567/8e316d98-c486-4fab-8dc3-427a4f3903da)
 
-That's it for now with FoxyProxy.
+##### Brave Browser
+![image](https://github.com/skycoin/skywire/assets/36607567/d0d659da-93fe-4937-8185-745b28c7b9ea) Brave browser must be started from the command line to use a proxy
 
-### Establishing connection to another Skywire visor
+```
+brave --proxy-server=socks5://127.0.0.1:1080
+```
 
-In order to establish a connection to another Skywire visor and setup the `skysocks-client` connection read this [guide](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board#proxy-setup). 
+##### Example: Access a locally running application on a remote visor via socks5 proxy
 
-***
+Here I ran a webserver with a test page on a machine with a visor running the proxy server
+```
+$ darkhttpd .
+darkhttpd/1.14, copyright (c) 2003-2022 Emil Mikulic.
+listening on: http://0.0.0.0:8080/
+```
 
-### Run a Skywire visor locally to use the SOCKS5 proxy from anywhere in the world
+I connected to the proxy server from another machine running a visor
+```
+$ skywire-cli proxy start <visor-pk>
+Starting........
+Running!
+```
 
-If you are hosting a Skywire visor on your own device to access the Skywire network temporarily, you just have to make small adjustments to the steps described above.
+I used curl to access that webserver running on the other machine through the proxy via localhost
+```
+$ curl -x socks5h://localhost:1080 http://127.0.0.1:8080/
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>test</title>
+  </head>
+  <body>
+    <main>
+        <h1>Welcome to My Website</h1>
+        <p>test page</p>
+      </main>
+  </body>
+</html>
+```
 
-Connect to a remote visor with your local visor as explained [here](https://github.com/SkycoinProject/skywire-mainnet/wiki/Run-HypervisorUI-on-manager-board#proxy-setup). You can find the information on how to setup a local visor [here](https://github.com/SkycoinProject/skywire-mainnet#build-and-run). 
+##### SSH & SSHFS
 
-Once the connection is successfully established we need to configure a new FoxyProxy rule.
-You have to follow [these steps](https://github.com/SkycoinProject/skywire-mainnet/wiki/Configure-Proxy-in-your-browser#setup-foxyproxy-settings),
-but when you `Add` a new rule, you need to put the following:
+[SSH over SOCKS5 Proxy](https://github.com/skycoin/skywire/wiki/SSH-over-SOCKS5-Proxy)
 
-![Empty](https://raw.githubusercontent.com/Asgaror/skywire/binary_data_storage/pictures/SOCKS5%20guide/FoxyProxy_empty_remote.png)
-
-You have to change the following:
-
-* Proxy Type to `SOCKS5`
-* Title or Description as you prefer, i suggest using `SkywireSOCKS5_locally`
-* IP address to the IP address of your skyminer router, in this example `127.0.0.1`
-* Port to the displayed port of the connection, use `1080` 
-
-*Note: The Skywire SOCKS5 proxy uses always port `1080` for establishing the connection.*
-
-Should look like this:
-
-![Settings_locally](https://github.com/SkycoinProject/User-Manuals/blob/master/Skywire/foxy_remote.png)
-
-Once that is done the [usage](https://github.com/skycoin/skywire/wiki/Usage-of-the-Skywire-SOCKS5-proxy#use-the-established-connection-as-a-socks5-proxy) remains the same.
-
-## Troubleshooting
-
-### Websites are loading very slowly, slow connection
-
-Some nodes may not have the fastest network connection, or they may be using a free VPN service to tunnel their traffic.
-Both cases would result in a slow connection for you. As you can't change anything about the two causes you can only disconnect and try out another node.
-
-### Establishing connections works but websites aren't loading
-
-This could have several reasons:
-
-* The wrong rule in FoxyProxy, double check the settings you set up in the FoxyProxy plugin and ask in the community if you can't find the mistake.
-* Highly restricted website access on the connected node because it is using OpenDNS or similar services which results in a blocked connection to certain services on your end. Nothing you can do about that.
+#### 4) Stop the proxy client 
+```
+skywire-cli proxy stop
+```
