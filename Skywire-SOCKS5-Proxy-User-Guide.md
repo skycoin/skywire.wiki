@@ -112,6 +112,12 @@ $ curl -x socks5h://localhost:1080 http://127.0.0.1:8080/
 </html>
 ```
 
+##### Reverse proxy a remote application through the socks5 proxy to a localhost port with `ncat`
+
+```
+$ ncat -l -p 8080 --sh-exec "ncat --proxy-type socks5 --proxy 127.0.0.1:1080 127.0.0.1 8080"
+```
+
 ##### SSH & SSHFS
 
 [SSH over SOCKS5 Proxy](https://github.com/skycoin/skywire/wiki/SSH-over-SOCKS5-Proxy)
