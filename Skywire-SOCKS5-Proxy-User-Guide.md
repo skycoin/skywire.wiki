@@ -52,7 +52,7 @@ The socks5 proxy is typically configured per the application, instead of acting 
 
 ##### Check IP address with curl
 ```
-curl -x socks5://127.0.0.1:1080 http://ip.skycoin.com/ | jq
+curl -Lx socks5://127.0.0.1:1080 http://ip.skycoin.com/ | jq
 ```
 
 ##### Configuring Tor Browser with SOCKS5 proxy;
@@ -100,7 +100,7 @@ Running!
 
 Use curl to access that webserver running on the other machine through the proxy via localhost
 ```
-$ curl -x socks5h://localhost:1080 http://127.0.0.1:8080/
+$ curl -Lx socks5h://localhost:1080 http://127.0.0.1:8080/
 <!DOCTYPE html>
 <html lang="en">
   <head>
