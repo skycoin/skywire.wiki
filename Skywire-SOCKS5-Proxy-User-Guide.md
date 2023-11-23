@@ -136,9 +136,21 @@ $ ncat -k -l -p 8080 --sh-exec "ncat --proxy-type socks5 --proxy 127.0.0.1:1080 
 
 Further integration which will eliminate the need for `ncat` is forthcoming.
 
+**NOTE: the hypervisor UI does not work currently when reverse proxied as specified above.**
+
 ##### SSH & SSHFS
 
 [SSH over SOCKS5 Proxy](https://github.com/skycoin/skywire/wiki/SSH-over-SOCKS5-Proxy)
+
+##### Syncthing
+
+Syncthing is a popular file synchronization program written in golang.
+
+it's possible to configure the skywire proxy for syncthing as specified in the documentation
+
+[Syncthing reverse proxy documentation](https://docs.syncthing.net/v1.26.0/users/reverseproxy.html)
+
+[Syncthing proxying documentation](https://docs.syncthing.net/v1.26.0/users/proxying.html)
 
 #### 4) Stop the proxy client 
 ```
