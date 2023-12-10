@@ -44,7 +44,56 @@ skywire-cli visor tp add -t sudph 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b2
 #### 2) Connect to proxy server / start proxy client
 ```
 skywire-cli proxy start 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+Starting...............................................
+Running!
 ```
+
+#### 2.1) (Optional) Check status of the proxy
+
+```
+$ skywire-cli proxy status
+---- All Proxy List -----------------------------------------------------
+
+Name: skysocks-client
+Status: running
+Server: 0250e4d1b39a0360fb5d888324b8062bf57198a6fa5d7dda943b682652870b0a43
+Address: 
+AppPort: 13
+AutoStart: false
+-------------------------------------------------------------------------
+```
+
+#### 2.2) (Optional) Start another instance of the proxy client
+As of skywire v1.3.14 it is now possible to start multiple proxy clients from a single visor.
+
+To start another instance, provide a name for that instance and the address (port) to serve on:
+```
+skywire-cli proxy start --pk 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994 --name us-proxy --addr :1081
+```
+
+#### 2.3) (Optional) Check status of multiple proxy instances
+
+```
+$ skywire-cli proxy status
+---- All Proxy List -----------------------------------------------------
+
+Name: skysocks-client
+Status: running
+Server: 0250e4d1b39a0360fb5d888324b8062bf57198a6fa5d7dda943b682652870b0a43
+Address: 
+AppPort: 13
+AutoStart: false
+
+Name: us-proxy
+Status: running
+Server: 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994
+Address: 127.0.0.1:1081
+AppPort: 51
+AutoStart: false
+
+-------------------------------------------------------------------------
+```
+
 
 #### 3) Consume SOCKS5 proxy connection
 
@@ -156,3 +205,10 @@ it's possible to configure the skywire proxy for syncthing as specified in the d
 ```
 skywire-cli proxy stop
 ```
+
+#### 4.1) (Optional) Stop all proxy client instances
+```
+skywire-cli proxy stop --all
+all skysocks clients stopped
+```
+
