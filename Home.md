@@ -45,6 +45,7 @@
 - [dmsgpty-cli](https://github.com/skycoin/skywire/wiki/dmsgpty-cli)
 - [dmsghttp](https://github.com/skycoin/skywire/wiki/dmsghttp)
 - [dmsgweb](https://github.com/skycoin/skywire/wiki/dmsgweb)
+- [dmsghttp and dmsgweb streaming media](https://github.com/skycoin/skywire/wiki/dmsghttp-streaming-media)
 - [dmsghttp-logserver](https://github.com/skycoin/skywire/wiki/DMSGHTTP-logserver)
 
 ### Skyminer
