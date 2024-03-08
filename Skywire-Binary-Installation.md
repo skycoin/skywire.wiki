@@ -1,20 +1,18 @@
 # Skywire Binary Installation Guide
 
-### Table Of Contents
-- [Skywire Binary Installation](#skywire-binary-installation)
-		- [Table Of Contents](#table-of-contents)
-	- [Introduction](#introduction)
-	- [Prerequisites](#prerequisites)
-	- [Installation](#installation)
-	- [Systemd Service](#systemd-service)
-	- [Configure Initial Launch](#configure-initial-launch)
-	- [Enhancement](#enhancement)
-		- [Enable TLS](#enable-tls)
-
-
-***
-
 ## Introduction
+
+What comprises a software installation? The answer to this question varies depending on the user and the operating system, and the matter is one of some contention between developers.
+
+A software installation, as the product of the process of software installation, is the resultant state of a computer system after the successful deployment and configuration of a software program or application onto the target computing environment.
+
+The software installation describes an end, not a means to that end. This brings us to the next important question.
+
+What is the correct way to install this software on my system? The answer to this question varies based on the operating system. It's important to install software the correct way for your operating system.
+
+With that said, this guide is no longer recommended to follow for new installations. Refer to the package installation guide for linux or the release section for macOS / windows.
+
+-
 
 This guide is intended to be used for installing the Skywire software using the compiled binary executable files (minimum version 0.5.1) provided in the [Skywire Release Section](https://github.com/skycoin/skywire/releases)
 
