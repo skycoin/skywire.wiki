@@ -33,29 +33,31 @@ Or run it directly with `go run`
 ```
 $ go run cmd/dmsgweb/dmsgweb.go --help
 
-	┌┬┐┌┬┐┌─┐┌─┐┬ ┬┌─┐┌┐
-	 │││││└─┐│ ┬│││├┤ ├┴┐
-	─┴┘┴ ┴└─┘└─┘└┴┘└─┘└─┘
+┌┬┐┌┬┐┌─┐┌─┐┬ ┬┌─┐┌┐
+ │││││└─┐│ ┬│││├┤ ├┴┐
+─┴┘┴ ┴└─┘└─┘└┴┘└─┘└─┘
+DMSG resolving proxy & browser client - access websites over dmsg
 
 Usage:
-  dmsgweb 
+web
 
 Available Commands:
-  completion   Generate the autocompletion script for the specified shell
-  gen-keys     generate public / secret keypair
+completion   Generate the autocompletion script for the specified shell
+gen-keys     generate public / secret keypair
 
 Flags:
-  -d, --dmsg-disc string   dmsg discovery url default:
-                           http://dmsgd.skywire.skycoin.com
-  -f, --filter string      domain suffix to filter (default ".dmsg")
-  -l, --loglvl string      [ debug | warn | error | fatal | panic | trace | info ]
-  -p, --port string        port to serve the web application (default "8080")
-  -r, --proxy string       configure additional socks5 proxy for dmsgweb (i.e. 127.0.0.1:1080)
-  -e, --sess int           number of dmsg servers to connect to (default 1)
-  -s, --sk cipher.SecKey   a random key is generated if unspecified
- (default 0000000000000000000000000000000000000000000000000000000000000000)
-  -q, --socks string       port to serve the socks5 proxy (default "4445")
-  -v, --version            version for dmsgweb
+-d, --dmsg-disc string   dmsg discovery url default:
+                         http://dmsgd.skywire.skycoin.com
+-f, --filter string      domain suffix to filter (default ".dmsg")
+-l, --loglvl string      [ debug | warn | error | fatal | panic | trace | info ]
+-p, --port string        port to serve the web application (default "8080")
+-r, --proxy string       configure additional socks5 proxy for dmsgweb (i.e. 127.0.0.1:1080)
+-t, --resolve string     resolve the specified dmsg address:port on the local port & disable proxy
+-e, --sess int           number of dmsg servers to connect to (default 1)
+-s, --sk cipher.SecKey   a random key is generated if unspecified
+(default 0000000000000000000000000000000000000000000000000000000000000000)
+-q, --socks string       port to serve the socks5 proxy (default "4445")
+-v, --version            version for web
 
 ```
 
@@ -141,3 +143,17 @@ http://036a70e6956061778e1883e928c1236189db14dfd446df23d83e45c321b330c91f.dmsg
 **There is no apparent way to disable this behavior**, however, a workaround is to create an html document and include the link to the dmsg website which one desires to access.
 
 Open the html document in the browser, and then click the link in the document to access the dmsg website.
+
+### Alternative Use Case
+
+The `-t, --resolve` flag was added to dmsgweb to allow resolving a single dmsg pk:port locally via the web port (default 8080) without serving socks5 proxy.
+
+```
+dmsgweb -t 036a70e6956061778e1883e928c1236189db14dfd446df23d83e45c321b330c91f:80
+```
+
+the dmsg website at `036a70e6956061778e1883e928c1236189db14dfd446df23d83e45c321b330c91f:80` may now be accessed at http://127.0.0.1:8080
+
+This may be used to avoid http traffic to a remote server, or avoid the use of http 301 / 302 redirects to another domain, or to avoid port forwarding.
+
+Simply reverse proxy the http port where the remote dmsg website is served locally to your desired domain.
