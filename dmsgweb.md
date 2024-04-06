@@ -1,63 +1,37 @@
 ## `dmsgweb`
 
-Dmsgweb is an application which permits access to websites over dmsg with a web browser via proxy configuration.
+Dmsgweb is an application which permits access to websites (public-key:port) over dmsg with a web browser via proxy configuration.
+
+Dmsgweb is now available as `skywire dmsg web`
 
 The idea for the `dmsgweb` implementation was inspired by that of i2p, which allows access to `.i2p` domains or websites in a similar manner via a proxy configuration in a web browser. Dmsgweb can be additionally configured with the proxy provided by i2p in order to access i2p websites as well as .dmsg websites. The TOR browser may also be configured with dmsgweb's resolving proxy, if desired, and if dmsgweb is configured with the i2p proxy in addition, it is possible to browse .onion, .dmsg, and .i2p domains at once, if desired.
 
-![image](https://github.com/skycoin/skywire/assets/36607567/60b893ca-cb24-4093-8794-7fa9b34e2cbd)
-
-
-Dmsgweb is available from [skycoin/dmsg](https://github.com/skycoin/dmsg) and will be included in future binary releases of the `dmsg` repo.
-
-Dmsgweb is available as a subcommand of the [skywire merged binary release](https://github.com/skycoin/skywire/tree/develop/cmd/skywire-deployment) as `skywire dmsg web`
-
-### Compiling `dmsgweb`
-
-(Skip this step if you have installed a binary release which already includes `dmsgweb`)
-
-To compile; first clone the dmsg repository and update the vendor dependencies
+![Screenshot_2024-04-06_17-34-30](https://github.com/skycoin/skywire/assets/36607567/a7fd1333-00ca-45c4-b7c2-f435bf5a8097)
 
 ```
-git clone https://github.com/skycoin/dmsg
-cd dmsg
-git checkout develop
-go mod tidy ; go mod vendor
-```
+$ skywire dmsg web --help
 
-Now, either compile dmsgweb to a binary:
-```
-go build cmd/dmsgweb/dmsgweb.go
-```
-Or run it directly with `go run`
-
-```
-$ go run cmd/dmsgweb/dmsgweb.go --help
-
-┌┬┐┌┬┐┌─┐┌─┐┬ ┬┌─┐┌┐
- │││││└─┐│ ┬│││├┤ ├┴┐
-─┴┘┴ ┴└─┘└─┘└┴┘└─┘└─┘
+	┌┬┐┌┬┐┌─┐┌─┐┬ ┬┌─┐┌┐
+	 │││││└─┐│ ┬│││├┤ ├┴┐
+	─┴┘┴ ┴└─┘└─┘└┴┘└─┘└─┘
 DMSG resolving proxy & browser client - access websites over dmsg
 
-Usage:
-web
-
 Available Commands:
-completion   Generate the autocompletion script for the specified shell
-gen-keys     generate public / secret keypair
+  gen-keys     generate public / secret keypair
 
 Flags:
--d, --dmsg-disc string   dmsg discovery url default:
-                         http://dmsgd.skywire.skycoin.com
--f, --filter string      domain suffix to filter (default ".dmsg")
--l, --loglvl string      [ debug | warn | error | fatal | panic | trace | info ]
--p, --port string        port to serve the web application (default "8080")
--r, --proxy string       configure additional socks5 proxy for dmsgweb (i.e. 127.0.0.1:1080)
--t, --resolve string     resolve the specified dmsg address:port on the local port & disable proxy
--e, --sess int           number of dmsg servers to connect to (default 1)
--s, --sk cipher.SecKey   a random key is generated if unspecified
-(default 0000000000000000000000000000000000000000000000000000000000000000)
--q, --socks string       port to serve the socks5 proxy (default "4445")
--v, --version            version for web
+  -d, --dmsg-disc string   dmsg discovery url default:
+                           http://dmsgd.skywire.skycoin.com
+  -f, --filter string      domain suffix to filter (default ".dmsg")
+  -l, --loglvl string      [ debug | warn | error | fatal | panic | trace | info ]
+  -p, --port string        port to serve the web application (default "8080")
+  -r, --proxy string       configure additional socks5 proxy for dmsgweb (i.e. 127.0.0.1:1080)
+  -t, --resolve string     resolve the specified dmsg address:port on the local port & disable proxy
+  -e, --sess int           number of dmsg servers to connect to (default 1)
+  -s, --sk cipher.SecKey   a random key is generated if unspecified
+ (default 0000000000000000000000000000000000000000000000000000000000000000)
+  -q, --socks string       port to serve the socks5 proxy (default "4445")
+  -v, --version            version for web
 
 ```
 
@@ -75,7 +49,7 @@ It is suggested to first create a keypair for the dmsg client to connect with.
 This step is optional, but recommended:
 
 ```
-dmsgweb gen-keys > dmsgweb.key
+skywire dmsg web gen-keys > dmsgweb.key
 ```
 
 If desired, configure a locally running skywire visor's proxy client for this application.
@@ -84,13 +58,13 @@ refer to the [socks5 proxy user guide](https://github.com/skycoin/skywire/wiki/S
 After completing the above two steps, start dmsgweb like this:
 
 ```
-dmsgweb -s $(tail -n1 dmsgweb.key) -r 127.0.0.1:1080
+skywire dmsg web -s $(tail -n1 dmsgweb.key) -r 127.0.0.1:1080
 ```
 
 If you skipped the previous two steps, start dmsgweb without flags or arguments; and a keypair will be generated automatically:
 
 ```
-dmsgweb
+skywire dmsg web
 ```
 
 Note: it is not advisable to whitelist any public key used by dmsgweb without explicitly generating the keypair and saving to a file as detailed in the above steps.
@@ -157,3 +131,13 @@ the dmsg website at `036a70e6956061778e1883e928c1236189db14dfd446df23d83e45c321b
 This may be used to avoid http traffic to a remote server, or avoid the use of http 301 / 302 redirects to another domain, or to avoid port forwarding.
 
 Simply reverse proxy the http port where the remote dmsg website is served locally to your desired domain.
+
+### Advanced Use Cases
+
+The dmsg client is persistent with dmsgweb ; whereas with dmsgcurl the client is started for and stopped after each task, currently. The time of the initial connection can be a significant factor in scripted operations ; hence it is advantageous to leverage the completeness of existing utilities such as `curl` or others, if you prefer, to do standard http requests _using the resolving proxy provided by dmsgweb._
+
+Example:
+```
+$ curl -Lx socks5h://127.0.0.1:4445 http://$(skywire cli visor pk).dmsg/health 
+{"build_info":{"version":"v1.3.20","commit":"8e782b1","date":"2024-03-23T01:29:00Z"},"started_at":"2024-04-06T12:41:54.253875421-05:00"}
+```
