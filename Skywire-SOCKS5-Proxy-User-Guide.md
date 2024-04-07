@@ -100,8 +100,17 @@ AutoStart: false
 The socks5 proxy is typically configured per the application, instead of acting globally as the vpn does. This gives added flexibility and has some performance benefits over the vpn, and will fail with no connection or effective killswitch. The drawback is that not all applications can easily be configured to use a SOCKS5 proxy.
 
 ##### Check IP address with curl
+The ip address of the proxy connection can be determined by querying [ip.skycoin.com](http://ip.skycoin.com/) through the proxy connection using any http client or utility which can be configured to use the proxy. Some examples with `curl`
+
+Using `curl -x socks5://...` will perform the DNS query to resolve the ip address of the server _outside of the proxy connection_
 ```
 curl -Lx socks5://127.0.0.1:1080 http://ip.skycoin.com/ | jq
+```
+
+Using `curl -x socks5h://...` will perform the DNS query _via the proxy connection_
+
+```
+curl -Lx socks5h://127.0.0.1:1080 http://ip.skycoin.com/ | jq
 ```
 
 ##### Configuring Tor Browser with SOCKS5 proxy;
@@ -201,9 +210,9 @@ it's possible to configure the skywire proxy for syncthing as specified in the d
 
 [Syncthing proxying documentation](https://docs.syncthing.net/v1.26.0/users/proxying.html)
 
-#### 4) Stop the proxy client 
+#### 4) Stop the default proxy client 
 ```
-skywire-cli proxy stop
+skywire-cli proxy stop --name skysocks-client
 ```
 
 #### 4.1) (Optional) Stop all proxy client instances
