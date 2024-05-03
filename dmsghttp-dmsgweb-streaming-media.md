@@ -57,11 +57,15 @@ var (
 	dmsgPort uint
 	wl       string
 	wlkeys   []cipher.PubKey
-	webPort uint
+  webPort uint
+  vlcPort uint
+  vlcPath string
 )
 
 func init() {
-	rootCmd.Flags().UintVarP(&webPort, "port", "p", 8081, "port to serve")
+  rootCmd.Flags().UintVarP(&vlcPort, "vport", "v", 8079, "vlc port to connect to")
+  rootCmd.Flags().StringVarP(&vlcPath, "vpath", "x", "/music", "vlc path configured")
+  rootCmd.Flags().UintVarP(&webPort, "port", "p", 8081, "port to serve")
 	rootCmd.Flags().UintVarP(&dmsgPort, "dport", "d", 80, "dmsg port to serve")
 	rootCmd.Flags().StringVarP(&wl, "wl", "w", "", "whitelisted keys for dmsg authenticated routes")
 	rootCmd.Flags().StringVarP(&dmsgDisc, "dmsg-disc", "D", skyenv.DmsgDiscAddr, "dmsg discovery url")
@@ -76,9 +80,9 @@ func init() {
 }
 
 var rootCmd = &cobra.Command{
-	Use:   "example",
-	Short: "example http & dmsghttp server",
-	Long: "example http & dmsghttp server",
+	Use:   "dmsgvlc",
+	Short: "dmsg vlc",
+	Long: "dmsg streaming media with vlc",
 	Run: func(_ *cobra.Command, _ []string) {
 		Server()
 	},
@@ -106,7 +110,7 @@ func Server() {
 	wg := new(sync.WaitGroup)
 	wg.Add(1)
 
-	log := logging.MustGetLogger("dmsghttp")
+	log := logging.MustGetLogger("dmsgvlc")
 
 	ctx, cancel := cmdutil.SignalContext(context.Background(), log)
 	defer cancel()
@@ -168,14 +172,14 @@ func Server() {
   c.Writer.Header().Set("Server", "")
 		c.Writer.WriteHeader(http.StatusOK)
 //		l := "<!doctype html><html lang=en><head><title>Example Website</title></head><body style='background-color:black;color:white;'>\n<style type='text/css'>\npre {\n  font-family:Courier New;\n  font-size:10pt;\n}\n.af_line {\n  color: gray;\n  text-decoration: none;\n}\n.column {\n  float: left;\n  width: 30%;\n  padding: 10px;\n}\n.row:after {\n  content: '';\n  display: table;\n  clear: both;\n}\n</style>\n<pre>"
-		l := "<!DOCTYPE html><html><head><meta name='viewport' content='initial-scale=1'></head><body style='background-color:black;color:white;'><audio controls><source src='/music' type='audio/mpeg'><source src='/music' type='audio/ogg'><source src='/music' type='audio/wav'>Your browser does not support the audio element.</audio></body></html>"
+		l := "<!DOCTYPE html><html><head><meta name='viewport' content='initial-scale=1'></head><body style='background-color:black;color:white;'><audio controls><source src='"+vlcPath+"' type='audio/mpeg'><source src='"+vlcPath+"' type='audio/ogg'><source src='"+vlcPath+"' type='audio/wav'>Your browser does not support the audio element.</audio></body></html>"
 //		l += "</body></html>"
 		c.Writer.Write([]byte(l))
 		return
 	})
 
-  r1.GET("/music", func(c *gin.Context) {
-		targetURL, _ := url.Parse("http://127.0.0.1:8080/")
+  r1.GET(vlcPath, func(c *gin.Context) {
+		targetURL, _ := url.Parse(fmt.Sprintf("http://127.0.0.1:%v/", vlcPort))
 		proxy := httputil.NewSingleHostReverseProxy(targetURL)
 		proxy.ServeHTTP(c.Writer, c.Request)
 	})
@@ -381,6 +385,7 @@ const help = "Usage:\r\n" +
 	"{{.LocalFlags.FlagUsages | trimTrailingWhitespaces}}{{end}}{{if .HasAvailableInheritedFlags}}\r\n\r\n" +
 	"Global Flags:\r\n" +
 	"{{.InheritedFlags.FlagUsages | trimTrailingWhitespaces}}{{end}}\r\n\r\n"
+
 ```
 
 
