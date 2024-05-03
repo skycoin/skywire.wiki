@@ -1,18 +1,12 @@
 ## VLC network stream over DMSGHTTP
 
-This guide requires `dmsgweb` and `golang`
+This guide requires `skywire` and `golang` installed
 
 Generate two keypairs and save them to a file
 
-with cmd/skywire-deployment/skywire.go
 ```
-skywire cli config gen-keys > dmsghttp.key
+skywire cli config gen-keys > dmsgvlc.key
 skywire cli config gen-keys > dmsgweb.key
-```
-or with dmsgweb
-```
-dmsgweb keys-gen > dmsghttp.key
-dmsgweb keys-gen > dmsgweb.key
 ```
 
 Save the following to a file called `main.go`
@@ -398,17 +392,22 @@ $ go mod init ; go mod tidy ; go mod vendor
 Run the application
 
 ```
-go run main.go -s $(tail -n1 dmsghttp.key)
+go run main.go -s $(tail -n1 dmsgvlc.key)
 ```
 
-Start a VLC network audio stream on port 8080 `/music`
+Start a VLC network audio stream on port 8079 at the path `/music`
 
-Use dmsgweb to resolve the dmsg address of the webserver application
+Use dmsgweb to resolve the dmsg address of the webserver application to a local port
 
 ```
-dmsgweb -t $(head -n1 dmsghttp.key) $(tail -n1 dmsgweb.key) -p 8082
+skywire dmsg web -t $(head -n1 dmsgvlc.key) $(tail -n1 dmsgweb.key) -p 8082
 ```
 
-Access the port that dmsgweb is serving locally. You should see an audio widget. Click it to start the audio stream.
+Access the port that dmsgweb is serving locally in a web browser:
+http://127.0.0.1:8082
 
-The same thing will work on two different machines. As long as any two clients are able to access the dmsg network, they can connect to each other.
+You should see an audio widget. Click it to start the audio stream.
+
+The same thing will work on any two machines, or when dmsgweb is not run on the same machine as the dmsgvlc program. Simply manually copy the public key, which is the first line of `dmsgvlc.key` instead of copying the while file to another machine, and provide the public key as an argument to the -t flag of dmsgweb
+
+As long as any two clients are able to access the dmsg network, they can connect to each other.
