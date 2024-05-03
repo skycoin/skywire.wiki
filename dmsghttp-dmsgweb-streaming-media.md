@@ -2,14 +2,14 @@
 
 This guide requires `skywire` and `golang` installed
 
-Generate two keypairs and save them to a file
+### Generate two keypairs and save them to a file
 
 ```
 skywire cli config gen-keys > dmsgvlc.key
 skywire cli config gen-keys > dmsgweb.key
 ```
 
-Save the following to a file called `main.go`
+### Save the following to a file called `main.go`
 
 ```
 package main
@@ -383,31 +383,71 @@ const help = "Usage:\r\n" +
 ```
 
 
-Sync the deps
+### Sync the deps
 
 ```
 $ go mod init ; go mod tidy ; go mod vendor
 ```
 
-Run the application
+### Run the application
 
 ```
 go run main.go -s $(tail -n1 dmsgvlc.key)
 ```
 
-Start a VLC network audio stream on port 8079 at the path `/music`
+## Start a VLC network audio stream
 
-Use dmsgweb to resolve the dmsg address of the webserver application to a local port
+Media > Stream (or `CTRL+S`)
+
+![image](https://github.com/skycoin/skywire/assets/36607567/832df30d-7cd1-4649-ba2c-1dd14df79ec3)
+
+Add media to stream. It's recommended to create a playlist and then select the playlist in this dialog
+
+![image](https://github.com/skycoin/skywire/assets/36607567/71222b6d-57bc-46ad-8f0a-47a3168bc582)
+
+Click `stream` after adding media or playlist
+
+![image](https://github.com/skycoin/skywire/assets/36607567/b6e3e79a-3183-4006-a05c-dbaf8d3b2ce2)
+
+Click `Next`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/736ae360-63de-407d-976e-b9b8d8ce2176)
+
+Select `HTTP` from the dropdown menu, then click `Add`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/83ed878c-f785-4d26-87c8-6d38313b9b20)
+
+Use port `8079` and the path `/music` ; click `Next`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/92e346c9-9ef4-4353-8fc6-222c38d64bcb)
+
+Click `Next`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/457c38f4-5dff-4c6d-89bb-fce7666174a9)
+
+Finally, click `Stream`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/1f90f00f-5e23-4499-a7d5-a3f02d9f8c0d)
+
+
+### Access the stream with `dmsgweb`
+
+_NOTE: this does not work using the resolving proxy of `dmsgweb` configured as socks5 proxy in your web browser and entering the dmsg address in the address bar - which is the standard configuration of `dmsgweb`_
+
+Instead, you must use `dmsgweb` to resolve the dmsg address of the `dmsgvlc` application to a local port; in this example, port 8082
 
 ```
 skywire dmsg web -t $(head -n1 dmsgvlc.key) $(tail -n1 dmsgweb.key) -p 8082
 ```
 
-Access the port that dmsgweb is serving locally in a web browser:
+Access the port that `dmsgweb` is serving locally in a web browser:
 http://127.0.0.1:8082
 
 You should see an audio widget. Click it to start the audio stream.
 
-The same thing will work on any two machines, or when dmsgweb is not run on the same machine as the dmsgvlc program. Simply manually copy the public key, which is the first line of `dmsgvlc.key` instead of copying the while file to another machine, and provide the public key as an argument to the -t flag of dmsgweb
+![image](https://github.com/skycoin/skywire/assets/36607567/127cbec6-9051-4bb8-a60b-1dcf06dec7e8)
+
+
+The same will work on any two machines, or when `dmsgweb` is not run on the same machine as the `dmsgvlc` program. Simply manually copy the public key - the first line of `dmsgvlc.key` - instead of copying the whole file to another machine. Provide the public key as an argument for the `-t` flag of `skywire dmsg web`
 
 As long as any two clients are able to access the dmsg network, they can connect to each other.
