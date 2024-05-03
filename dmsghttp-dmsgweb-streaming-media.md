@@ -451,3 +451,16 @@ You should see an audio widget. Click it to start the audio stream.
 The same will work on any two machines, or when `dmsgweb` is not run on the same machine as the `dmsgvlc` program. Simply manually copy the public key - the first line of `dmsgvlc.key` - instead of copying the whole file to another machine. Provide the public key as an argument for the `-t` flag of `skywire dmsg web`
 
 As long as any two clients are able to access the dmsg network, they can connect to each other.
+
+### Access the stream with `vlc`
+
+It's also possible to simply open the network stream in VLC, instead of accessing it in a web browser
+
+Media > Open Network Stream (or `CTRL+N`)
+
+![image](https://github.com/skycoin/skywire/assets/36607567/7642fb27-88e3-4d81-887e-2d774dd469da)
+
+enter `http://127.0.0.1:8082/music` and click `Play`
+
+![image](https://github.com/skycoin/skywire/assets/36607567/54353fba-a7fe-428c-86a3-b43f23206a8b)
+
