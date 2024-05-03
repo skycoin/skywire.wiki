@@ -464,3 +464,10 @@ enter `http://127.0.0.1:8082/music` and click `Play`
 
 ![image](https://github.com/skycoin/skywire/assets/36607567/54353fba-a7fe-428c-86a3-b43f23206a8b)
 
+### Known issues
+
+Sometimes you may get the error `failed to connect to http server`
+
+Two things may have happen in this instance. Either `dmsgvlc` has become disconnected from dmsg, or `dmsgweb` has encountered an error.
+
+In this instance, first try restarting `dmsgweb`and attempt again to access the interface. If that does not work, try restarting `dmsgvlc`.
