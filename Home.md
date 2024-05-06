@@ -48,6 +48,9 @@
 - [dmsghttp and dmsgweb streaming media](https://github.com/skycoin/skywire/wiki/dmsghttp+dmsgweb-streaming-media)
 - [dmsghttp-logserver](https://github.com/skycoin/skywire/wiki/DMSGHTTP-logserver)
 
+### Deployment Services
+- [transport setup-node](https://github.com/skycoin/skywire/wiki/tpsn)
+
 ### Skyminer
 - [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
 - [Official Skyminer Guide](https://github.com/skycoin/skywire/wiki/Official-Skyminer-Guide)
@@ -91,7 +94,7 @@ By default, visors on the skywire network will attempt to connect to public viso
 
 When a public visor is run, it should receive many transports without any action taken on the part of the user to manually establish transports
 
-A typical transport tree which can be generated with `skywire-cli rtree` is as follows
+A typical transport tree which can be generated with `skywire cli tree` is as follows
 
 ```
 └─┬02597618444a88fde8f4f25a94aadf38ac0a5f23162665311d9bed55817d800a5d
