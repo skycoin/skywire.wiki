@@ -49,7 +49,7 @@
 - [dmsghttp-logserver](https://github.com/skycoin/skywire/wiki/DMSGHTTP-logserver)
 
 ### Deployment Services
-- [transport setup-node](https://github.com/skycoin/skywire/wiki/tpsn)
+- [transport setup-node](https://github.com/skycoin/skywire/wiki/transport-setup-node)
 
 ### Skyminer
 - [Skybian User Guide](https://github.com/skycoin/skywire/wiki/Skybian-User-Guide)
