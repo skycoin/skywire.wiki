@@ -229,7 +229,7 @@ LOCALPORT=8086
 
 #--	Whitelisted keys to access the web interface
 #WHITELISTPKS=('')
-
+```
 
 
 A server side implementation has been included as the `srv` subcommand of dmsgweb, which allows for easily serving http from a local port over dmsg.
@@ -270,7 +270,6 @@ listening on http://127.0.0.1:8081 using gin router
 Please check https://pkg.go.dev/github.com/gin-gonic/gin#readme-don-t-trust-all-proxies for details.
 [2024-05-20T15:01:34.396851581-05:00] INFO [dmsgwebsrv]: Serving...  dmsg_addr="0367b4bd78c53e6fc24f8f83cd9ad40ba09e62a950f0181a943a9f46e3110ae9bf:80"
 [GIN-debug] Listening and serving HTTP on :8081
-
 ```
 
 note the second to last line of logging. transfer the dmsg address which in the above is; `0367b4bd78c53e6fc24f8f83cd9ad40ba09e62a950f0181a943a9f46e3110ae9bf` (yours will be different) to the remote machine you wish to access the interface from, and run
