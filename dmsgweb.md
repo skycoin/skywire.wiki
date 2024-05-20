@@ -141,3 +141,6 @@ Example:
 $ curl -Lx socks5h://127.0.0.1:4445 http://$(skywire cli visor pk).dmsg/health 
 {"build_info":{"version":"v1.3.20","commit":"8e782b1","date":"2024-03-23T01:29:00Z"},"started_at":"2024-04-06T12:41:54.253875421-05:00"}
 ```
+## `dmsgweb srv`
+
+A server side implementation has been included as the `srv` subcommand of dmsgweb, which allows for easily serving http from a local port over dmsg.
