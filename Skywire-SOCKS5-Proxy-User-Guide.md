@@ -4,7 +4,7 @@
 
 #### 1) List proxy servers:
 ```
-$ skywire-cli proxy list
+$ skywire cli proxy list
 03bfdf2535949f00eb1c16e1e01bc3b56210b6e88e3b60ae87acac22883da4c78f:3 | ID
 03cadf11fe0494383ea314eb7967021f1c211eed2685b4984167d3e3a676a1f035:3 | ID
 039c3c545a8d970c107c437d9f5a319cdf68c41c2c98abbf7eb10923721240622f:3 | ID
@@ -24,10 +24,10 @@ $ skywire-cli proxy list
 ```
 
 ##### 1.1) (Optional) Verify visor status
-The remote visor providing the given proxy server should have the `/health` endpoint of the logserver available over dmsghttp, which can be fetched with `dmsgcurl` from [https://github.com/skycoin/dmsg](https://github.com/skycoin/dmsg)
+The remote visor providing the given proxy server should have the `/health` endpoint of the logserver available over dmsghttp, which can be fetched with `dmsgcurl`
 
 ```
-dmsgcurl dmsg://0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454:80/health -n -l fatal
+skywire dmsg curl dmsg://0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454:80/health -n -l fatal
 {"build_info":{"version":"v1.3.13","commit":"ddf2d11","date":"2023-08-29T12:07:46Z"},"started_at":"2023-10-15T11:39:47.456460209Z"}
 ```
 
@@ -38,12 +38,12 @@ The survey index page of the reward system displays these metrics, updated hourl
 
 ##### 1.2) (Optional) Create a transport of a certain type to that visor
 ```
-skywire-cli visor tp add -t sudph 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+skywire cli visor tp add -t sudph 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
 ```
 
 #### 2) Connect to proxy server / start proxy client
 ```
-skywire-cli proxy start 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+skywire cli proxy start 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
 Starting...............................................
 Running!
 ```
@@ -51,7 +51,7 @@ Running!
 #### 2.1) (Optional) Check status of the proxy
 
 ```
-$ skywire-cli proxy status
+$ skywire cli proxy status
 ---- All Proxy List -----------------------------------------------------
 
 Name: skysocks-client
@@ -68,13 +68,13 @@ As of skywire v1.3.14 it is now possible to start multiple proxy clients from a 
 
 To start another instance, provide a name for that instance and the address (port) to serve on:
 ```
-skywire-cli proxy start --pk 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994 --name us-proxy --addr :1081
+skywire cli proxy start --pk 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994 --name us-proxy --addr :1081
 ```
 
 #### 2.3) (Optional) Check status of multiple proxy instances
 
 ```
-$ skywire-cli proxy status
+$ skywire cli proxy status
 ---- All Proxy List -----------------------------------------------------
 
 Name: skysocks-client
@@ -145,13 +145,13 @@ listening on: http://0.0.0.0:8080/
 
 get the public key of that visor in another terminal
 ```
-$ skywire-cli visor pk
+$ skywire cli visor pk
 ```
 
 
 copy the public key output by the previous command to the following command in order to connect to the proxy server from another machine running a visor
 ```
-$ skywire-cli proxy start <visor-pk>
+$ skywire cli proxy start <visor-pk>
 Starting........
 Running!
 ```
@@ -212,12 +212,12 @@ it's possible to configure the skywire proxy for syncthing as specified in the d
 
 #### 4) Stop the default proxy client 
 ```
-skywire-cli proxy stop --name skysocks-client
+skywire cli proxy stop --name skysocks-client
 ```
 
 #### 4.1) (Optional) Stop all proxy client instances
 ```
-skywire-cli proxy stop --all
+skywire cli proxy stop --all
 all skysocks clients stopped
 ```
 
