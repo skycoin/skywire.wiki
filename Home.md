@@ -21,6 +21,8 @@
 
 ## Setup
 
+- [Quick Start](#Quick-Start)
+
 ### Software
 - [Skywire Package Installation](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
 - [Skywire Binary Installation](https://github.com/skycoin/skywire/wiki/Skywire-Binary-Installation)
@@ -70,6 +72,42 @@
 - [ ̶S̶k̶y̶i̶m̶a̶g̶e̶r̶ ̶U̶s̶e̶r̶ ̶G̶u̶i̶d̶e̶](https://github.com/skycoin/skywire/wiki/Skyimager-User-Guide)
 
 ***
+
+## Quick Start
+
+[Install the latest release of skywire for MacOS or Windows from the release section](https://github.com/skycoin/skywire/releases/latest)
+
+For MacOS, select the `darwin` .pkg for your system architecture
+
+For Windows, select the `windows` .msi for your architecture
+
+For Linux, it is recommended to install via package ; refer to the [Skywire Package Installation guide](https://github.com/skycoin/skywire/wiki/Skywire-Package-Installation)
+
+Check that skywire has been installed correctly by accessing the help menu
+
+```
+$ skywire --help
+
+	┌─┐┬┌─┬ ┬┬ ┬┬┬─┐┌─┐
+	└─┐├┴┐└┬┘││││├┬┘├┤
+	└─┘┴ ┴ ┴ └┴┘┴┴└─└─┘
+
+Available Commands:
+  visor        Skywire Visor
+  cli          Command Line Interface for skywire
+  svc          Skywire services
+  dmsg         Dmsg services & utilities
+  app          skywire native applications
+  tree         subcommand tree
+  doc          generate markdown docs
+
+Flags:
+  -v, --version   version for skywire
+```
+
+![image](https://github.com/skycoin/skywire/assets/36607567/20488535-700e-4351-a6a7-32672531d58d)
+
+
 
 ## Skywire Overview
 
