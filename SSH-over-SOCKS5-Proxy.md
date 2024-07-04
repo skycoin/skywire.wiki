@@ -14,6 +14,7 @@ First, connect the socks5 proxy to that machine, either via the hypervisor UI or
 skywire cli proxy start --pk <remote-visor-public-key>
 ```
 _Note: `skywire cli skysocksc` was renamed `skywire-cli proxy` on version 1.3.7_
+
 _Note: `skywire-cli` was renamed `skywire cli` on version 1.3.20_
 
 _Note: the proxy may connect more quickly if a transport is manually created to the target visor first. It's recommended to create a dmsg or sudph transport._
