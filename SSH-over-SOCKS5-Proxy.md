@@ -11,14 +11,15 @@ or
 
 First, connect the socks5 proxy to that machine, either via the hypervisor UI or from the cli using
 ```
-skywire-cli proxy start --pk <remote-visor-public-key>
+skywire cli proxy start --pk <remote-visor-public-key>
 ```
-_Note: `skywire-cli skysocksc` was renamed `skywire-cli proxy` on version 1.3.7_
+_Note: `skywire cli skysocksc` was renamed `skywire-cli proxy` on version 1.3.7_
+_Note: `skywire-cli` was renamed `skywire cli` on version 1.3.20_
 
 _Note: the proxy may connect more quickly if a transport is manually created to the target visor first. It's recommended to create a dmsg or sudph transport._
 
 ```
-skywire-cli visor tp add -t dmsg <remote-visor-public-key>
+skywire cli visor tp add -t dmsg <remote-visor-public-key>
 ```
 
 #### SSH over skywire
@@ -37,7 +38,7 @@ ssh user@host -p 22 -o "ProxyCommand=ncat --proxy-type socks5 --proxy 127.0.0.1:
 
 _Note: don't forget to shut down the connection when you are done accessing the remote machine_
 ```
-skywire-cli skysocksc stop
+skywire cli proxy stop
 ```
 
 https://github.com/skycoin/skywire/assets/36607567/17d53ca0-03b0-4a29-b381-05ead5c41c96
