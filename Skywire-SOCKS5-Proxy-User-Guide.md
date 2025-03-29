@@ -31,19 +31,34 @@ skywire dmsg curl dmsg://0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4
 {"build_info":{"version":"v1.3.13","commit":"ddf2d11","date":"2023-08-29T12:07:46Z"},"started_at":"2023-10-15T11:39:47.456460209Z"}
 ```
 
-The survey index page of the reward system displays these metrics, updated hourly, for all visors. If a visor does not have a recently fetched health.json or if it's health.json cannot be fetched over dmsghttp, it's safe to assume that the visor is not connected to dmsg.
+The survey index page of the reward system displays these metrics, updated hourly, for all visors. ~If a visor does not have a recently fetched health.json or if it's health.json cannot be fetched over dmsghttp, it's safe to assume that the visor is not connected to dmsg.~
+
+The dmsghttp log server sometimes becomes unresponsive even when the visor is connected to dmsg.
 
 [fiber.skywire.dev/](https://fiber.skywire.dev/log-collection/tree)
 
 
 ##### 1.2) (Optional) Create a transport of a certain type to that visor
+
+Visors which are transportable via p2p transport types (sudph, stcpr) will have their public key listed in the [address resolver](https://ar.skywire.skycoin.com/transports).
+
+Generally speaking,, if a remote visor is transportable via stcpr transport (direct TCP-type transport) it must be either directly connected to the internet (without a router) or one must port forward a specified port. This port may be specified in the visor's json config.
+
+An example of creating a sudph transport:
+
 ```
 skywire cli visor tp add -t sudph 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
 ```
 
+An example of creating a stcpr transport:
+
+```
+skywire cli visor tp add -t stcpr 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+```
+
 #### 2) Connect to proxy server / start proxy client
 ```
-skywire cli proxy start 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
+skywire cli proxy start -k 0303a9b53706aa731cd922f0120ba1b0cbd25ac92db4b20ae838bd4de702c99454
 Starting...............................................
 Running!
 ```
@@ -68,7 +83,7 @@ As of skywire v1.3.14 it is now possible to start multiple proxy clients from a 
 
 To start another instance, provide a name for that instance and the address (port) to serve on:
 ```
-skywire cli proxy start --pk 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994 --name us-proxy --addr :1081
+skywire cli proxy start -k 02bb45a0619f21fdee58a917032e36b6151e019388cbc4e5252f25bc2601f80994 --name us-proxy --addr :1081
 ```
 
 #### 2.3) (Optional) Check status of multiple proxy instances
@@ -97,7 +112,9 @@ AutoStart: false
 
 #### 3) Consume SOCKS5 proxy connection
 
-The socks5 proxy is typically configured per the application, instead of acting globally as the vpn does. This gives added flexibility and has some performance benefits over the vpn, and will fail with no connection or effective killswitch. The drawback is that not all applications can easily be configured to use a SOCKS5 proxy.
+The socks5 proxy is typically configured per the application, instead of acting globally as the vpn does.
+
+This gives added flexibility and has some performance benefits over the vpn ; and **will fail with no connection** or effective killswitch. The drawback is that not all applications can easily be configured to use a SOCKS5 proxy.
 
 ##### Check IP address with curl
 The ip address of the proxy connection can be determined by querying [ip.skycoin.com](http://ip.skycoin.com/) through the proxy connection using any http client or utility which can be configured to use the proxy. Some examples with `curl`
