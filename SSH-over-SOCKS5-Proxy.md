@@ -20,7 +20,7 @@ _Note: `skywire-cli` was renamed `skywire cli` on version 1.3.20_
 _Note: the proxy may connect more quickly if a transport is manually created to the target visor first. It's recommended to create a dmsg or sudph transport._
 
 ```
-skywire cli visor tp add -t dmsg <remote-visor-public-key>
+skywire cli tp add -t dmsg <remote-visor-public-key>
 ```
 
 #### SSH over skywire
